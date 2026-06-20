@@ -1,0 +1,100 @@
+.engage-page .sector-header {
+    padding: 180px 0 100px;
+    background: linear-gradient(135deg, #1a0b2e, var(--navy));
+    color: var(--white);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.engage-page .sector-header::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%; width: 200%; height: 200%;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 100, 50, 0.2) 0%, transparent 40%),
+                radial-gradient(circle at 70% 70%, rgba(50, 200, 100, 0.2) 0%, transparent 40%);
+    animation: mesh-blob 10s ease-in-out infinite alternate;
+    z-index: 0;
+}
+@keyframes mesh-blob {
+    0% { transform: scale(1) rotate(0deg); background-position: 0% 0%; }
+    100% { transform: scale(1.1) rotate(10deg); background-position: 10% 10%; }
+}
+.engage-page .sector-header::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 0;
+}
+.engage-page .sector-header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.engage-page .sector-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 100, 50, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: #ff6432;
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.engage-page .sector-header:hover .sector-icon {
+    transform: rotate(360deg) scale(1.1);
+}
+
+.engage-page .sector-title {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    font-family: var(--font-heading);
+}
+
+.engage-page .sector-subtitle {
+    font-size: 1.5rem;
+    color: var(--teal-pale);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.engage-page .sector-content {
+    padding: 100px 0;
+}
+
+.engage-page .offerings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.engage-page .offering-card {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 20px 0 20px 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    border-top: 4px solid #ff6432;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.engage-page .offering-card:hover {
+    border-radius: 0 20px 0 20px;
+    box-shadow: 0 15px 40px rgba(255, 100, 50, 0.15);
+    transform: translateY(-8px);
+}
+
+.engage-page .offering-title {
+    font-size: 1.5rem;
+    color: var(--navy);
+    margin-bottom: 15px;
+    transition: color 0.3s;
+}
+
+.engage-page .offering-card:hover .offering-title {
+    color: #ff6432;
+}

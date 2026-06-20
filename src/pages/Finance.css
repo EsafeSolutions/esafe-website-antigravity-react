@@ -1,0 +1,98 @@
+.finance-page .sector-header {
+    padding: 180px 0 100px;
+    background-color: #0d1b2a;
+    color: var(--white);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.finance-page .sector-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    transform: perspective(500px) rotateX(45deg) scale(1.5) translateY(-50px);
+    transform-origin: top center;
+    z-index: 0;
+}
+.finance-page .sector-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: -100%; width: 50%; height: 4px;
+    background: linear-gradient(90deg, transparent, #00b8a9, transparent);
+    animation: upward-trend 3s ease-in-out infinite;
+    transform: rotate(-15deg);
+    box-shadow: 0 0 20px #00b8a9;
+    z-index: 0;
+}
+@keyframes upward-trend {
+    from { left: -50%; bottom: 0; }
+    to { left: 150%; bottom: 200px; }
+}
+.finance-page .sector-header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.finance-page .sector-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba(76, 175, 80, 0.1);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: #4caf50;
+}
+
+.finance-page .sector-title {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    font-family: var(--font-heading);
+}
+
+.finance-page .sector-subtitle {
+    font-size: 1.5rem;
+    color: var(--teal-pale);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.finance-page .sector-content {
+    padding: 100px 0;
+}
+
+.finance-page .offerings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.finance-page .offering-card {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    border-top: 4px solid #4caf50;
+    transition: background-color 0.4s, color 0.4s, transform 0.3s;
+}
+
+.finance-page .offering-card:hover {
+    background-color: #4caf50;
+    color: var(--white);
+    transform: translateY(-8px);
+}
+
+.finance-page .offering-title {
+    font-size: 1.5rem;
+    color: var(--navy);
+    margin-bottom: 15px;
+    transition: color 0.4s;
+}
+
+.finance-page .offering-card:hover .offering-title {
+    color: var(--white);
+}

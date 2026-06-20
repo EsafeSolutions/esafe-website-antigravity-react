@@ -1,0 +1,161 @@
+.products-page .sector-header {
+    padding: 180px 0 100px;
+    background-color: #0A1128;
+    color: var(--white);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.products-page .sector-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(transparent, transparent 2px, rgba(0, 0, 0, 0.3) 2px, rgba(0, 0, 0, 0.3) 4px);
+    z-index: 1; pointer-events: none;
+}
+.products-page .sector-header::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 10px;
+    background: rgba(0, 229, 255, 0.6);
+    box-shadow: 0 0 30px 10px rgba(0, 229, 255, 0.3);
+    animation: scanline 4s linear infinite;
+    z-index: 0;
+}
+@keyframes scanline {
+    0% { top: -10%; }
+    100% { top: 110%; }
+}
+.products-page .sector-header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.products-page .sector-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: var(--teal);
+}
+
+.products-page .sector-title {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    font-family: var(--font-heading);
+}
+
+.products-page .sector-subtitle {
+    font-size: 1.5rem;
+    color: var(--teal-pale);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.products-page .perks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.products-page .perk-card {
+    background: var(--white);
+    padding: 40px 32px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    border-top: 4px solid var(--teal);
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: center;
+}
+
+.products-page .perk-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0, 184, 169, 0.15);
+}
+
+.products-page .perk-icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(0, 184, 169, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: var(--teal);
+}
+
+.products-page .perk-title {
+    font-size: 1.2rem;
+    color: var(--navy);
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.products-page .perk-desc {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.products-page .cta-banner {
+    padding: 100px 0;
+    position: relative;
+    background: #0A1128;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+.products-page .cta-glow {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0, 229, 255, 0.2) 0%, transparent 60%);
+    z-index: 0;
+}
+
+.products-page .cta-content {
+    position: relative;
+    z-index: 1;
+}
+
+.products-page .cta-title {
+    font-size: 3rem;
+    font-family: var(--font-heading);
+    margin-bottom: 20px;
+}
+
+.products-page .cta-desc {
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.8);
+    max-width: 600px;
+    margin: 0 auto 40px;
+}
+
+.products-page .cta-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.products-page .btn-white {
+    background: white;
+    color: #0A1128;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.products-page .btn-white:hover {
+    background: #f0f0f0;
+    transform: translateY(-2px);
+}

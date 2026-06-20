@@ -1,0 +1,90 @@
+.strategy-page .sector-header {
+    padding: 180px 0 100px;
+    background-color: #0A1128;
+    color: var(--white);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.strategy-page .sector-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(from 0deg at 50% 50%, transparent 0%, rgba(0, 184, 169, 0.2) 30%, transparent 40%);
+    animation: radar-sweep 6s linear infinite;
+    z-index: 0;
+    border-radius: 50%;
+    transform: scale(2);
+}
+@keyframes radar-sweep {
+    from { transform: scale(2) rotate(0deg); }
+    to { transform: scale(2) rotate(360deg); }
+}
+.strategy-page .sector-header::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: 0;
+}
+.strategy-page .sector-header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.strategy-page .sector-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: var(--teal);
+}
+
+.strategy-page .sector-title {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    font-family: var(--font-heading);
+}
+
+.strategy-page .sector-subtitle {
+    font-size: 1.5rem;
+    color: var(--teal-pale);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.strategy-page .sector-content {
+    padding: 100px 0;
+}
+
+.strategy-page .offerings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.strategy-page .offering-card {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    border-top: 4px solid var(--teal);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.strategy-page .offering-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0, 184, 169, 0.15);
+}
+
+.strategy-page .offering-title {
+    font-size: 1.5rem;
+    color: var(--navy);
+    margin-bottom: 15px;
+}

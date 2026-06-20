@@ -1,0 +1,159 @@
+.about-page .sector-header {
+    padding: 180px 0 100px;
+    background-color: #0A1128;
+    color: var(--white);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.about-page .sector-header::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 300px; height: 300px;
+    margin-top: -150px; margin-left: -150px;
+    border: 2px solid rgba(0, 184, 169, 0.3);
+    border-radius: 40% 60% 60% 40% / 40% 50% 50% 60%;
+    animation: core-rotate-1 10s linear infinite;
+    z-index: 0;
+    box-shadow: inset 0 0 50px rgba(0, 184, 169, 0.1);
+}
+.about-page .sector-header::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 250px; height: 250px;
+    margin-top: -125px; margin-left: -125px;
+    border: 2px solid rgba(33, 150, 243, 0.3);
+    border-radius: 50% 50% 40% 60% / 60% 40% 60% 40%;
+    animation: core-rotate-2 8s linear infinite reverse;
+    z-index: 0;
+}
+@keyframes core-rotate-1 {
+    100% { transform: rotate(360deg); }
+}
+@keyframes core-rotate-2 {
+    100% { transform: rotate(360deg); }
+}
+.about-page .sector-header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.about-page .sector-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: var(--teal);
+}
+
+.about-page .sector-title {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    font-family: var(--font-heading);
+}
+
+.about-page .sector-subtitle {
+    font-size: 1.5rem;
+    color: var(--teal-pale);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.about-page .careers-why {
+    padding: 100px 0 60px;
+}
+
+.about-page .perks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.about-page .perk-card {
+    background: var(--white);
+    padding: 40px 32px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    border-top: 4px solid var(--teal);
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: center;
+}
+
+.about-page .perk-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0, 184, 169, 0.15);
+}
+
+.about-page .perk-icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(0, 184, 169, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: var(--teal);
+}
+
+.about-page .perk-title {
+    font-size: 1.2rem;
+    color: var(--navy);
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.about-page .perk-desc {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.about-page .cta-banner {
+    padding: 100px 0;
+    position: relative;
+    background: #0A1128;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+.about-page .cta-glow {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0, 229, 255, 0.2) 0%, transparent 60%);
+    z-index: 0;
+}
+
+.about-page .cta-content {
+    position: relative;
+    z-index: 1;
+}
+
+.about-page .cta-title {
+    font-size: 3rem;
+    font-family: var(--font-heading);
+    margin-bottom: 20px;
+}
+
+.about-page .cta-desc {
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.8);
+    max-width: 600px;
+    margin: 0 auto 40px;
+}
+
+.about-page .cta-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
