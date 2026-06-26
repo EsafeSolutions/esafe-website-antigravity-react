@@ -1,7 +1,7 @@
 .sector-header {
     padding: 180px 0 100px;
-    background-color: #0A1128;
-    color: var(--white);
+    background: radial-gradient(circle at top center, #EEF2FF 0%, #FFFFFF 100%); border-bottom: 1px solid rgba(15, 31, 92, 0.08);
+    color: var(--navy);
     text-align: center;
     position: relative;
     overflow: hidden;
@@ -35,13 +35,13 @@
 .sector-icon {
     width: 80px;
     height: 80px;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(37, 99, 235, 0.08);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     margin: 0 auto 20px;
-    color: var(--teal);
+    color: var(--primary-accent);
 }
 
 .sector-title {
@@ -53,7 +53,7 @@
 
 .sector-subtitle {
     font-size: 1.35rem;
-    color: var(--teal-pale);
+    color: var(--text-secondary);
     max-width: 800px;
     margin: 0 auto;
     line-height: 1.6;
@@ -82,7 +82,7 @@
 }
 
 .featured-image-wrapper {
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    background: radial-gradient(circle at top center, #EEF2FF 0%, #FFFFFF 100%); border-bottom: 1px solid rgba(15, 31, 92, 0.08);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -102,7 +102,7 @@
 .featured-vector-icon {
     width: 140px;
     height: 140px;
-    color: var(--teal);
+    color: var(--primary-accent);
     filter: drop-shadow(0 10px 20px rgba(0, 184, 169, 0.3));
     z-index: 1;
     animation: pulse-icon 4s infinite alternate var(--ease-smooth);
@@ -132,7 +132,7 @@
 
 .post-category-badge {
     background: var(--teal-pale);
-    color: var(--teal);
+    color: var(--primary-accent);
     padding: 4px 12px;
     border-radius: 6px;
     text-transform: uppercase;
@@ -151,7 +151,7 @@
 }
 
 .featured-post-card:hover .featured-post-title {
-    color: var(--teal);
+    color: var(--primary-accent);
 }
 
 .featured-post-excerpt {
@@ -175,7 +175,7 @@
     height: 44px;
     border-radius: 50%;
     background: linear-gradient(135deg, var(--teal) 0%, var(--blue) 100%);
-    color: var(--white);
+    color: var(--navy);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -225,8 +225,8 @@
 .filter-pill:hover,
 .filter-pill.active {
     background: var(--teal);
-    border-color: var(--teal);
-    color: var(--white);
+    border-color: var(--primary-accent);
+    color: var(--navy);
     box-shadow: 0 8px 20px rgba(0, 184, 169, 0.25);
     transform: translateY(-1px);
 }
@@ -258,12 +258,12 @@
 
 .blog-card-image {
     height: 200px;
-    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    background: radial-gradient(circle at top center, #EEF2FF 0%, #FFFFFF 100%); border-bottom: 1px solid rgba(15, 31, 92, 0.08);
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
-    color: var(--teal);
+    color: var(--primary-accent);
 }
 
 .blog-card-image::before {
@@ -302,7 +302,7 @@
 }
 
 .blog-card:hover .blog-card-title {
-    color: var(--teal);
+    color: var(--primary-accent);
 }
 
 .blog-card-desc {
@@ -320,7 +320,7 @@
 }
 
 .newsletter-card {
-    background: linear-gradient(135deg, #0A1128 0%, #101c3e 100%);
+    background: radial-gradient(circle at top center, #EEF2FF 0%, #FFFFFF 100%); border-bottom: 1px solid rgba(15, 31, 92, 0.08);
     border-radius: 24px;
     padding: 60px 40px;
     text-align: center;
@@ -349,7 +349,7 @@
 
 .newsletter-title {
     font-size: 2.2rem;
-    color: var(--white);
+    color: var(--navy);
     font-family: var(--font-heading);
     margin-bottom: 12px;
     font-weight: 800;
@@ -365,8 +365,8 @@
 .newsletter-form {
     display: flex;
     gap: 12px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(37, 99, 235, 0.08);
+    border: 1px solid rgba(15, 23, 42, 0.08);
     padding: 6px;
     border-radius: 50px;
     backdrop-filter: blur(10px);
@@ -379,7 +379,7 @@
     border: none;
     outline: none;
     padding: 0 24px;
-    color: var(--white);
+    color: var(--navy);
     font-size: 0.95rem;
     font-family: var(--font-body);
 }
@@ -390,7 +390,7 @@
 
 .btn-subscribe {
     background: var(--teal);
-    color: var(--white);
+    color: var(--navy);
     border: none;
     padding: 12px 30px;
     border-radius: 50px;
@@ -402,7 +402,7 @@
 }
 
 .btn-subscribe:hover {
-    background: #00a89e;
+    background: radial-gradient(circle at top center, #EEF2FF 0%, #FFFFFF 100%); border-bottom: 1px solid rgba(15, 31, 92, 0.08);
     transform: translateY(-1px);
     box-shadow: 0 6px 20px rgba(0, 184, 169, 0.5);
 }
@@ -439,8 +439,8 @@
         gap: 12px;
     }
     .newsletter-input {
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(37, 99, 235, 0.08);
+        border: 1px solid rgba(15, 23, 42, 0.08);
         border-radius: 50px;
         height: 52px;
         text-align: center;

@@ -1,0 +1,129 @@
+/* ── Who We Are Page Custom Styles ── */
+.who-we-are-page .portal-hero {
+    padding: 180px 0 85px;
+    background: linear-gradient(180deg, var(--teal-pale) 0%, var(--white) 100%);
+    text-align: center;
+}
+
+.who-we-are-page .portal-hero-title {
+    font-size: 3.5rem;
+    color: var(--navy);
+    margin-bottom: 24px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.who-we-are-page .portal-hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    max-width: 700px;
+    margin: 0 auto 32px;
+    line-height: 1.6;
+}
+
+.who-we-are-page .portal-grid-section {
+    padding: 60px 0 100px;
+    background-color: var(--navy);
+}
+
+.who-we-are-page .portal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.who-we-are-page .portal-card {
+    background: rgba(255, 255, 255, 0.80) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border: 1px solid rgba(15, 31, 92, 0.10) !important;
+    box-shadow: 0 4px 24px rgba(15, 31, 92, 0.08) !important;
+    border-radius: 16px !important;
+    transition: transform 0.4s var(--ease-spring), box-shadow 0.4s var(--ease-spring), border-color 0.4s var(--ease-spring) !important;
+  }
+
+.who-we-are-page .portal-card:hover {
+    border-color: var(--primary-accent) !important;
+    box-shadow: 0 8px 32px rgba(37, 99, 235, 0.15) !important;
+    transform: translateY(-4px) !important;
+  }
+
+.who-we-are-page .portal-card-top {
+    margin-bottom: 32px;
+}
+
+.who-we-are-page .portal-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    background: var(--teal-pale);
+    color: var(--primary-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.04);
+}
+
+.who-we-are-page .portal-title {
+    color: var(--navy) !important;
+    font-weight: 700;
+  }
+
+.who-we-are-page .portal-desc {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+.who-we-are-page .portal-link {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--primary-accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: gap 0.2s ease;
+    text-decoration: none;
+}
+
+.who-we-are-page .portal-card:hover .portal-link {
+    gap: 10px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .who-we-are-page .portal-hero-title {
+        font-size: 2.6rem;
+    }
+    .who-we-are-page .portal-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .who-we-are-page .portal-hero {
+        padding: 140px 0 60px;
+    }
+    .who-we-are-page .portal-hero-title {
+        font-size: 2.1rem;
+    }
+    .who-we-are-page .portal-grid {
+        grid-template-columns: 1fr;
+    }
+    .who-we-are-page .portal-card {
+    background: rgba(255, 255, 255, 0.80) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border: 1px solid rgba(15, 31, 92, 0.10) !important;
+    box-shadow: 0 4px 24px rgba(15, 31, 92, 0.08) !important;
+    border-radius: 16px !important;
+    transition: transform 0.4s var(--ease-spring), box-shadow 0.4s var(--ease-spring), border-color 0.4s var(--ease-spring) !important;
+  }
+}

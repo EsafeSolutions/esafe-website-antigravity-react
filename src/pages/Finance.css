@@ -1,7 +1,7 @@
 .finance-page .sector-header {
     padding: 180px 0 100px;
-    background-color: #0d1b2a;
-    color: var(--white);
+    background: radial-gradient(circle at top center, #EEF2FF 0%, #FFFFFF 100%); border-bottom: 1px solid rgba(15, 31, 92, 0.08);
+    color: var(--navy);
     text-align: center;
     position: relative;
     overflow: hidden;
@@ -20,7 +20,7 @@
     content: '';
     position: absolute;
     bottom: 0; left: -100%; width: 50%; height: 4px;
-    background: linear-gradient(90deg, transparent, #00b8a9, transparent);
+    background: radial-gradient(circle at top center, #EEF2FF 0%, #FFFFFF 100%); border-bottom: 1px solid rgba(15, 31, 92, 0.08);
     animation: upward-trend 3s ease-in-out infinite;
     transform: rotate(-15deg);
     box-shadow: 0 0 20px #00b8a9;
@@ -38,13 +38,13 @@
 .finance-page .sector-icon {
     width: 80px;
     height: 80px;
-    background: rgba(76, 175, 80, 0.1);
+    background: rgba(37, 99, 235, 0.08);
     border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
     margin: 0 auto 20px;
-    color: #4caf50;
+    color: var(--primary-accent);
 }
 
 .finance-page .sector-title {
@@ -55,7 +55,7 @@
 
 .finance-page .sector-subtitle {
     font-size: 1.5rem;
-    color: var(--teal-pale);
+    color: var(--text-secondary);
     max-width: 800px;
     margin: 0 auto;
 }
@@ -71,28 +71,10 @@
     margin-top: 50px;
 }
 
-.finance-page .offering-card {
-    background: var(--white);
-    padding: 40px;
-    border-radius: 0;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-    border-top: 4px solid #4caf50;
-    transition: background-color 0.4s, color 0.4s, transform 0.3s;
-}
 
-.finance-page .offering-card:hover {
-    background-color: #4caf50;
-    color: var(--white);
-    transform: translateY(-8px);
-}
 
-.finance-page .offering-title {
-    font-size: 1.5rem;
-    color: var(--navy);
-    margin-bottom: 15px;
-    transition: color 0.4s;
-}
 
-.finance-page .offering-card:hover .offering-title {
-    color: var(--white);
-}
+
+
+
+

@@ -1,428 +1,1147 @@
-import React from 'react';
+import React, { useState } from 'react';
 import MainLayout from '../components/MainLayout';
 import { Link } from 'react-router-dom';
 
 const Home = () => {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    company: '',
+    division: 'Business Labs - Strategy & Research',
+    message: ''
+  });
+  const [showToast, setShowToast] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setShowToast(true);
+    setTimeout(() => {
+      setShowToast(false);
+      setFormData({
+        name: '',
+        email: '',
+        company: '',
+        division: 'Business Labs - Strategy & Research',
+        message: ''
+      });
+    }, 4000);
+  };
+
   return (
     <MainLayout>
-      <section id="hero-ecosystem" className="hero-ecosystem">
-        <div className="eco-bg-glow"></div>
-        <div className="eco-container">
-          <div id="scene-1-problems" className="eco-scene active">
-            <div className="business-owner-silhouette">
-              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            </div>
-            <div className="problem-tag p-1">Technology Issues</div>
-            <div className="problem-tag p-2">HR Challenges</div>
-            <div className="problem-tag p-3">Marketing Problems</div>
-            <div className="problem-tag p-4">Financial Management</div>
-            <div className="problem-tag p-5">Growth Strategy</div>
-            <div className="problem-tag p-6">Brand Visibility</div>
-          </div>
-          <div id="scene-orbit" className="eco-scene">
-            <canvas id="hero-canvas" className="hero-canvas" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 1 }}></canvas>
-            <div className="eco-split-container">
-              <div className="eco-left-content">
-                <div className="hero-badge" style={{ marginBottom: '20px' }}>
-                  <span className="pulse-dot"></span>
-                  <span className="badge-text">Transform Your Business with ESafe</span>
+      {/* 1. HOMEPAGE — Hero Section */}
+      <section className="hero-section" style={{
+        background: 'radial-gradient(circle at top center, #EEF2FF 0%, #FFFFFF 100%)',
+        padding: '140px 0 100px 0',
+        position: 'relative',
+        overflow: 'hidden'
+      }}>
+        {/* Subtle geometric grid lines */}
+        <div style={{
+          position: 'absolute',
+          inset: 0,
+          backgroundImage: 'radial-gradient(rgba(15, 31, 92, 0.03) 1px, transparent 1px), radial-gradient(rgba(15, 31, 92, 0.02) 1px, transparent 1px)',
+          backgroundSize: '40px 40px',
+          backgroundPosition: '0 0, 20px 20px',
+          opacity: 0.8,
+          pointerEvents: 'none'
+        }}></div>
+
+        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
+          <div className="hero-grid-split" style={{
+            display: 'grid',
+            gridTemplateColumns: '1.2fr 0.8fr',
+            gap: '60px',
+            alignItems: 'center'
+          }}>
+            {/* Left Column (60% width) */}
+            <div className="hero-left-col">
+              <div className="hero-pill-badge" style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '6px 16px',
+                background: 'rgba(255, 255, 255, 0.8)',
+                border: '1px solid rgba(15, 31, 92, 0.15)',
+                borderRadius: '50px',
+                marginBottom: '28px',
+                boxShadow: '0 2px 10px rgba(15, 31, 92, 0.04)'
+              }}>
+                <span style={{ color: '#2563EB', fontWeight: '800', fontSize: '0.95rem' }}>✦</span>
+                <span style={{
+                  color: '#2563EB',
+                  fontWeight: '600',
+                  fontSize: '0.85rem',
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                  fontFamily: 'var(--font-body)'
+                }}>SaaS · ERP · POS · Strategy</span>
+              </div>
+
+              <h1 className="hero-main-headline" style={{
+                fontSize: 'clamp(2.8rem, 4.5vw, 4.5rem)',
+                fontWeight: '800',
+                lineHeight: '1.1',
+                color: 'var(--navy)',
+                marginBottom: '20px',
+                letterSpacing: '-0.03em',
+                fontFamily: 'var(--font-heading)'
+              }}>
+                Explore. Build.<br />
+                <span style={{
+                  background: 'linear-gradient(90deg, #0F1F5C 0%, #2563EB 100%)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent'
+                }}>Scale. Safely.</span>
+              </h1>
+
+              <p className="hero-main-subtext" style={{
+                fontSize: 'clamp(1.1rem, 1.3vw, 1.3rem)',
+                color: 'var(--text-secondary)',
+                marginBottom: '36px',
+                lineHeight: '1.5',
+                fontWeight: '400',
+                fontFamily: 'var(--font-body)',
+                maxWidth: '540px'
+              }}>
+                End-to-end business solutions under one roof.
+              </p>
+
+              <div className="hero-cta-buttons-strip" style={{
+                display: 'flex',
+                gap: '16px',
+                marginBottom: '48px',
+                flexWrap: 'wrap'
+              }}>
+                <a href="#contact" className="btn-cta-navy-solid" style={{
+                  background: 'var(--navy)',
+                  color: '#FFFFFF',
+                  padding: '14px 28px',
+                  borderRadius: '8px',
+                  fontWeight: '600',
+                  fontSize: '1rem',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  boxShadow: '0 4px 14px rgba(15, 31, 92, 0.15)',
+                  transition: 'background 0.3s, transform 0.3s'
+                }}
+                onMouseEnter={(e) => e.currentTarget.style.background = '#0A1540'}
+                onMouseLeave={(e) => e.currentTarget.style.background = 'var(--navy)'}
+                >
+                  Book a Free Demo &rarr;
+                </a>
+                <a href="#services" className="btn-cta-navy-ghost" style={{
+                  border: '1px solid var(--navy)',
+                  color: 'var(--navy)',
+                  padding: '14px 28px',
+                  borderRadius: '8px',
+                  fontWeight: '600',
+                  fontSize: '1rem',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  transition: 'background 0.3s, color 0.3s'
+                }}
+                onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(15, 31, 92, 0.05)' }}
+                onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent' }}
+                >
+                  See Our Work
+                </a>
+              </div>
+
+              {/* Client Logo Strip DIRECTLY below CTAs */}
+              <div className="hero-client-strip" style={{
+                borderTop: '1px solid rgba(15, 31, 92, 0.08)',
+                paddingTop: '28px'
+              }}>
+                <div style={{
+                  fontSize: '0.75rem',
+                  fontWeight: '700',
+                  letterSpacing: '0.08em',
+                  color: 'var(--text-secondary)',
+                  marginBottom: '16px',
+                  textTransform: 'uppercase'
+                }}>
+                  Trusted By
                 </div>
-                <h1 className="hero-headline">
-                  Complete Business Solutions<br/>
-                  <span className="line-2">to Scale Your Growth</span>
-                </h1>
-                <p className="hero-subtext">
-                  We provide end-to-end expertise in Technology, Marketing, HR, Finance, and Strategy. Built specifically for business owners looking to optimize operations and expand their reach.
+                <div className="logo-marquee-container" style={{
+                  display: 'flex',
+                  gap: '24px',
+                  alignItems: 'center',
+                  flexWrap: 'wrap'
+                }}>
+                  <span className="marquee-logo-item vepay" style={{ fontSize: '1.05rem', fontWeight: '800', color: 'rgba(15,31,92,0.4)', transition: 'color 0.3s', cursor: 'pointer' }} onMouseEnter={(e) => e.currentTarget.style.color = '#2563EB'} onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(15,31,92,0.4)'}>Vepay.io</span>
+                  <span className="marquee-logo-item cbt" style={{ fontSize: '1.05rem', fontWeight: '800', color: 'rgba(15,31,92,0.4)', transition: 'color 0.3s', cursor: 'pointer' }} onMouseEnter={(e) => e.currentTarget.style.color = '#10B981'} onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(15,31,92,0.4)'}>CBT.lk</span>
+                  <span className="marquee-logo-item hadramout" style={{ fontSize: '1.05rem', fontWeight: '800', color: 'rgba(15,31,92,0.4)', transition: 'color 0.3s', cursor: 'pointer' }} onMouseEnter={(e) => e.currentTarget.style.color = '#D97706'} onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(15,31,92,0.4)'}>Hadramout Premium</span>
+                  <span className="marquee-logo-item osaka" style={{ fontSize: '1.05rem', fontWeight: '800', color: 'rgba(15,31,92,0.4)', transition: 'color 0.3s', cursor: 'pointer' }} onMouseEnter={(e) => e.currentTarget.style.color = '#EF4444'} onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(15,31,92,0.4)'}>OSaka City</span>
+                  <span className="marquee-logo-item aayidhiya" style={{ fontSize: '1.05rem', fontWeight: '800', color: 'rgba(15,31,92,0.4)', transition: 'color 0.3s', cursor: 'pointer' }} onMouseEnter={(e) => e.currentTarget.style.color = '#F59E0B'} onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(15,31,92,0.4)'}>Aayidhiya Bakers</span>
+                  <span className="marquee-logo-item zony" style={{ fontSize: '1.05rem', fontWeight: '800', color: 'rgba(15,31,92,0.4)', transition: 'color 0.3s', cursor: 'pointer' }} onMouseEnter={(e) => e.currentTarget.style.color = '#DC2626'} onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(15,31,92,0.4)'}>Zony Spices</span>
+                  <span className="marquee-logo-item iking" style={{ fontSize: '1.05rem', fontWeight: '800', color: 'rgba(15,31,92,0.4)', transition: 'color 0.3s', cursor: 'pointer' }} onMouseEnter={(e) => e.currentTarget.style.color = '#8B5CF6'} onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(15,31,92,0.4)'}>iKing Clothings</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column (40% width) */}
+            <div className="hero-right-col" style={{
+              position: 'relative',
+              height: '480px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center'
+            }}>
+              {/* Top panel (tilted +4deg) */}
+              <div className="float-panel-1" style={{
+                position: 'absolute',
+                top: '20px',
+                width: '320px',
+                background: 'rgba(255,255,255,0.85)',
+                backdropFilter: 'blur(16px)',
+                WebkitBackdropFilter: 'blur(16px)',
+                border: '1px solid rgba(15,31,92,0.10)',
+                borderRadius: '16px',
+                padding: '20px',
+                zIndex: 5
+              }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', borderBottom: '1px solid rgba(15,31,92,0.08)', paddingBottom: '10px' }}>
+                  <div style={{ display: 'flex', gap: '6px' }}>
+                    <span style={{ width: '8px', height: '8px', background: '#EF4444', borderRadius: '50%' }}></span>
+                    <span style={{ width: '8px', height: '8px', background: '#F59E0B', borderRadius: '50%' }}></span>
+                    <span style={{ width: '8px', height: '8px', background: '#10B981', borderRadius: '50%' }}></span>
+                  </div>
+                  <span style={{ fontSize: '0.7rem', fontWeight: '700', color: 'var(--navy)', letterSpacing: '0.05em' }}>ESAFE ERP v4.1</span>
+                </div>
+                <div style={{ display: 'flex', gap: '12px' }}>
+                  {/* Mini Sidebar */}
+                  <div style={{ width: '60px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    <div style={{ height: '6px', background: 'var(--primary-accent)', borderRadius: '3px' }}></div>
+                    <div style={{ height: '6px', background: 'rgba(15,31,92,0.1)', borderRadius: '3px', width: '80%' }}></div>
+                    <div style={{ height: '6px', background: 'rgba(15,31,92,0.1)', borderRadius: '3px', width: '60%' }}></div>
+                  </div>
+                  {/* Dashboard Chart Content */}
+                  <div style={{ flex: 1 }}>
+                    <div style={{ fontSize: '0.75rem', fontWeight: '800', color: 'var(--navy)', marginBottom: '4px' }}>Monthly Revenue</div>
+                    <div style={{ fontSize: '0.65rem', color: 'var(--text-secondary)', marginBottom: '12px' }}>+18.4% from last month</div>
+                    <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-end', height: '60px', paddingBottom: '4px', borderBottom: '1px solid rgba(15,31,92,0.08)' }}>
+                      <div style={{ width: '16px', height: '30%', background: 'rgba(37,99,235,0.2)', borderRadius: '3px 3px 0 0' }}></div>
+                      <div style={{ width: '16px', height: '55%', background: 'rgba(37,99,235,0.4)', borderRadius: '3px 3px 0 0' }}></div>
+                      <div style={{ width: '16px', height: '45%', background: 'rgba(37,99,235,0.3)', borderRadius: '3px 3px 0 0' }}></div>
+                      <div style={{ width: '16px', height: '80%', background: 'var(--primary-accent)', borderRadius: '3px 3px 0 0' }}></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Bottom panel (tilted -3deg, overlapping) */}
+              <div className="float-panel-2" style={{
+                position: 'absolute',
+                bottom: '40px',
+                width: '320px',
+                background: 'rgba(255,255,255,0.85)',
+                backdropFilter: 'blur(16px)',
+                WebkitBackdropFilter: 'blur(16px)',
+                border: '1px solid rgba(15,31,92,0.10)',
+                borderRadius: '16px',
+                padding: '20px',
+                zIndex: 4
+              }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+                  <span style={{ fontSize: '0.75rem', fontWeight: '800', color: 'var(--navy)' }}>POS Checkout</span>
+                  <span style={{ fontSize: '0.65rem', padding: '2px 8px', background: '#e0f2fe', color: '#0EA5E9', borderRadius: '50px', fontWeight: '700' }}>SUCCESS</span>
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '0.7rem', color: 'var(--text-primary)', borderBottom: '1px solid rgba(15,31,92,0.08)', paddingBottom: '10px', marginBottom: '10px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                    <span>Zony Spices Cardamom</span>
+                    <span style={{ fontWeight: '700' }}>$12.00</span>
+                  </div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                    <span>Hadramout Flour (1kg)</span>
+                    <span style={{ fontWeight: '700' }}>$8.00</span>
+                  </div>
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span style={{ fontSize: '0.8rem', fontWeight: '800', color: 'var(--navy)' }}>Total Paid</span>
+                  <span style={{ fontSize: '0.9rem', fontWeight: '800', color: '#0EA5E9' }}>$20.00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Trust Microbadges (floating pills at hero bottom) */}
+          <div className="hero-trust-badges-strip" style={{
+            display: 'flex',
+            justifyContent: 'center',
+            gap: '24px',
+            marginTop: '80px',
+            flexWrap: 'wrap'
+          }}>
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '10px',
+              background: 'rgba(255, 255, 255, 0.85)',
+              backdropFilter: 'blur(16px)',
+              border: '1px solid rgba(15,31,92,0.1)',
+              padding: '10px 20px',
+              borderRadius: '50px',
+              fontSize: '0.85rem',
+              fontWeight: '600',
+              color: 'var(--navy)',
+              boxShadow: '0 4px 16px rgba(15, 31, 92, 0.04)'
+            }}>
+              <span>🏢</span>
+              <span>6+ Service Divisions</span>
+              <span style={{ width: '6px', height: '6px', background: '#2563EB', borderRadius: '50%', display: 'inline-block' }}></span>
+            </div>
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '10px',
+              background: 'rgba(255, 255, 255, 0.85)',
+              backdropFilter: 'blur(16px)',
+              border: '1px solid rgba(15,31,92,0.1)',
+              padding: '10px 20px',
+              borderRadius: '50px',
+              fontSize: '0.85rem',
+              fontWeight: '600',
+              color: 'var(--navy)',
+              boxShadow: '0 4px 16px rgba(15, 31, 92, 0.04)'
+            }}>
+              <span>📅</span>
+              <span>Est. 2019</span>
+              <span style={{ width: '6px', height: '6px', background: '#2563EB', borderRadius: '50%', display: 'inline-block' }}></span>
+            </div>
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '10px',
+              background: 'rgba(255, 255, 255, 0.85)',
+              backdropFilter: 'blur(16px)',
+              border: '1px solid rgba(15,31,92,0.1)',
+              padding: '10px 20px',
+              borderRadius: '50px',
+              fontSize: '0.85rem',
+              fontWeight: '600',
+              color: 'var(--navy)',
+              boxShadow: '0 4px 16px rgba(15, 31, 92, 0.04)'
+            }}>
+              <span>🌐</span>
+              <span>360° Coverage</span>
+              <span style={{ width: '6px', height: '6px', background: '#2563EB', borderRadius: '50%', display: 'inline-block' }}></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. ABOUT / WHY ESAFE */}
+      <section id="about" style={{
+        background: '#FFFFFF',
+        padding: '120px 0'
+      }}>
+        <div className="container">
+          <div style={{ marginBottom: '50px' }}>
+            <span style={{
+              fontFamily: 'var(--font-body)',
+              fontWeight: '600',
+              fontSize: '0.85rem',
+              letterSpacing: '0.08em',
+              color: '#2563EB',
+              textTransform: 'uppercase',
+              display: 'block',
+              marginBottom: '12px'
+            }}>
+              ABOUT / WHY ESAFE
+            </span>
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+              gap: '40px',
+              alignItems: 'flex-start'
+            }}>
+              <h2 style={{
+                fontSize: '2.5rem',
+                fontWeight: '800',
+                color: 'var(--navy)',
+                margin: 0,
+                lineHeight: '1.2',
+                fontFamily: 'var(--font-heading)'
+              }}>
+                Your Dedicated Business <span style={{ color: '#2563EB' }}>Growth</span> Partner
+              </h2>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                <p style={{
+                  fontSize: '1.05rem',
+                  color: 'var(--text-secondary)',
+                  lineHeight: '1.7',
+                  margin: 0
+                }}>
+                  At ESafe Solutions, the "E" stands for Explore. We believe that true growth comes from exploring new strategies, technologies, and methodologies safely and reliably.
                 </p>
-                <div className="hero-cta">
-                  <a href="#contact" className="btn btn-primary btn-cta">Book a Consultation &rarr;</a>
-                  <a href="#services" className="btn btn-outline btn-cta">Explore Our Sectors</a>
-                </div>
-                <div className="hero-stats" style={{ justifyContent: 'flex-start', marginTop: '40px', gap: '30px' }}>
-                  <div className="stat-item">
-                    <span className="stat-number">6<span className="stat-suffix">+</span></span>
-                    <span className="stat-label">Service Divisions</span>
-                  </div>
-                  <div className="stat-item">
-                    <span className="stat-number">2019</span>
-                    <span className="stat-label">Est. Year</span>
-                  </div>
-                  <div className="stat-item">
-                    <span className="stat-number">360<span className="stat-suffix">&deg;</span></span>
-                    <span className="stat-label">Business Coverage</span>
-                  </div>
-                </div>
+                <p style={{
+                  fontSize: '1.05rem',
+                  color: 'var(--text-secondary)',
+                  lineHeight: '1.7',
+                  margin: 0
+                }}>
+                  As an end-to-end business partner, we operate six specialized services under one roof. Whether you are a startup taking your first steps or a growing SME, we provide the comprehensive tools and guidance you need without the guesswork.
+                </p>
               </div>
-              <div className="eco-right-ecosystem">
-                <div className="eco-core">
-                  <img src="/logo-horizontal-dark.png" alt="ESafe Solutions" className="eco-logo" style={{ height: '50px', margin: 0 }} />
-                </div>
-                <div id="eco-details-panel" className="eco-details-panel">
-                  <h3 id="eco-detail-title">Division</h3>
-                  <ul id="eco-detail-list"></ul>
-                </div>
+            </div>
+          </div>
+
+          {/* Team cards */}
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+            gap: '28px',
+            margin: '60px 0'
+          }}>
+            <div className="glass-card" style={{
+              padding: '40px 30px',
+              textAlign: 'center',
+              borderTop: '4px solid var(--navy)',
+              position: 'relative'
+            }}>
+              <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: '#F4F6FB', color: '#2563EB', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem', margin: '0 auto 20px' }}>
+                👤
               </div>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--navy)', marginBottom: '6px' }}>M. Arshad</h3>
+              <p style={{ fontSize: '0.9rem', color: '#2563EB', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Founder &amp; CEO</p>
+            </div>
+
+            <div className="glass-card" style={{
+              padding: '40px 30px',
+              textAlign: 'center',
+              borderTop: '4px solid var(--navy)',
+              position: 'relative'
+            }}>
+              <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: '#F4F6FB', color: '#2563EB', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem', margin: '0 auto 20px' }}>
+                👤
+              </div>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--navy)', marginBottom: '6px' }}>M. Ikram</h3>
+              <p style={{ fontSize: '0.9rem', color: '#2563EB', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Chief Operations Architect</p>
+            </div>
+
+            <div className="glass-card" style={{
+              padding: '40px 30px',
+              textAlign: 'center',
+              borderTop: '4px solid var(--navy)',
+              position: 'relative'
+            }}>
+              <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: '#F4F6FB', color: '#2563EB', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem', margin: '0 auto 20px' }}>
+                👤
+              </div>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--navy)', marginBottom: '6px' }}>M. Mafaz</h3>
+              <p style={{ fontSize: '0.9rem', color: '#2563EB', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Head of Technology &amp; R&amp;D</p>
+            </div>
+          </div>
+
+          {/* Core values strip */}
+          <div style={{
+            background: '#F4F6FB',
+            padding: '40px',
+            borderRadius: '16px',
+            border: '1px solid rgba(15,31,92,0.06)'
+          }}>
+            <h3 style={{ fontSize: '1.4rem', fontWeight: '800', color: 'var(--navy)', marginBottom: '24px', textAlign: 'center' }}>Our Core Pillars</h3>
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+              gap: '20px'
+            }}>
+              {[
+                { emoji: '🧭', label: 'Exploration' },
+                { emoji: '🛡️', label: 'Safety' },
+                { emoji: '💪', label: 'Empowerment' },
+                { emoji: '🤝', label: 'Reliability' },
+                { emoji: '🌍', label: 'Inclusivity' },
+                { emoji: '💡', label: 'Innovation' }
+              ].map((value, idx) => (
+                <div key={idx} className="core-value-tile" style={{
+                  background: '#FFFFFF',
+                  padding: '20px',
+                  borderRadius: '12px',
+                  textAlign: 'center',
+                  boxShadow: '0 2px 8px rgba(15,31,92,0.03)',
+                  border: '1px solid rgba(15,31,92,0.05)',
+                  cursor: 'pointer',
+                  transition: 'background 0.3s, color 0.3s'
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = '#2563EB';
+                  e.currentTarget.style.color = '#FFFFFF';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = '#FFFFFF';
+                  e.currentTarget.style.color = 'inherit';
+                }}
+                >
+                  <div style={{ fontSize: '1.8rem', marginBottom: '8px' }}>{value.emoji}</div>
+                  <div style={{ fontWeight: '700', fontSize: '0.95rem' }}>{value.label}</div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      <section id="about" className="about-section bg-light">
-        <div className="container about-grid">
-          <div className="about-visuals reveal-left">
-            <div className="about-card">
-              <img src="/esafe_team.png" alt="ESafe Solutions Team" className="about-card-img" />
-              <div className="about-badge">
-                <span className="ab-title">Est. 2019</span>
-                <span className="ab-subtitle">Founded</span>
-              </div>
-            </div>
-            <div className="values-grid">
-              <div className="value-chip"><span className="emoji">🧭</span> <span className="label">Exploration</span></div>
-              <div className="value-chip"><span className="emoji">🛡️</span> <span className="label">Safety</span></div>
-              <div className="value-chip"><span className="emoji">💪</span> <span className="label">Empowerment</span></div>
-              <div className="value-chip"><span className="emoji">🤝</span> <span className="label">Reliability</span></div>
-              <div className="value-chip"><span className="emoji">🌍</span> <span className="label">Inclusivity</span></div>
-              <div className="value-chip"><span className="emoji">💡</span> <span className="label">Innovation</span></div>
-            </div>
-          </div>
-          <div className="about-content reveal-right">
-            <span className="section-label">ABOUT ESAFE</span>
-            <h2 className="section-title">Your Dedicated Business <span className="text-teal">Growth</span> Partner</h2>
-            <p className="section-desc">
-              At ESafe Solutions, the "E" stands for Explore. We believe that true growth comes from exploring new
-              strategies, technologies, and methodologies safely and reliably.
-            </p>
-            <p className="section-desc">
-              As an end-to-end business partner, we operate five specialized services under one roof. Whether you are a
-              startup taking your first steps or a growing SME, we provide the comprehensive tools and guidance you need
-              without the guesswork.
-            </p>
-            <a href="#services" className="btn btn-primary mt-4">Start Your Journey &rarr;</a>
-          </div>
-        </div>
-      </section>
-
-      <section id="services" className="services-section bg-light">
+      {/* 3. SERVICES — 6 Divisions */}
+      <section id="services" style={{
+        background: '#F4F6FB',
+        padding: '120px 0'
+      }}>
         <div className="container">
-          <div className="section-header reveal">
-            <span className="section-label">OUR EXPERTISE</span>
-            <h2 className="section-title">Five Core Services. One Roof.</h2>
-            <p className="section-header-desc">Everything your business needs to grow, consolidated into five expert divisions for a seamless partnership.</p>
-          </div>
-          <div className="services-grid">
-            <div className="service-card reveal" style={{ transitionDelay: '0.1s' }}>
-              <span className="service-bg-number">01</span>
-              <div className="service-icon-box">📊</div>
-              <h3 className="service-name"><Link to="/strategy" className="inherit-color text-decoration-none">Business Labs - Strategy &amp; Research</Link></h3>
-              <p className="service-desc">Comprehensive business blueprints, SWOT analysis, and lead generation to build a solid foundation.</p>
-              <div className="service-tags">
-                <span className="tag">Business Blueprint</span>
-                <span className="tag">Market Analysis</span>
-                <span className="tag">KPIs</span>
-              </div>
-              <Link to="/strategy" className="learn-more-link mt-3 display-inline-block text-teal font-weight-bold">Learn More &rarr;</Link>
-            </div>
-            <div className="service-card reveal" style={{ transitionDelay: '0.2s' }}>
-              <span className="service-bg-number">02</span>
-              <div className="service-icon-box">💻</div>
-              <h3 className="service-name"><Link to="/technology" className="inherit-color text-decoration-none"><strong className="e-bold">E</strong>volve - Technology Solutions</Link></h3>
-              <p className="service-desc">Custom POS systems, robust ERPs, Web Development, and Mobile apps tailored to your scale.</p>
-              <div className="service-tags">
-                <span className="tag">Web Dev</span>
-                <span className="tag">POS</span>
-                <span className="tag">ERP</span>
-                <span className="tag">Mobile Apps</span>
-              </div>
-              <Link to="/technology" className="learn-more-link mt-3 display-inline-block text-teal font-weight-bold">Learn More &rarr;</Link>
-            </div>
-            <div className="service-card reveal" style={{ transitionDelay: '0.3s' }}>
-              <span className="service-bg-number">03</span>
-              <div className="service-icon-box">🎨</div>
-              <h3 className="service-name"><Link to="/envision" className="inherit-color text-decoration-none"><strong className="e-bold">E</strong>nvision - Marketing &amp; Design</Link></h3>
-              <p className="service-desc">Data-driven social media marketing, compelling video production, and unique brand identities.</p>
-              <div className="service-tags">
-                <span className="tag">Social Media</span>
-                <span className="tag">Branding</span>
-                <span className="tag">Video Ads</span>
-              </div>
-              <Link to="/envision" className="learn-more-link mt-3 display-inline-block text-teal font-weight-bold">Learn More &rarr;</Link>
-            </div>
-            <div className="service-card reveal" style={{ transitionDelay: '0.4s' }}>
-              <span className="service-bg-number">04</span>
-              <div className="service-icon-box">👥</div>
-              <h3 className="service-name"><Link to="/hr" className="inherit-color text-decoration-none"><strong className="e-bold">E</strong>levate - HR Management</Link></h3>
-              <p className="service-desc">Streamlined recruitment, corporate training, and modern HR management frameworks.</p>
-              <div className="service-tags">
-                <span className="tag">Recruitment</span>
-                <span className="tag">Training</span>
-                <span className="tag">Contracting</span>
-              </div>
-              <Link to="/hr" className="learn-more-link mt-3 display-inline-block text-teal font-weight-bold">Learn More &rarr;</Link>
-            </div>
-            <div className="service-card reveal" style={{ transitionDelay: '0.5s' }}>
-              <span className="service-bg-number">05</span>
-              <div className="service-icon-box">📈</div>
-              <h3 className="service-name"><Link to="/finance" className="inherit-color text-decoration-none"><strong className="e-bold">E</strong>nsure - Finance Solutions</Link></h3>
-              <p className="service-desc">Reliable bookkeeping, taxation advice, auditing, and strategic cash flow management.</p>
-              <div className="service-tags">
-                <span className="tag">Accounting</span>
-                <span className="tag">Taxation</span>
-                <span className="tag">Auditing</span>
-              </div>
-              <Link to="/finance" className="learn-more-link mt-3 display-inline-block text-teal font-weight-bold">Learn More &rarr;</Link>
-            </div>
-            <div className="service-card reveal" style={{ transitionDelay: '0.6s' }}>
-              <span className="service-bg-number">06</span>
-              <div className="service-icon-box">📞</div>
-              <h3 className="service-name"><Link to="/engage" className="inherit-color text-decoration-none"><strong className="e-bold">E</strong>ngage - Sales &amp; Call Center</Link></h3>
-              <p className="service-desc">Empathetic customer support and proactive outbound sales to drive conversion.</p>
-              <div className="service-tags">
-                <span className="tag">Outbound Sales</span>
-                <span className="tag">Call Center</span>
-                <span className="tag">Support</span>
-              </div>
-              <Link to="/engage" className="learn-more-link mt-3 display-inline-block text-teal font-weight-bold">Learn More &rarr;</Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="stats-strip bg-teal">
-        <div className="container stats-grid">
-          <div className="stat-block">
-            <div className="stat-number-large" data-target="5">5<span className="stat-suffix">+</span></div>
-            <div className="stat-label-large">Specialized Divisions</div>
-          </div>
-          <div className="stat-divider"></div>
-          <div className="stat-block">
-            <div className="stat-number-large" data-target="100">100<span className="stat-suffix">%</span></div>
-            <div className="stat-label-large">One-Roof Solutions</div>
-          </div>
-          <div className="stat-divider"></div>
-          <div className="stat-block">
-            <div className="stat-number-large" data-target="360">360<span className="stat-suffix">&deg;</span></div>
-            <div className="stat-label-large">Business Coverage</div>
-          </div>
-          <div className="stat-divider"></div>
-          <div className="stat-block">
-            <div className="stat-number-large" data-static="true">2019</div>
-            <div className="stat-label-large">Established</div>
-          </div>
-        </div>
-      </section>
-
-      <section id="why-esafe" className="why-section">
-        <div className="why-glow"></div>
-        <div className="container why-grid">
-          <div className="why-content reveal-left">
-            <span className="section-label">THE ESAFE ADVANTAGE</span>
-            <h2 className="section-title text-white">Why Businesses <span className="text-teal">Trust ESafe</span></h2>
-            <p className="section-desc text-white-muted">
-              We go beyond simple service delivery. We become your dedicated partners in growth, ensuring every solution
-              is structurally sound, scalable, and tailored to your specific market needs.
+          <div style={{ textAlign: 'center', marginBottom: '60px' }}>
+            <span style={{
+              fontFamily: 'var(--font-body)',
+              fontWeight: '600',
+              fontSize: '0.85rem',
+              letterSpacing: '0.08em',
+              color: '#2563EB',
+              textTransform: 'uppercase',
+              display: 'block',
+              marginBottom: '12px'
+            }}>
+              OUR EXPERTISE
+            </span>
+            <h2 style={{ fontSize: '2.5rem', fontWeight: '800', color: 'var(--navy)', fontFamily: 'var(--font-heading)' }}>
+              Six Core Divisions. One Roof.
+            </h2>
+            <p style={{ color: 'var(--text-secondary)', maxWidth: '600px', margin: '16px auto 0 auto', fontSize: '1.05rem' }}>
+              Everything your business needs to grow, consolidated into six expert divisions for a seamless partnership.
             </p>
-            <a href="#contact" className="btn btn-primary mt-4">Explore Partnership &rarr;</a>
           </div>
-          <div className="why-pills">
-            <div className="why-pill reveal-right" style={{ transitionDelay: '0.1s' }}>
-              <div className="pill-icon">🏢</div>
-              <div className="pill-text">
-                <h4 className="pill-title">One-Roof Solutions</h4>
-                <p className="pill-desc">All your business needs handled by one unified team, eliminating vendor chaos.</p>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
+            {[
+              {
+                num: '01',
+                title: 'Business Labs - Strategy & Research',
+                desc: 'Comprehensive business blueprints, SWOT analysis, and lead generation to build a solid foundation.',
+                link: '/strategy',
+                tags: ['Business Blueprint', 'Market Analysis', 'KPIs'],
+                icon: '📊'
+              },
+              {
+                num: '02',
+                title: 'Evolve - Technology Solutions',
+                desc: 'Custom POS systems, robust ERPs, Web Development, and Mobile apps tailored to your scale.',
+                link: '/technology',
+                tags: ['Web Dev', 'POS', 'ERP', 'Mobile Apps'],
+                icon: '💻'
+              },
+              {
+                num: '03',
+                title: 'Envision - Marketing & Design',
+                desc: 'Data-driven social media marketing, compelling video production, and unique brand identities.',
+                link: '/envision',
+                tags: ['Social Media', 'Branding', 'Video Ads'],
+                icon: '🎨'
+              },
+              {
+                num: '04',
+                title: 'Elevate - HR Management',
+                desc: 'Streamlined recruitment, corporate training, and modern HR management frameworks.',
+                link: '/hr',
+                tags: ['Recruitment', 'Training', 'Contracting'],
+                icon: '👥'
+              },
+              {
+                num: '05',
+                title: 'Ensure - Finance Solutions',
+                desc: 'Reliable bookkeeping, taxation advice, auditing, and strategic cash flow management.',
+                link: '/finance',
+                tags: ['Accounting', 'Taxation', 'Auditing'],
+                icon: '📈'
+              },
+              {
+                num: '06',
+                title: 'Engage - Sales & Call Center',
+                desc: 'Empathetic customer support and proactive outbound sales to drive conversion.',
+                link: '/engage',
+                tags: ['Outbound Sales', 'Call Center', 'Support'],
+                icon: '📞'
+              }
+            ].map((service, idx) => (
+              <div key={idx} className="service-card" style={{
+                background: '#FFFFFF',
+                borderRadius: '16px',
+                padding: '32px 40px',
+                border: '1px solid rgba(15,31,92,0.08)',
+                borderLeft: '4px solid var(--primary-accent)',
+                boxShadow: '0 4px 20px rgba(15,31,92,0.03)',
+                position: 'relative',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '24px',
+                flexWrap: 'wrap',
+                cursor: 'pointer',
+                transition: 'transform 0.3s, box-shadow 0.3s'
+              }}>
+                {/* Large Background number */}
+                <span style={{
+                  position: 'absolute',
+                  right: '40px',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  fontSize: '100px',
+                  fontWeight: '900',
+                  color: 'rgba(15, 31, 92, 0.04)',
+                  zIndex: 0,
+                  pointerEvents: 'none',
+                  fontFamily: 'var(--font-heading)'
+                }}>
+                  {service.num}
+                </span>
+
+                <div style={{ display: 'flex', gap: '24px', alignItems: 'center', zIndex: 1 }}>
+                  <div style={{ fontSize: '2.5rem' }}>{service.icon}</div>
+                  <div>
+                    <h3 style={{ fontSize: '1.4rem', fontWeight: '800', color: 'var(--navy)', marginBottom: '8px' }}>
+                      {service.title}
+                    </h3>
+                    <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', margin: '0 0 12px 0', maxWidth: '600px' }}>
+                      {service.desc}
+                    </p>
+                    <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                      {service.tags.map((t, i) => (
+                        <span key={i} style={{ background: '#F4F6FB', color: '#2563EB', padding: '4px 10px', borderRadius: '4px', fontSize: '0.75rem', fontWeight: '600' }}>
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div style={{ zIndex: 1 }}>
+                  <Link to={service.link} style={{
+                    color: '#2563EB',
+                    fontWeight: '700',
+                    fontSize: '0.95rem',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                    textDecoration: 'none'
+                  }}>
+                    Explore Division &rarr;
+                  </Link>
+                </div>
               </div>
-            </div>
-            <div className="why-pill reveal-right" style={{ transitionDelay: '0.2s' }}>
-              <div className="pill-icon">🎯</div>
-              <div className="pill-text">
-                <h4 className="pill-title">Personalized Approach</h4>
-                <p className="pill-desc">No cookie-cutter templates. Every strategy is built around your specific goals.</p>
-              </div>
-            </div>
-            <div className="why-pill reveal-right" style={{ transitionDelay: '0.3s' }}>
-              <div className="pill-icon">🛡️</div>
-              <div className="pill-text">
-                <h4 className="pill-title">Safe &amp; Sustainable</h4>
-                <p className="pill-desc">Solutions designed for long-term stability rather than short-term vanity metrics.</p>
-              </div>
-            </div>
-            <div className="why-pill reveal-right" style={{ transitionDelay: '0.4s' }}>
-              <div className="pill-icon">🚀</div>
-              <div className="pill-text">
-                <h4 className="pill-title">Execution Focus</h4>
-                <p className="pill-desc">We don't just plan; we build, deploy, and manage the execution flawlessly.</p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <section id="process" className="process-section">
+      {/* 4. PRODUCTS — POS, ERP, SaaS */}
+      <section id="products" style={{
+        background: '#FFFFFF',
+        padding: '120px 0'
+      }}>
         <div className="container">
-          <div className="section-header reveal">
-            <span className="section-label">HOW WE WORK</span>
-            <h2 className="section-title">From Idea to Reality</h2>
-            <p className="section-header-desc">A structured, transparent process designed to turn your business vision into an executable, scalable reality.</p>
+          <div style={{ textAlign: 'center', marginBottom: '60px' }}>
+            <span style={{
+              fontFamily: 'var(--font-body)',
+              fontWeight: '600',
+              fontSize: '0.85rem',
+              letterSpacing: '0.08em',
+              color: '#2563EB',
+              textTransform: 'uppercase',
+              display: 'block',
+              marginBottom: '12px'
+            }}>
+              OUR SOLUTIONS
+            </span>
+            <h2 style={{ fontSize: '2.5rem', fontWeight: '800', color: 'var(--navy)', fontFamily: 'var(--font-heading)' }}>
+              Built to Optimize. Scaled to Perform.
+            </h2>
+            <p style={{ color: 'var(--text-secondary)', maxWidth: '600px', margin: '16px auto 0 auto', fontSize: '1.05rem' }}>
+              Explore our core operating products engineered to streamline your front-end and back-end business systems.
+            </p>
           </div>
-          <div className="process-grid">
-            <div className="process-line"></div>
-            <div className="process-step reveal" style={{ transitionDelay: '0.1s' }}>
-              <div className="step-circle">01</div>
-              <h4 className="step-title">Discovery &amp; Consultation</h4>
-              <p className="step-desc">We start by understanding your business, your goals, and your current roadblocks.</p>
-            </div>
-            <div className="process-step reveal" style={{ transitionDelay: '0.25s' }}>
-              <div className="step-circle">02</div>
-              <h4 className="step-title">Strategy &amp; Blueprint</h4>
-              <p className="step-desc">Our experts map out a clear, actionable roadmap spanning technology, marketing, and finance.</p>
-            </div>
-            <div className="process-step reveal" style={{ transitionDelay: '0.4s' }}>
-              <div className="step-circle">03</div>
-              <h4 className="step-title">Execution &amp; Delivery</h4>
-              <p className="step-desc">We build, design, and deploy the solutions with precision, keeping you informed at every step.</p>
-            </div>
-            <div className="process-step reveal" style={{ transitionDelay: '0.55s' }}>
-              <div className="step-circle">04</div>
-              <h4 className="step-title">Growth &amp; Optimization</h4>
-              <p className="step-desc">Post-launch, we continuously monitor performance, streamline operations, and drive scaling.</p>
-            </div>
+
+          {/* 3x3 Products grid */}
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+            gap: '28px'
+          }}>
+            {[
+              {
+                title: 'Enterprise ERP',
+                desc: 'Consolidate supply chain, accounting, and inventory into a single light-mode dashboard.',
+                features: ['Multi-branch inventory control', 'Automated financial audits', 'Supply chain tracking'],
+                type: 'ERP'
+              },
+              {
+                title: 'Retail POS Systems',
+                desc: 'Sleek checkout experiences engineered for hardware independence and lightning fast sync.',
+                features: ['Real-time offline sync', 'Comprehensive tax invoicing', 'Customer loyalty engine'],
+                type: 'POS'
+              },
+              {
+                title: 'AI Customer Chatbot',
+                desc: '24/7 client engagement automation with direct lead generation and multi-platform sync.',
+                features: ['Natural language processing', 'Direct CRM lead push', 'WhatsApp/Web integration'],
+                type: 'AI'
+              },
+              {
+                title: 'LMS Academy Platform',
+                desc: 'Empower corporate training with structured course creation and student progress modules.',
+                features: ['Interactive quiz builder', 'Detailed analytics reports', 'Certification manager'],
+                type: 'SaaS'
+              },
+              {
+                title: 'School Management',
+                desc: 'Digital campus operations linking teachers, parents, and administrative staff.',
+                features: ['Fee management system', 'Attendance & grading portals', 'Time-table optimizer'],
+                type: 'SaaS'
+              },
+              {
+                title: 'Masjidh Insight Portal',
+                desc: 'Modern community management linking masjid administration with donation tracking.',
+                features: ['Donation & accounting auditing', 'Community announcement boards', 'Membership analytics'],
+                type: 'SaaS'
+              }
+            ].map((product, idx) => (
+              <div key={idx} className="glass-card" style={{
+                padding: '36px',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between'
+              }}>
+                <div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+                    <span style={{ fontSize: '0.75rem', fontWeight: '700', letterSpacing: '0.08em', color: '#2563EB', textTransform: 'uppercase' }}>
+                      {product.type}
+                    </span>
+                    <span style={{ fontSize: '1.5rem' }}>
+                      {product.type === 'ERP' ? '🏢' : product.type === 'POS' ? '🛒' : product.type === 'AI' ? '🤖' : '💻'}
+                    </span>
+                  </div>
+                  <h3 style={{ fontSize: '1.35rem', fontWeight: '800', color: 'var(--navy)', marginBottom: '12px' }}>
+                    {product.title}
+                  </h3>
+                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '20px', lineHeight: '1.6' }}>
+                    {product.desc}
+                  </p>
+                  <ul style={{ padding: 0, margin: '0 0 24px 0', listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    {product.features.map((f, i) => (
+                      <li key={i} style={{ fontSize: '0.85rem', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <span style={{ color: '#10B981', fontWeight: '800' }}>✓</span>
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <a href="#contact" className="btn-request-demo" style={{
+                  background: 'var(--navy)',
+                  color: '#FFFFFF',
+                  padding: '10px 16px',
+                  borderRadius: '6px',
+                  fontWeight: '600',
+                  fontSize: '0.85rem',
+                  textAlign: 'center',
+                  display: 'block',
+                  textDecoration: 'none',
+                  transition: 'background 0.3s'
+                }}
+                onMouseEnter={(e) => e.currentTarget.style.background = '#0A1540'}
+                onMouseLeave={(e) => e.currentTarget.style.background = 'var(--navy)'}
+                >
+                  Request Demo
+                </a>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
+      {/* 5. CLIENT / TESTIMONIALS SECTION */}
       <section id="testimonials" className="testimonials-section">
         <div className="container">
-          <div className="section-header text-center reveal-up">
-            <span className="section-subtitle">OUR PARTNERS</span>
-            <h2 className="section-title text-white">Trusted by <span className="text-teal">Industry Leaders</span></h2>
-            <p className="section-desc text-white-muted mx-auto">See what our clients have to say about partnering with ESafe Solutions.</p>
+          <div style={{ textAlign: 'center', marginBottom: '60px' }}>
+            <span style={{
+              fontFamily: 'var(--font-body)',
+              fontWeight: '600',
+              fontSize: '0.85rem',
+              letterSpacing: '0.08em',
+              color: '#0EA5E9',
+              textTransform: 'uppercase',
+              display: 'block',
+              marginBottom: '12px'
+            }}>
+              BRANDS THAT CHOSE ESAFE
+            </span>
+            <h2 style={{ fontSize: '2.5rem', fontWeight: '800', color: 'var(--white)', fontFamily: 'var(--font-heading)' }}>
+              Trusted by Sri Lanka's Most Ambitious Brands
+            </h2>
+            <p style={{ color: 'rgba(255,255,255,0.7)', maxWidth: '600px', margin: '16px auto 0 auto', fontSize: '1.05rem' }}>
+              See how we've helped our partners transition into scalable, digital-first operations.
+            </p>
           </div>
-          <div className="clients-marquee mt-5 reveal-up">
-            <div className="clients-track">
-              <div className="client-logo">Global Tech</div>
-              <div className="client-logo">Nexus Corp</div>
-              <div className="client-logo">Alpha Retail</div>
-              <div className="client-logo">Quantum Finance</div>
-              <div className="client-logo">Horizon Health</div>
-              <div className="client-logo">Global Tech</div>
-              <div className="client-logo">Nexus Corp</div>
-              <div className="client-logo">Alpha Retail</div>
-              <div className="client-logo">Quantum Finance</div>
-              <div className="client-logo">Horizon Health</div>
-            </div>
+
+          {/* Client Logos Grid */}
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
+            gap: '20px',
+            alignItems: 'center',
+            justifyItems: 'center',
+            background: 'rgba(255, 255, 255, 0.03)',
+            padding: '40px',
+            borderRadius: '16px',
+            border: '1px solid rgba(255, 255, 255, 0.08)',
+            marginBottom: '60px'
+          }}>
+            {[
+              { name: 'Vepay.io', hoverColor: '#2563EB' },
+              { name: 'CBT.lk', hoverColor: '#10B981' },
+              { name: 'Hadramout Premium', hoverColor: '#D97706' },
+              { name: 'OSaka City', hoverColor: '#EF4444' },
+              { name: 'Aayidhiya Bakers', hoverColor: '#F59E0B' },
+              { name: 'Zony Spices', hoverColor: '#DC2626' },
+              { name: 'iKing Clothings', hoverColor: '#8B5CF6' }
+            ].map((logo, idx) => (
+              <span key={idx} style={{
+                fontSize: '1.2rem',
+                fontWeight: '800',
+                color: 'rgba(255, 255, 255, 0.4)',
+                cursor: 'pointer',
+                transition: 'color 0.3s, transform 0.3s'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.color = logo.hoverColor;
+                e.currentTarget.style.transform = 'scale(1.08)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.color = 'rgba(255, 255, 255, 0.4)';
+                e.currentTarget.style.transform = 'none';
+              }}
+              >
+                {logo.name}
+              </span>
+            ))}
           </div>
-          <div className="testimonials-grid mt-5">
-            <div className="testimonial-card reveal-up" style={{ transitionDelay: '0.1s' }}>
-              <div className="testimonial-stars">★★★★★</div>
-              <p className="testimonial-text">"ESafe transformed our operations. Their POS and ERP integration was seamless and saved us countless hours."</p>
-              <div className="testimonial-author">
-                <div className="author-info">
-                  <h4>Sarah Jenkins</h4>
-                  <span>CEO, Alpha Retail</span>
-                </div>
+
+          {/* Testimonial cards */}
+          <div className="testimonials-grid">
+            <div className="testimonial-card">
+              <div style={{ color: '#F59E0B', marginBottom: '16px', fontSize: '1rem' }}>★★★★★</div>
+              <p style={{ fontSize: '0.95rem', lineHeight: '1.7', opacity: 0.9, marginBottom: '24px', fontStyle: 'italic' }}>
+                "They crafted the Business Blueprint that guides our operations. The custom technology stack and marketing campaign gave us an incredible launchpad."
+              </p>
+              <div style={{ borderTop: '1px solid rgba(255, 255, 255, 0.1)', paddingTop: '16px' }}>
+                <h4 style={{ margin: 0, fontSize: '1rem', fontWeight: '700', color: 'var(--white)' }}>M. Ikram</h4>
+                <span style={{ fontSize: '0.8rem', opacity: 0.6 }}>Co-Founder, CBT.lk</span>
               </div>
             </div>
-            <div className="testimonial-card reveal-up" style={{ transitionDelay: '0.2s' }}>
-              <div className="testimonial-stars">★★★★★</div>
-              <p className="testimonial-text">"A true end-to-end partner. From branding to our custom web app, ESafe handled everything flawlessly under one roof."</p>
-              <div className="testimonial-author">
-                <div className="author-info">
-                  <h4>David Chen</h4>
-                  <span>Founder, Nexus Corp</span>
-                </div>
+
+            <div className="testimonial-card">
+              <div style={{ color: '#F59E0B', marginBottom: '16px', fontSize: '1rem' }}>★★★★★</div>
+              <p style={{ fontSize: '0.95rem', lineHeight: '1.7', opacity: 0.9, marginBottom: '24px', fontStyle: 'italic' }}>
+                "Deep research and technical infrastructure essential for our global success. ESafe built our web gateways and payment APIs with maximum reliability."
+              </p>
+              <div style={{ borderTop: '1px solid rgba(255, 255, 255, 0.1)', paddingTop: '16px' }}>
+                <h4 style={{ margin: 0, fontSize: '1rem', fontWeight: '700', color: 'var(--white)' }}>Mafaz Jaufer</h4>
+                <span style={{ fontSize: '0.8rem', opacity: 0.6 }}>VP of Engineering, Vepay Inc (USA)</span>
               </div>
             </div>
-            <div className="testimonial-card reveal-up" style={{ transitionDelay: '0.3s' }}>
-              <div className="testimonial-stars">★★★★★</div>
-              <p className="testimonial-text">"The strategy and HR solutions provided by ESafe allowed us to scale our team 3x without breaking our culture."</p>
-              <div className="testimonial-author">
-                <div className="author-info">
-                  <h4>Michael Silva</h4>
-                  <span>Director, Horizon Health</span>
-                </div>
+
+            <div className="testimonial-card">
+              <div style={{ color: '#F59E0B', marginBottom: '16px', fontSize: '1rem' }}>★★★★★</div>
+              <p style={{ fontSize: '0.95rem', lineHeight: '1.7', opacity: 0.9, marginBottom: '24px', fontStyle: 'italic' }}>
+                "Strategy and finance accounting under one roof saved us enormous time and resources. They are the most professional operators in Sri Lanka."
+              </p>
+              <div style={{ borderTop: '1px solid rgba(255, 255, 255, 0.1)', paddingTop: '16px' }}>
+                <h4 style={{ margin: 0, fontSize: '1rem', fontWeight: '700', color: 'var(--white)' }}>Mohamed Farhan</h4>
+                <span style={{ fontSize: '0.8rem', opacity: 0.6 }}>Managing Director, Services Co.</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="contact" className="contact-section">
-        <div className="container contact-grid">
-          <div className="contact-info reveal-left">
-            <span className="section-label">CONNECT WITH US</span>
-            <h2 className="section-title">Let's <span className="text-teal">Start</span> Your Journey</h2>
-            <p className="section-desc">
-              Ready to safely transform and grow your business? Reach out to us for a free consultation.
-            </p>
-            <div className="contact-items">
-              <div className="contact-item">
-                <div className="c-icon">📍</div>
-                <div className="c-details">
-                  <span className="c-label">Location</span>
-                  <span className="c-value">Mawanella, Kegalle 71500, Sri Lanka</span>
+      {/* 6. LEAD FORM + FRAPPE APPOINTMENT */}
+      <section id="contact" style={{
+        background: 'var(--bg-light)',
+        padding: '120px 0'
+      }}>
+        <div className="container">
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gap: '60px',
+            alignItems: 'start'
+          }}>
+            {/* Left Column */}
+            <div>
+              <span style={{
+                fontFamily: 'var(--font-body)',
+                fontWeight: '600',
+                fontSize: '0.85rem',
+                letterSpacing: '0.08em',
+                color: '#2563EB',
+                textTransform: 'uppercase',
+                display: 'block',
+                marginBottom: '12px'
+              }}>
+                CONNECT WITH US
+              </span>
+              <h2 style={{
+                fontSize: '2.5rem',
+                fontWeight: '800',
+                color: 'var(--navy)',
+                marginBottom: '20px',
+                fontFamily: 'var(--font-heading)',
+                lineHeight: '1.2'
+              }}>
+                Let's Start Your Journey
+              </h2>
+              <p style={{
+                color: 'var(--text-secondary)',
+                fontSize: '1.05rem',
+                lineHeight: '1.7',
+                marginBottom: '36px'
+              }}>
+                Ready to safely transform and grow your business? Reach out to us for a free consultation.
+              </p>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '0.95rem', fontWeight: '600', color: 'var(--navy)' }}>
+                  <span style={{ color: '#0EA5E9', fontWeight: '800' }}>✓</span>
+                  <span>Free Consultation</span>
                 </div>
-              </div>
-              <div className="contact-item">
-                <div className="c-icon">🌐</div>
-                <div className="c-details">
-                  <span className="c-label">Website</span>
-                  <a href="https://esafesolutions.co" target="_blank" rel="noreferrer" className="c-value link">esafesolutions.co</a>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '0.95rem', fontWeight: '600', color: 'var(--navy)' }}>
+                  <span style={{ color: '#0EA5E9', fontWeight: '800' }}>✓</span>
+                  <span>24hr Expert Response</span>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '0.95rem', fontWeight: '600', color: 'var(--navy)' }}>
+                  <span style={{ color: '#0EA5E9', fontWeight: '800' }}>✓</span>
+                  <span>No Initial Lock-in Contract</span>
                 </div>
               </div>
             </div>
-          </div>
-          <div className="contact-form-wrapper reveal-right">
-            <form id="contactForm" className="contact-form" onSubmit={(e) => { e.preventDefault(); alert("Thank you! Your message has been sent. We'll be in touch shortly."); e.target.reset(); }}>
-              <div className="form-row">
-                <div className="form-group">
-                  <label htmlFor="fname">First Name</label>
-                  <input type="text" id="fname" name="fname" placeholder="John" required />
+
+            {/* Right Column: Frappe Lead Form */}
+            <div className="glass-card" style={{
+              padding: '40px',
+              background: '#FFFFFF',
+              border: '1px solid rgba(15, 31, 92, 0.10)',
+              borderRadius: '12px',
+              boxShadow: '0 8px 32px rgba(15, 31, 92, 0.05)'
+            }}>
+              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                  <label htmlFor="fname" style={{ fontSize: '0.85rem', fontWeight: '600', color: 'var(--navy)' }}>First Name</label>
+                  <input
+                    type="text"
+                    id="fname"
+                    placeholder="John"
+                    required
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    style={{
+                      padding: '12px 16px',
+                      borderRadius: '12px',
+                      border: '1px solid rgba(15, 31, 92, 0.15)',
+                      background: '#FFFFFF',
+                      fontSize: '0.95rem',
+                      outline: 'none',
+                      transition: 'border-color 0.3s'
+                    }}
+                    onFocus={(e) => e.target.style.borderColor = '#2563EB'}
+                    onBlur={(e) => e.target.style.borderColor = 'rgba(15, 31, 92, 0.15)'}
+                  />
                 </div>
-                <div className="form-group">
-                  <label htmlFor="lname">Last Name</label>
-                  <input type="text" id="lname" name="lname" placeholder="Doe" />
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                  <label htmlFor="email" style={{ fontSize: '0.85rem', fontWeight: '600', color: 'var(--navy)' }}>Email Address</label>
+                  <input
+                    type="email"
+                    id="email"
+                    placeholder="john@company.com"
+                    required
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    style={{
+                      padding: '12px 16px',
+                      borderRadius: '12px',
+                      border: '1px solid rgba(15, 31, 92, 0.15)',
+                      background: '#FFFFFF',
+                      fontSize: '0.95rem',
+                      outline: 'none',
+                      transition: 'border-color 0.3s'
+                    }}
+                    onFocus={(e) => e.target.style.borderColor = '#2563EB'}
+                    onBlur={(e) => e.target.style.borderColor = 'rgba(15, 31, 92, 0.15)'}
+                  />
                 </div>
-              </div>
-              <div className="form-group">
-                <label htmlFor="email">Email Address</label>
-                <input type="email" id="email" name="email" placeholder="john@company.com" required />
-              </div>
-              <div className="form-group">
-                <label htmlFor="company">Company Name</label>
-                <input type="text" id="company" name="company" placeholder="Your Business" />
-              </div>
-              <div className="form-group">
-                <label htmlFor="service">Service Division</label>
-                <div className="select-wrapper">
-                  <select id="service" name="service">
-                    <option value="All / Not Sure Yet">All / Not Sure Yet</option>
-                    <option value="Business Labs - Strategy &amp; Research">Business Labs - Strategy &amp; Research</option>
-                    <option value="Evolve - Technology Solutions">Evolve - Technology Solutions</option>
-                    <option value="Envision - Marketing &amp; Design">Envision - Marketing &amp; Design</option>
-                    <option value="Elevate - HR Management">Elevate - HR Management</option>
-                    <option value="Ensure - Finance Solutions">Ensure - Finance Solutions</option>
-                    <option value="Engage - Sales &amp; Call Center">Engage - Sales &amp; Call Center</option>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                  <label htmlFor="company" style={{ fontSize: '0.85rem', fontWeight: '600', color: 'var(--navy)' }}>Company Name</label>
+                  <input
+                    type="text"
+                    id="company"
+                    placeholder="Your Business"
+                    value={formData.company}
+                    onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                    style={{
+                      padding: '12px 16px',
+                      borderRadius: '12px',
+                      border: '1px solid rgba(15, 31, 92, 0.15)',
+                      background: '#FFFFFF',
+                      fontSize: '0.95rem',
+                      outline: 'none',
+                      transition: 'border-color 0.3s'
+                    }}
+                    onFocus={(e) => e.target.style.borderColor = '#2563EB'}
+                    onBlur={(e) => e.target.style.borderColor = 'rgba(15, 31, 92, 0.15)'}
+                  />
+                </div>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                  <label htmlFor="service" style={{ fontSize: '0.85rem', fontWeight: '600', color: 'var(--navy)' }}>Service Division</label>
+                  <select
+                    id="service"
+                    value={formData.division}
+                    onChange={(e) => setFormData({ ...formData, division: e.target.value })}
+                    style={{
+                      padding: '12px 16px',
+                      borderRadius: '12px',
+                      border: '1px solid rgba(15, 31, 92, 0.15)',
+                      background: '#FFFFFF',
+                      fontSize: '0.95rem',
+                      outline: 'none',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    <option>Business Labs - Strategy &amp; Research</option>
+                    <option>Evolve - Technology Solutions</option>
+                    <option>Envision - Marketing &amp; Design</option>
+                    <option>Elevate - HR Management</option>
+                    <option>Ensure - Finance Solutions</option>
+                    <option>Engage - Sales &amp; Call Center</option>
                   </select>
                 </div>
-              </div>
-              <div className="form-group">
-                <label htmlFor="message">Message</label>
-                <textarea id="message" name="message" placeholder="Tell us about your project..." required></textarea>
-              </div>
-              <button type="submit" className="btn btn-primary btn-submit">Send Message &rarr;</button>
-            </form>
-          </div>
-        </div>
-      </section>
 
-      <section className="cta-banner">
-        <div className="cta-glow"></div>
-        <div className="container cta-content reveal">
-          <h2 className="cta-title">Ready to Explore <span className="text-teal">Safe Solutions</span> for Your Business?</h2>
-          <p className="cta-desc">Join the growing number of startups and SMEs trusting ESafe to handle their technology, strategy, marketing, and finance.</p>
-          <div className="cta-buttons">
-            <a href="#contact" className="btn btn-primary">Get Free Consultation &rarr;</a>
-            <a href="#services" className="btn btn-white">View All Services</a>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                  <label htmlFor="message" style={{ fontSize: '0.85rem', fontWeight: '600', color: 'var(--navy)' }}>Message</label>
+                  <textarea
+                    id="message"
+                    placeholder="Tell us about your project..."
+                    required
+                    rows={4}
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    style={{
+                      padding: '12px 16px',
+                      borderRadius: '12px',
+                      border: '1px solid rgba(15, 31, 92, 0.15)',
+                      background: '#FFFFFF',
+                      fontSize: '0.95rem',
+                      outline: 'none',
+                      resize: 'none',
+                      transition: 'border-color 0.3s'
+                    }}
+                    onFocus={(e) => e.target.style.borderColor = '#2563EB'}
+                    onBlur={(e) => e.target.style.borderColor = 'rgba(15, 31, 92, 0.15)'}
+                  ></textarea>
+                </div>
+
+                <button type="submit" style={{
+                  background: 'var(--navy)',
+                  color: '#FFFFFF',
+                  padding: '14px',
+                  borderRadius: '12px',
+                  fontWeight: '700',
+                  fontSize: '1rem',
+                  border: 'none',
+                  cursor: 'pointer',
+                  transition: 'background 0.3s'
+                }}
+                onMouseEnter={(e) => e.currentTarget.style.background = '#2563EB'}
+                onMouseLeave={(e) => e.currentTarget.style.background = 'var(--navy)'}
+                >
+                  Send Message &rarr;
+                </button>
+              </form>
+
+              {/* Success Toast */}
+              {showToast && (
+                <div style={{
+                  marginTop: '20px',
+                  padding: '12px 20px',
+                  background: '#FFFFFF',
+                  border: '1px solid rgba(15, 31, 92, 0.1)',
+                  borderRadius: '50px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  boxShadow: '0 4px 16px rgba(15, 31, 92, 0.08)',
+                  justifyContent: 'center'
+                }}>
+                  <span style={{ color: '#0ea5e9', fontWeight: '800' }}>✓</span>
+                  <span style={{ fontSize: '0.9rem', color: 'var(--navy)', fontWeight: '600' }}>We'll reach you within 24 hours</span>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Frappe Appointment Embed Wrapper */}
+          <div className="frappe-appointment-wrapper" style={{
+            marginTop: '80px',
+            background: '#FFFFFF',
+            borderRadius: '16px',
+            border: '1px solid rgba(15,31,92,0.10)',
+            padding: '40px',
+            boxShadow: '0 4px 24px rgba(15,31,92,0.04)',
+            textAlign: 'center'
+          }}>
+            <h3 style={{ fontSize: '1.5rem', fontWeight: '800', color: 'var(--navy)', marginBottom: '12px' }}>
+              Prefer a Scheduled Call?
+            </h3>
+            <p style={{ color: 'var(--text-secondary)', marginBottom: '30px', fontSize: '0.95rem' }}>
+              Select a convenient slot directly in our team calendar below.
+            </p>
+            {/* Styled Calendar Container Mockup */}
+            <div style={{
+              border: '1px solid rgba(15, 31, 92, 0.08)',
+              borderRadius: '12px',
+              padding: '24px',
+              background: '#F4F6FB',
+              maxWidth: '640px',
+              margin: '0 auto'
+            }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', borderBottom: '1px solid rgba(15,31,92,0.08)', paddingBottom: '10px' }}>
+                <span style={{ fontWeight: '700', color: 'var(--navy)', fontSize: '0.9rem' }}>June 2026</span>
+                <div style={{ display: 'flex', gap: '8px' }}>
+                  <button style={{ padding: '4px 8px', background: '#FFFFFF', border: '1px solid rgba(15,31,92,0.1)', borderRadius: '4px', fontSize: '0.8rem' }}>&larr;</button>
+                  <button style={{ padding: '4px 8px', background: '#FFFFFF', border: '1px solid rgba(15,31,92,0.1)', borderRadius: '4px', fontSize: '0.8rem' }}>&rarr;</button>
+                </div>
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '8px', fontSize: '0.8rem', fontWeight: '600', color: 'var(--text-secondary)' }}>
+                <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                {[...Array(30)].map((_, idx) => (
+                  <span key={idx} style={{
+                    padding: '8px',
+                    background: idx === 25 ? '#2563EB' : '#FFFFFF',
+                    color: idx === 25 ? '#FFFFFF' : 'var(--text-primary)',
+                    borderRadius: '6px',
+                    fontWeight: idx === 25 ? '700' : '500',
+                    border: '1px solid rgba(15,31,92,0.04)',
+                    cursor: 'pointer'
+                  }}
+                  onMouseEnter={(e) => { if (idx !== 25) e.currentTarget.style.background = '#EEF2FF' }}
+                  onMouseLeave={(e) => { if (idx !== 25) e.currentTarget.style.background = '#FFFFFF' }}
+                  onClick={() => alert(`Slot selected for June ${idx + 1}, 2026. Our consultant will contact you via email.`)}
+                  >
+                    {idx + 1}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>

@@ -1,26 +1,66 @@
-import React from 'react';
-import { Routes, Route } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Home from './pages/Home';
 import Placeholder from './pages/Placeholder';
+import WhoWeAre from './pages/WhoWeAre';
 import Products from './pages/Products';
 import About from './pages/About';
+import Strategy from './pages/Strategy';
+import Technology from './pages/Technology';
+import Envision from './pages/Envision';
+import HR from './pages/HR';
+import Finance from './pages/Finance';
+import Engage from './pages/Engage';
 import Careers from './pages/Careers';
 import Community from './pages/Community';
 import Blog from './pages/Blog';
 import Clients from './pages/Clients';
 
 function App() {
+  const location = useLocation();
+
+  useEffect(() => {
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px 0px -10% 0px',
+      threshold: 0.1,
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    const revealElements = document.querySelectorAll(
+      '.reveal, .reveal-up, .reveal-left, .reveal-right'
+    );
+
+    revealElements.forEach((el) => {
+      if (!el.classList.contains('visible')) {
+        observer.observe(el);
+      }
+    });
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [location.pathname]);
+
   return (
     <Routes>
       <Route path="/" element={<Home />} />
-      <Route path="/who-we-are" element={<Placeholder title="Who We Are" />} />
+      <Route path="/who-we-are" element={<WhoWeAre />} />
       <Route path="/about" element={<About />} />
-      <Route path="/strategy" element={<Placeholder title="Business Labs - Strategy &amp; Research" />} />
-      <Route path="/technology" element={<Placeholder title="Evolve - Technology Solutions" />} />
-      <Route path="/envision" element={<Placeholder title="Envision - Marketing &amp; Design" />} />
-      <Route path="/hr" element={<Placeholder title="Elevate - HR Management" />} />
-      <Route path="/finance" element={<Placeholder title="Ensure - Finance Solutions" />} />
-      <Route path="/engage" element={<Placeholder title="Engage - Sales &amp; Call Center" />} />
+      <Route path="/strategy" element={<Strategy />} />
+      <Route path="/technology" element={<Technology />} />
+      <Route path="/envision" element={<Envision />} />
+      <Route path="/hr" element={<HR />} />
+      <Route path="/finance" element={<Finance />} />
+      <Route path="/engage" element={<Engage />} />
       <Route path="/products" element={<Products />} />
       <Route path="/careers" element={<Careers />} />
       <Route path="/community" element={<Community />} />

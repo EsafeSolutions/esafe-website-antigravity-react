@@ -1,7 +1,7 @@
 .hr-page .sector-header {
     padding: 180px 0 100px;
-    background-color: #1a1525;
-    color: var(--white);
+    background: radial-gradient(circle at top center, #EEF2FF 0%, #FFFFFF 100%); border-bottom: 1px solid rgba(15, 31, 92, 0.08);
+    color: var(--navy);
     text-align: center;
     position: relative;
     overflow: hidden;
@@ -40,13 +40,13 @@
 .hr-page .sector-icon {
     width: 80px;
     height: 80px;
-    background: rgba(255, 152, 0, 0.1);
+    background: rgba(37, 99, 235, 0.08);
     border-radius: 24px;
     display: flex;
     align-items: center;
     justify-content: center;
     margin: 0 auto 20px;
-    color: #ff9800;
+    color: var(--primary-accent);
     transition: border-radius 0.3s ease;
 }
 
@@ -62,7 +62,7 @@
 
 .hr-page .sector-subtitle {
     font-size: 1.5rem;
-    color: var(--teal-pale);
+    color: var(--text-secondary);
     max-width: 800px;
     margin: 0 auto;
 }
@@ -78,22 +78,8 @@
     margin-top: 50px;
 }
 
-.hr-page .offering-card {
-    background: var(--white);
-    padding: 40px;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-    border-top: 4px solid #ff9800;
-    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s;
-}
 
-.hr-page .offering-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 20px 40px rgba(255, 152, 0, 0.15);
-}
 
-.hr-page .offering-title {
-    font-size: 1.5rem;
-    color: var(--navy);
-    margin-bottom: 15px;
-}
+
+
+

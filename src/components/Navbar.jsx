@@ -1,14 +1,23 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
 const Navbar = () => {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   const toggleMobileNav = () => setIsMobileOpen(!isMobileOpen);
 
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
     <>
-      <header id="header">
+      <header id="header" className={isScrolled ? 'scrolled' : ''}>
         <nav className="container nav-container">
           <Link to="/" className="logo">
             <img src="/logo-horizontal-dark.png" alt="ESafe Solutions" className="logo-img" id="navLogo" />

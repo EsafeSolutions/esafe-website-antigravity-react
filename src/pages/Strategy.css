@@ -1,7 +1,7 @@
 .strategy-page .sector-header {
     padding: 180px 0 100px;
-    background-color: #0A1128;
-    color: var(--white);
+    background: radial-gradient(circle at top center, #EEF2FF 0%, #FFFFFF 100%); border-bottom: 1px solid rgba(15, 31, 92, 0.08);
+    color: var(--navy);
     text-align: center;
     position: relative;
     overflow: hidden;
@@ -11,7 +11,7 @@
     position: absolute;
     inset: 0;
     background: conic-gradient(from 0deg at 50% 50%, transparent 0%, rgba(0, 184, 169, 0.2) 30%, transparent 40%);
-    animation: radar-sweep 6s linear infinite;
+    animation: none;
     z-index: 0;
     border-radius: 50%;
     transform: scale(2);
@@ -36,13 +36,13 @@
 .strategy-page .sector-icon {
     width: 80px;
     height: 80px;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(37, 99, 235, 0.08);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     margin: 0 auto 20px;
-    color: var(--teal);
+    color: var(--primary-accent);
 }
 
 .strategy-page .sector-title {
@@ -53,7 +53,7 @@
 
 .strategy-page .sector-subtitle {
     font-size: 1.5rem;
-    color: var(--teal-pale);
+    color: var(--text-secondary);
     max-width: 800px;
     margin: 0 auto;
 }
@@ -69,22 +69,8 @@
     margin-top: 50px;
 }
 
-.strategy-page .offering-card {
-    background: var(--white);
-    padding: 40px;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-    border-top: 4px solid var(--teal);
-    transition: transform 0.3s, box-shadow 0.3s;
-}
 
-.strategy-page .offering-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 15px 40px rgba(0, 184, 169, 0.15);
-}
 
-.strategy-page .offering-title {
-    font-size: 1.5rem;
-    color: var(--navy);
-    margin-bottom: 15px;
-}
+
+
+

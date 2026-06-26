@@ -1,7 +1,7 @@
 .technology-page .sector-header {
     padding: 180px 0 100px;
-    background-color: #050b14;
-    color: var(--white);
+    background: radial-gradient(circle at top center, #EEF2FF 0%, #FFFFFF 100%); border-bottom: 1px solid rgba(15, 31, 92, 0.08);
+    color: var(--navy);
     text-align: center;
     position: relative;
     overflow: hidden;
@@ -12,7 +12,7 @@
     inset: 0;
     background: repeating-linear-gradient(180deg, rgba(0, 229, 255, 0.0) 0%, rgba(0, 229, 255, 0.15) 50%, rgba(0, 229, 255, 0.0) 100%);
     background-size: 100% 200%;
-    animation: data-stream 3s linear infinite;
+    animation: none;
     z-index: 0;
 }
 @keyframes data-stream {
@@ -34,20 +34,20 @@
 .technology-page .sector-icon {
     width: 80px;
     height: 80px;
-    background: rgba(0, 229, 255, 0.1);
+    background: rgba(37, 99, 235, 0.08);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     margin: 0 auto 20px;
-    color: #00e5ff;
-    box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
-    animation: pulse-glow 2s infinite alternate;
+    color: var(--primary-accent);
+    box-shadow: none;
+    animation: none;
 }
 
 @keyframes pulse-glow {
-    from { box-shadow: 0 0 10px rgba(0, 229, 255, 0.1); }
-    to { box-shadow: 0 0 30px rgba(0, 229, 255, 0.4); }
+    from { box-shadow: none; }
+    to { box-shadow: none; }
 }
 
 .technology-page .sector-title {
@@ -58,7 +58,7 @@
 
 .technology-page .sector-subtitle {
     font-size: 1.5rem;
-    color: var(--teal-pale);
+    color: var(--text-secondary);
     max-width: 800px;
     margin: 0 auto;
 }
@@ -74,24 +74,8 @@
     margin-top: 50px;
 }
 
-.technology-page .offering-card {
-    background: var(--white);
-    padding: 40px;
-    border-radius: 8px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-    border-top: 4px solid #00e5ff;
-    border-bottom: 4px solid transparent;
-    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-}
 
-.technology-page .offering-card:hover {
-    transform: scale(1.03);
-    border-bottom: 4px solid #00e5ff;
-    box-shadow: 0 20px 40px rgba(0, 229, 255, 0.15);
-}
 
-.technology-page .offering-title {
-    font-size: 1.5rem;
-    color: var(--navy);
-    margin-bottom: 15px;
-}
+
+
+

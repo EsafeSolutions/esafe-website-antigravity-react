@@ -9,8 +9,8 @@
     position: relative;
     padding: 180px 0 60px;
     text-align: center;
-    background-color: #0A1128;
-    color: var(--white);
+    background: radial-gradient(circle at top center, #EEF2FF 0%, #FFFFFF 100%); border-bottom: 1px solid rgba(15, 31, 92, 0.08);
+    color: var(--navy);
     overflow: hidden;
     border-bottom: 1px solid rgba(37, 99, 235, 0.15);
 }
@@ -39,9 +39,9 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: rgba(0, 184, 169, 0.15);
+    background: rgba(37, 99, 235, 0.08);
     border: 1px solid rgba(0, 184, 169, 0.3);
-    color: var(--teal);
+    color: var(--primary-accent);
     padding: 6px 16px;
     border-radius: 50px;
     font-size: 0.85rem;
@@ -88,13 +88,13 @@
 }
 
 .db-status-badge.sandbox {
-    background-color: rgba(205, 127, 50, 0.15);
-    color: #FFA726;
+    background-color: rgba(37, 99, 235, 0.08);
+    color: var(--primary-accent);
     border-color: rgba(255, 167, 38, 0.3);
 }
 
 .db-status-badge.sandbox .status-dot {
-    background-color: #FFA726;
+    background: radial-gradient(circle at top center, #EEF2FF 0%, #FFFFFF 100%); border-bottom: 1px solid rgba(15, 31, 92, 0.08);
     box-shadow: 0 0 10px #FFA726;
 }
 
@@ -111,7 +111,7 @@
     bottom: calc(100% + 12px);
     right: 0;
     width: 280px;
-    background-color: #ffffff;
+    background: radial-gradient(circle at top center, #EEF2FF 0%, #FFFFFF 100%); border-bottom: 1px solid rgba(15, 31, 92, 0.08);
     border: 1px solid rgba(37, 99, 235, 0.3);
     border-radius: var(--radius-md);
     padding: 14px;
@@ -191,7 +191,7 @@
 }
 
 .overall-rating-bar {
-    background: #ffffff;
+    background: radial-gradient(circle at top center, #EEF2FF 0%, #FFFFFF 100%); border-bottom: 1px solid rgba(15, 31, 92, 0.08);
     border: 1px solid rgba(0, 0, 0, 0.1);
     border-radius: var(--radius-md);
     padding: 16px 20px;
@@ -220,7 +220,7 @@
 .star-rating-read {
     display: flex;
     gap: 4px;
-    color: #F59E0B;
+    color: var(--primary-accent);
     font-size: 1.1rem;
 }
 
@@ -246,7 +246,7 @@
     display: flex;
     gap: 8px;
     font-size: 2.2rem;
-    color: #94a3b8;
+    color: var(--primary-accent);
     margin-top: 6px;
 }
 
@@ -262,7 +262,7 @@
 
 .star-btn.active, 
 .star-btn.hover {
-    color: #F59E0B;
+    color: var(--primary-accent);
     text-shadow: 0 0 15px rgba(245, 158, 11, 0.15);
 }
 
@@ -283,7 +283,7 @@
 
 .login-warning {
     font-size: 0.78rem;
-    color: #ff6b6b;
+    color: var(--primary-accent);
     font-weight: 500;
 }
 
@@ -366,7 +366,7 @@
 .filter-btn.active {
     background-color: var(--blue);
     border-color: var(--blue);
-    color: var(--white);
+    color: var(--navy);
     box-shadow: 0 4px 15px rgba(37, 99, 235, 0.25);
 }
 
@@ -375,7 +375,7 @@
 }
 
 .signed-out-post-panel {
-    background: rgba(37, 99, 235, 0.03);
+    background: rgba(37, 99, 235, 0.08);
     border: 1px dashed rgba(37, 99, 235, 0.25);
     border-radius: var(--radius-md);
     padding: 24px;
@@ -394,7 +394,7 @@
 }
 
 .chat-form {
-    background-color: #ffffff;
+    background: radial-gradient(circle at top center, #EEF2FF 0%, #FFFFFF 100%); border-bottom: 1px solid rgba(15, 31, 92, 0.08);
     border: 1px solid rgba(0, 0, 0, 0.1);
     border-radius: var(--radius-lg);
     padding: 20px;
@@ -412,7 +412,7 @@
 
 .chat-input-wrapper textarea {
     width: 100%;
-    background-color: #f8fafc;
+    background: radial-gradient(circle at top center, #EEF2FF 0%, #FFFFFF 100%); border-bottom: 1px solid rgba(15, 31, 92, 0.08);
     border: 1px solid rgba(0, 0, 0, 0.1);
     border-radius: var(--radius-md);
     padding: 14px 60px 14px 20px;
@@ -431,7 +431,7 @@
     height: 44px;
     border-radius: 50%;
     background-color: var(--blue);
-    color: var(--white);
+    color: var(--navy);
     display: flex;
     align-items: center;
     justify-content: center;

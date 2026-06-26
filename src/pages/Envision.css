@@ -1,7 +1,7 @@
 .envision-page .sector-header {
     padding: 180px 0 100px;
-    background: linear-gradient(135deg, #1a0b2e, var(--navy));
-    color: var(--white);
+    background: var(--white);
+    color: var(--navy);
     text-align: center;
     position: relative;
     overflow: hidden;
@@ -35,13 +35,13 @@
 .envision-page .sector-icon {
     width: 80px;
     height: 80px;
-    background: rgba(255, 64, 129, 0.1);
+    background: rgba(37, 99, 235, 0.08);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     margin: 0 auto 20px;
-    color: #ff4081;
+    color: var(--primary-accent);
     transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
@@ -57,7 +57,7 @@
 
 .envision-page .sector-subtitle {
     font-size: 1.5rem;
-    color: var(--teal-pale);
+    color: var(--text-secondary);
     max-width: 800px;
     margin: 0 auto;
 }
@@ -73,28 +73,10 @@
     margin-top: 50px;
 }
 
-.envision-page .offering-card {
-    background: var(--white);
-    padding: 40px;
-    border-radius: 20px 0 20px 0;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-    border-top: 4px solid #ff4081;
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
 
-.envision-page .offering-card:hover {
-    border-radius: 0 20px 0 20px;
-    box-shadow: 0 15px 40px rgba(255, 64, 129, 0.15);
-    transform: translateY(-8px);
-}
 
-.envision-page .offering-title {
-    font-size: 1.5rem;
-    color: var(--navy);
-    margin-bottom: 15px;
-    transition: color 0.3s;
-}
 
-.envision-page .offering-card:hover .offering-title {
-    color: #ff4081;
-}
+
+
+
+

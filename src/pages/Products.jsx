@@ -1,127 +1,301 @@
 import React from 'react';
 import MainLayout from '../components/MainLayout';
-import './Products.css';
 import { Link } from 'react-router-dom';
 
 const Products = () => {
   return (
     <MainLayout>
-      <div className="products-page">
-        <section className="sector-header">
-          <div className="container sector-header-content">
-            <div className="sector-icon">
-              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"
-                strokeLinecap="round" strokeLinejoin="round">
-                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                <line x1="12" y1="22.08" x2="12" y2="12"></line>
-              </svg>
-            </div>
-            <h1 className="sector-title">Products and Services</h1>
-            <p className="sector-subtitle">Scalable, powerful, and built to transform your operations.</p>
-          </div>
-        </section>
-
-        <section className="about-section bg-light" style={{ padding: '100px 0 0' }}>
-          <div className="container about-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '50px', alignItems: 'center' }}>
-            <div className="about-content reveal-left">
-              <h2 className="section-title">High-performance <span className="text-teal">Software</span></h2>
-              <p className="section-desc">We build enterprise-grade applications designed to handle complex workflows and massive data seamlessly. From bespoke ERPs to intuitive POS systems, our tools are built for modern demands.</p>
-            </div>
-            <div className="about-visuals reveal-right">
-              <img src="/esafe_products.png" alt="ESafe Products Dashboard" style={{ width: '100%', borderRadius: '12px', boxShadow: '0 20px 40px rgba(0,0,0,0.1)' }} />
-            </div>
-          </div>
-        </section>
-
-        <section className="products-section bg-light" style={{ padding: '100px 0' }}>
+      <div className="products-page" style={{ background: '#FFFFFF', paddingTop: '100px' }}>
+        {/* SaaS-style Product Header */}
+        <section style={{ padding: '80px 0 40px 0', textAlign: 'center' }}>
           <div className="container">
-            <div className="section-header reveal">
-              <span className="section-label">SOLUTIONS READY TO DEPLOY</span>
-              <h2 className="section-title">Built for <span className="text-teal">Scale & Impact</span></h2>
-              <p className="section-header-desc">From comprehensive enterprise tools to community management solutions, our product suite is designed to optimize every aspect of your organization.</p>
+            <span style={{
+              fontFamily: 'var(--font-body)',
+              fontWeight: '600',
+              fontSize: '0.85rem',
+              letterSpacing: '0.08em',
+              color: '#2563EB',
+              textTransform: 'uppercase',
+              display: 'block',
+              marginBottom: '12px'
+            }}>
+              OUR SOLUTIONS
+            </span>
+            <h1 style={{
+              fontSize: 'clamp(2.5rem, 4.5vw, 4rem)',
+              fontWeight: '800',
+              color: 'var(--navy)',
+              fontFamily: 'var(--font-heading)',
+              lineHeight: '1.1',
+              marginBottom: '20px',
+              maxWidth: '800px',
+              margin: '0 auto 20px auto'
+            }}>
+              Bespoke Enterprise <span style={{ color: '#2563EB' }}>SaaS Platforms</span>
+            </h1>
+            <p style={{
+              fontSize: '1.15rem',
+              color: 'var(--text-secondary)',
+              maxWidth: '600px',
+              lineHeight: '1.6',
+              margin: '0 auto'
+            }}>
+              Centralize, automate, and optimize your front-end customer experiences and back-end database logistics with ESafe's software suite.
+            </p>
+          </div>
+        </section>
+
+        {/* Major SaaS Highlights: POS & ERP Cards with mockups */}
+        <section style={{ padding: '40px 0 100px 0' }}>
+          <div className="container" style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
+            
+            {/* POS Card: White glass, left-side mockup (light UI), right-side features */}
+            <div className="glass-card" style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+              gap: '40px',
+              padding: '50px',
+              alignItems: 'center'
+            }}>
+              {/* Left Side: Mockup */}
+              <div style={{
+                background: '#F4F6FB',
+                borderRadius: '12px',
+                padding: '24px',
+                border: '1px solid rgba(15,31,92,0.06)',
+                boxShadow: 'inset 0 2px 8px rgba(15,31,92,0.04)'
+              }}>
+                <div style={{ background: '#FFFFFF', borderRadius: '8px', padding: '16px', boxShadow: '0 4px 16px rgba(15,31,92,0.05)' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid rgba(15,31,92,0.08)', paddingBottom: '8px', marginBottom: '12px' }}>
+                    <span style={{ fontWeight: '800', fontSize: '0.8rem', color: 'var(--navy)' }}>ESafe Retail POS</span>
+                    <span style={{ fontSize: '0.7rem', color: '#10B981', fontWeight: '700' }}>ONLINE</span>
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '12px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem' }}>
+                      <span>Zony Spice Blend 1kg</span>
+                      <span style={{ fontWeight: '700' }}>$12.00</span>
+                    </div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem' }}>
+                      <span>Hadramout Rice Bag 5kg</span>
+                      <span style={{ fontWeight: '700' }}>$18.00</span>
+                    </div>
+                  </div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid rgba(15,31,92,0.08)', paddingTop: '8px', fontWeight: '800', fontSize: '0.85rem', color: 'var(--navy)' }}>
+                    <span>Total Bill</span>
+                    <span>$30.00</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Side: Content */}
+              <div>
+                <span style={{ fontSize: '0.75rem', fontWeight: '700', letterSpacing: '0.08em', color: '#2563EB', textTransform: 'uppercase', display: 'block', marginBottom: '8px' }}>FRONT-END RETAIL</span>
+                <h2 style={{ fontSize: '2rem', fontWeight: '800', color: 'var(--navy)', marginBottom: '16px', fontFamily: 'var(--font-heading)' }}>ESafe Point of Sale (POS)</h2>
+                <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', lineHeight: '1.6', marginBottom: '24px' }}>
+                  A lightning-fast billing interface designed for high-throughput retail stores and restaurants. Operates completely offline, auto-synchronizing sales reports to cloud databases.
+                </p>
+                <ul style={{ padding: 0, margin: '0 0 30px 0', listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                  <li style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.95rem', fontWeight: '600', color: 'var(--navy)' }}>
+                    <span style={{ color: '#10B981', fontWeight: '800' }}>✓</span>
+                    <span>Real-time offline transactions billing</span>
+                  </li>
+                  <li style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.95rem', fontWeight: '600', color: 'var(--navy)' }}>
+                    <span style={{ color: '#10B981', fontWeight: '800' }}>✓</span>
+                    <span>Multi-terminal inventory auto-sync</span>
+                  </li>
+                  <li style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.95rem', fontWeight: '600', color: 'var(--navy)' }}>
+                    <span style={{ color: '#10B981', fontWeight: '800' }}>✓</span>
+                    <span>Built-in loyalty engine and tax invoicing</span>
+                  </li>
+                </ul>
+                <a href="/#contact" style={{
+                  background: 'var(--navy)',
+                  color: '#FFFFFF',
+                  padding: '12px 24px',
+                  borderRadius: '50px',
+                  fontWeight: '600',
+                  fontSize: '0.9rem',
+                  textDecoration: 'none',
+                  display: 'inline-block',
+                  transition: 'background 0.3s'
+                }}
+                onMouseEnter={(e) => e.currentTarget.style.background = '#0A1540'}
+                onMouseLeave={(e) => e.currentTarget.style.background = 'var(--navy)'}
+                >
+                  Request Demo
+                </a>
+              </div>
             </div>
 
-            <div className="perks-grid">
-              <div className="perk-card reveal" style={{ transitionDelay: '0.1s' }}>
-                <div className="perk-icon">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                    <line x1="8" y1="21" x2="16" y2="21"></line>
-                    <line x1="12" y1="17" x2="12" y2="21"></line>
-                  </svg>
+            {/* ERP Card: White glass, left-side mockup (light UI), right-side features (navy color accent) */}
+            <div className="glass-card" style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+              gap: '40px',
+              padding: '50px',
+              alignItems: 'center'
+            }}>
+              {/* Left Side: Mockup */}
+              <div style={{
+                background: 'var(--navy)',
+                borderRadius: '12px',
+                padding: '24px',
+                boxShadow: '0 8px 32px rgba(15,31,92,0.15)'
+              }}>
+                <div style={{ background: 'rgba(255,255,255,0.06)', borderRadius: '8px', padding: '16px', border: '1px solid rgba(255,255,255,0.1)' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '8px', marginBottom: '12px' }}>
+                    <span style={{ fontWeight: '800', fontSize: '0.8rem', color: '#FFFFFF' }}>ESafe ERP Analytics</span>
+                    <span style={{ fontSize: '0.7rem', color: '#0EA5E9', fontWeight: '700' }}>ACTIVE</span>
+                  </div>
+                  <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-end', height: '60px', paddingBottom: '4px' }}>
+                    <div style={{ width: '20%', height: '40%', background: 'rgba(14,165,233,0.3)', borderRadius: '3px' }}></div>
+                    <div style={{ width: '20%', height: '75%', background: 'rgba(14,165,233,0.6)', borderRadius: '3px' }}></div>
+                    <div style={{ width: '20%', height: '90%', background: '#0EA5E9', borderRadius: '3px' }}></div>
+                    <div style={{ width: '20%', height: '50%', background: 'rgba(14,165,233,0.4)', borderRadius: '3px' }}></div>
+                  </div>
                 </div>
-                <h3 className="perk-title">POS Solutions</h3>
-                <p className="perk-desc">Streamline your retail or restaurant operations with lightning-fast, intuitive Point of Sale systems designed for maximum efficiency.</p>
               </div>
 
-              <div className="perk-card reveal" style={{ transitionDelay: '0.2s' }}>
-                <div className="perk-icon">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="12" cy="12" r="3"></circle>
-                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                  </svg>
-                </div>
-                <h3 className="perk-title">Enterprise ERP</h3>
-                <p className="perk-desc">Gain total control over your business with a centralized Enterprise Resource Planning system managing finances, inventory, and more.</p>
+              {/* Right Side: Content */}
+              <div>
+                <span style={{ fontSize: '0.75rem', fontWeight: '700', letterSpacing: '0.08em', color: '#0EA5E9', textTransform: 'uppercase', display: 'block', marginBottom: '8px' }}>BACK-END LOGISTICS</span>
+                <h2 style={{ fontSize: '2rem', fontWeight: '800', color: 'var(--navy)', marginBottom: '16px', fontFamily: 'var(--font-heading)' }}>ESafe Enterprise ERP</h2>
+                <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', lineHeight: '1.6', marginBottom: '24px' }}>
+                  A unified resource planning console connecting multi-branch stock inventory, ledger accounting bookkeeping, corporate HR contracts, and automated financial auditing.
+                </p>
+                <ul style={{ padding: 0, margin: '0 0 30px 0', listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                  <li style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.95rem', fontWeight: '600', color: 'var(--navy)' }}>
+                    <span style={{ color: '#0EA5E9', fontWeight: '800' }}>✓</span>
+                    <span>Consolidated supply chain logistics</span>
+                  </li>
+                  <li style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.95rem', fontWeight: '600', color: 'var(--navy)' }}>
+                    <span style={{ color: '#0EA5E9', fontWeight: '800' }}>✓</span>
+                    <span>Real-time multi-branch cashflow tracking</span>
+                  </li>
+                  <li style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.95rem', fontWeight: '600', color: 'var(--navy)' }}>
+                    <span style={{ color: '#0EA5E9', fontWeight: '800' }}>✓</span>
+                    <span>BPMN-compliant workflow automation</span>
+                  </li>
+                </ul>
+                <a href="/#contact" style={{
+                  background: 'var(--navy)',
+                  color: '#FFFFFF',
+                  padding: '12px 24px',
+                  borderRadius: '50px',
+                  fontWeight: '600',
+                  fontSize: '0.9rem',
+                  textDecoration: 'none',
+                  display: 'inline-block',
+                  transition: 'background 0.3s'
+                }}
+                onMouseEnter={(e) => e.currentTarget.style.background = '#0A1540'}
+                onMouseLeave={(e) => e.currentTarget.style.background = 'var(--navy)'}
+                >
+                  Request Demo
+                </a>
               </div>
+            </div>
 
-              <div className="perk-card reveal" style={{ transitionDelay: '0.3s' }}>
-                <div className="perk-icon">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-                  </svg>
-                </div>
-                <h3 className="perk-title">AI Chatbot</h3>
-                <p className="perk-desc">Automate customer service, lead generation, and support instantly with intelligent conversational AI tailored to your brand.</p>
-              </div>
+          </div>
+        </section>
 
-              <div className="perk-card reveal" style={{ transitionDelay: '0.4s' }}>
-                <div className="perk-icon">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                  </svg>
-                </div>
-                <h3 className="perk-title">LMS Platform</h3>
-                <p className="perk-desc">Deliver powerful educational experiences with our comprehensive Learning Management System for engaging online education.</p>
-              </div>
+        {/* Complete Products Grid */}
+        <section style={{ padding: '80px 0', background: '#F4F6FB' }}>
+          <div className="container">
+            <div style={{ textAlign: 'center', marginBottom: '50px' }}>
+              <h2 style={{ fontSize: '2.2rem', fontWeight: '800', color: 'var(--navy)', fontFamily: 'var(--font-heading)' }}>
+                Our Deployable Platforms
+              </h2>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', marginTop: '10px' }}>
+                6 specialized systems built with high security and rapid performance standards.
+              </p>
+            </div>
 
-              <div className="perk-card reveal" style={{ transitionDelay: '0.5s' }}>
-                <div className="perk-icon">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                    <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-                  </svg>
-                </div>
-                <h3 className="perk-title">School Management</h3>
-                <p className="perk-desc">Simplify administration with an all-in-one system covering admissions, grading, fee management, and parent-teacher communication.</p>
-              </div>
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+              gap: '28px'
+            }}>
+              {[
+                { title: 'Enterprise ERP', desc: 'Centralized resource tracking connecting accounting, stock, and payroll.', type: 'ERP', icon: '🏢' },
+                { title: 'Retail POS System', desc: 'Hardware-independent transaction checkout with real-time sync.', type: 'POS', icon: '🛒' },
+                { title: 'AI Support Chatbot', desc: '24/7 conversational automation with direct CRM lead capture.', type: 'AI', icon: '🤖' },
+                { title: 'LMS Academy Platform', desc: 'Structured online classrooms, quiz builders, and certificates.', type: 'LMS', icon: '📚' },
+                { title: 'School Management', desc: 'Integrated administrative portals for admissions, fees, and grading.', type: 'School', icon: '🎓' },
+                { title: 'Masjidh Insight Portal', desc: 'Specialized community registry, donation audits, and event planners.', type: 'Masjidh', icon: '🕌' }
+              ].map((prod, idx) => (
+                <div key={idx} className="glass-card" style={{
+                  padding: '36px',
+                  background: '#FFFFFF',
+                  border: '1px solid rgba(15,31,92,0.06)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  position: 'relative'
+                }}>
+                  {/* Faint dashed line connector mockup indicator */}
+                  <div style={{
+                    position: 'absolute',
+                    top: '-14px',
+                    left: '50%',
+                    transform: 'translateX(-50%)',
+                    height: '14px',
+                    borderLeft: '1px dashed rgba(15,31,92,0.15)',
+                    zIndex: 0
+                  }}></div>
 
-              <div className="perk-card reveal" style={{ transitionDelay: '0.6s' }}>
-                <div className="perk-icon">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="9" cy="7" r="4"></circle>
-                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                  </svg>
+                  <div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', zIndex: 1 }}>
+                      <span style={{ fontSize: '0.75rem', fontWeight: '700', color: '#2563EB', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{prod.type}</span>
+                      <span style={{ fontSize: '1.5rem' }}>{prod.icon}</span>
+                    </div>
+                    <h3 style={{ fontSize: '1.3rem', fontWeight: '800', color: 'var(--navy)', marginBottom: '12px' }}>{prod.title}</h3>
+                    <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: '1.6', marginBottom: '24px' }}>{prod.desc}</p>
+                  </div>
+                  <a href="/#contact" style={{
+                    background: 'var(--navy)',
+                    color: '#FFFFFF',
+                    padding: '10px 16px',
+                    borderRadius: '8px',
+                    fontWeight: '600',
+                    fontSize: '0.85rem',
+                    textAlign: 'center',
+                    textDecoration: 'none',
+                    display: 'block',
+                    transition: 'background 0.3s'
+                  }}
+                  onMouseEnter={(e) => e.currentTarget.style.background = '#0A1540'}
+                  onMouseLeave={(e) => e.currentTarget.style.background = 'var(--navy)'}
+                  >
+                    Request Demo
+                  </a>
                 </div>
-                <h3 className="perk-title">Masjidh Community Insight</h3>
-                <p className="perk-desc">A specialized, dedicated system to manage Masjidh administration, community programs, member records, and donation tracking effortlessly.</p>
-              </div>
+              ))}
             </div>
           </div>
         </section>
 
-        <section className="cta-banner">
-          <div className="cta-glow"></div>
-          <div className="container cta-content reveal">
-            <h2 className="cta-title">Ready to <span className="text-teal">Transform</span> Your Business?</h2>
-            <p className="cta-desc">Integrate powerful solutions into your operations today. Talk to our technical experts to find the perfect fit.</p>
+        {/* CTA Section */}
+        <section style={{ padding: '100px 0', background: 'var(--navy)', color: '#FFFFFF', textAlign: 'center' }}>
+          <div className="container">
+            <h2 style={{ fontSize: '2.5rem', fontWeight: '800', color: '#FFFFFF', marginBottom: '20px' }}>
+              Have a Custom Project in Mind?
+            </h2>
+            <p style={{ color: 'rgba(255,255,255,0.7)', maxWidth: '600px', margin: '0 auto 30px auto', fontSize: '1.05rem' }}>
+              Our expert software architects can custom-engineer solutions tailored specifically to your operational scales.
+            </p>
             <div className="cta-buttons">
-              <Link to="/#contact" className="btn btn-primary">Schedule a Demo &rarr;</Link>
-              <Link to="/#contact" className="btn btn-white">Contact Sales</Link>
+              <Link to="/#contact" style={{
+                background: '#2563EB',
+                color: '#FFFFFF',
+                padding: '12px 28px',
+                borderRadius: '6px',
+                fontWeight: '600',
+                textDecoration: 'none',
+                display: 'inline-block'
+              }}>
+                Book a Free Consultation &rarr;
+              </Link>
             </div>
           </div>
         </section>
