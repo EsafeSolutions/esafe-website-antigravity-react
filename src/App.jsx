@@ -3,7 +3,13 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import Home from './pages/Home';
 import Placeholder from './pages/Placeholder';
 import WhoWeAre from './pages/WhoWeAre';
-import Products from './pages/Products';
+import Solutions from './pages/Solutions';
+import ErpSystem from './pages/ErpSystem';
+import PosSystem from './pages/PosSystem';
+import AiChatbot from './pages/AiChatbot';
+import LmsPlatform from './pages/LmsPlatform';
+import SchoolManagement from './pages/SchoolManagement';
+import MasjidhInsight from './pages/MasjidhInsight';
 import About from './pages/About';
 import Strategy from './pages/Strategy';
 import Technology from './pages/Technology';
@@ -61,7 +67,13 @@ function App() {
       <Route path="/hr" element={<HR />} />
       <Route path="/finance" element={<Finance />} />
       <Route path="/engage" element={<Engage />} />
-      <Route path="/products" element={<Products />} />
+      <Route path="/solutions" element={<Solutions />} />
+      <Route path="/erp" element={<ErpSystem />} />
+      <Route path="/pos" element={<PosSystem />} />
+      <Route path="/chatbot" element={<AiChatbot />} />
+      <Route path="/lms" element={<LmsPlatform />} />
+      <Route path="/school-management" element={<SchoolManagement />} />
+      <Route path="/masjidh-insight" element={<MasjidhInsight />} />
       <Route path="/careers" element={<Careers />} />
       <Route path="/community" element={<Community />} />
       <Route path="/clients" element={<Clients />} />

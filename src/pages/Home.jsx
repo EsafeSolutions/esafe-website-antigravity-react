@@ -1,6 +1,16 @@
 import React, { useState } from 'react';
 import MainLayout from '../components/MainLayout';
 import { Link } from 'react-router-dom';
+import { Compass, ShieldCheck, Zap, Handshake, Globe, Lightbulb, Building2, CalendarDays, Check } from 'lucide-react';
+import ServiceConstellation from '../components/ServiceConstellation';
+import vepayLogo from '../assets/ClientsLogo/vepay logo.png';
+import cbtLogo from '../assets/ClientsLogo/CBT logo.png';
+import imgStrategy from '../assets/Services images/Business Consultation.jpg';
+import imgPos from '../assets/Services images/happy-waiter-talking-female-customer-writing-her-order-digital-tablet-bar.jpg';
+import imgMarketing from '../assets/Services images/marketing_design_human.png';
+import imgChatbot from '../assets/Services images/ai_chatbot_human.png';
+import imgSchool from '../assets/Services images/school_mgmt_bg.png';
+import imgMasjid from '../assets/Services images/masjid_system_human.png';
 
 const Home = () => {
   const [formData, setFormData] = useState({
@@ -34,7 +44,7 @@ const Home = () => {
         background: 'radial-gradient(circle at top center, #EEF2FF 0%, #FFFFFF 100%)',
         padding: '140px 0 100px 0',
         position: 'relative',
-        overflow: 'hidden'
+        overflowX: 'clip'
       }}>
         {/* Subtle geometric grid lines */}
         <div style={{
@@ -48,14 +58,9 @@ const Home = () => {
         }}></div>
 
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-          <div className="hero-grid-split" style={{
-            display: 'grid',
-            gridTemplateColumns: '1.2fr 0.8fr',
-            gap: '60px',
-            alignItems: 'center'
-          }}>
+          <div className="hero-grid-split" style={{ display: 'flex', flexWrap: 'wrap', gap: '60px', alignItems: 'center' }}>
             {/* Left Column (60% width) */}
-            <div className="hero-left-col">
+            <div className="hero-left-col" style={{ flex: '1 1 min(500px, 100%)' }}>
               <div className="hero-pill-badge" style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -96,23 +101,19 @@ const Home = () => {
               </h1>
 
               <p className="hero-main-subtext" style={{
-                fontSize: 'clamp(1.1rem, 1.3vw, 1.3rem)',
+                fontSize: 'clamp(1rem, 1.3vw, 1.3rem)',
                 color: 'var(--text-secondary)',
                 marginBottom: '36px',
                 lineHeight: '1.5',
                 fontWeight: '400',
                 fontFamily: 'var(--font-body)',
-                maxWidth: '540px'
+                maxWidth: '540px',
+                width: '100%'
               }}>
                 End-to-end business solutions under one roof.
               </p>
 
-              <div className="hero-cta-buttons-strip" style={{
-                display: 'flex',
-                gap: '16px',
-                marginBottom: '48px',
-                flexWrap: 'wrap'
-              }}>
+              <div className="hero-cta-buttons-strip">
                 <a href="#contact" className="btn-cta-navy-solid" style={{
                   background: 'var(--navy)',
                   color: '#FFFFFF',
@@ -150,119 +151,60 @@ const Home = () => {
                 </a>
               </div>
 
-              {/* Client Logo Strip DIRECTLY below CTAs */}
-              <div className="hero-client-strip" style={{
-                borderTop: '1px solid rgba(15, 31, 92, 0.08)',
-                paddingTop: '28px'
-              }}>
-                <div style={{
-                  fontSize: '0.75rem',
-                  fontWeight: '700',
-                  letterSpacing: '0.08em',
-                  color: 'var(--text-secondary)',
-                  marginBottom: '16px',
-                  textTransform: 'uppercase'
-                }}>
-                  Trusted By
-                </div>
-                <div className="logo-marquee-container" style={{
-                  display: 'flex',
-                  gap: '24px',
-                  alignItems: 'center',
-                  flexWrap: 'wrap'
-                }}>
-                  <span className="marquee-logo-item vepay" style={{ fontSize: '1.05rem', fontWeight: '800', color: 'rgba(15,31,92,0.4)', transition: 'color 0.3s', cursor: 'pointer' }} onMouseEnter={(e) => e.currentTarget.style.color = '#2563EB'} onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(15,31,92,0.4)'}>Vepay.io</span>
-                  <span className="marquee-logo-item cbt" style={{ fontSize: '1.05rem', fontWeight: '800', color: 'rgba(15,31,92,0.4)', transition: 'color 0.3s', cursor: 'pointer' }} onMouseEnter={(e) => e.currentTarget.style.color = '#10B981'} onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(15,31,92,0.4)'}>CBT.lk</span>
-                  <span className="marquee-logo-item hadramout" style={{ fontSize: '1.05rem', fontWeight: '800', color: 'rgba(15,31,92,0.4)', transition: 'color 0.3s', cursor: 'pointer' }} onMouseEnter={(e) => e.currentTarget.style.color = '#D97706'} onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(15,31,92,0.4)'}>Hadramout Premium</span>
-                  <span className="marquee-logo-item osaka" style={{ fontSize: '1.05rem', fontWeight: '800', color: 'rgba(15,31,92,0.4)', transition: 'color 0.3s', cursor: 'pointer' }} onMouseEnter={(e) => e.currentTarget.style.color = '#EF4444'} onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(15,31,92,0.4)'}>OSaka City</span>
-                  <span className="marquee-logo-item aayidhiya" style={{ fontSize: '1.05rem', fontWeight: '800', color: 'rgba(15,31,92,0.4)', transition: 'color 0.3s', cursor: 'pointer' }} onMouseEnter={(e) => e.currentTarget.style.color = '#F59E0B'} onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(15,31,92,0.4)'}>Aayidhiya Bakers</span>
-                  <span className="marquee-logo-item zony" style={{ fontSize: '1.05rem', fontWeight: '800', color: 'rgba(15,31,92,0.4)', transition: 'color 0.3s', cursor: 'pointer' }} onMouseEnter={(e) => e.currentTarget.style.color = '#DC2626'} onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(15,31,92,0.4)'}>Zony Spices</span>
-                  <span className="marquee-logo-item iking" style={{ fontSize: '1.05rem', fontWeight: '800', color: 'rgba(15,31,92,0.4)', transition: 'color 0.3s', cursor: 'pointer' }} onMouseEnter={(e) => e.currentTarget.style.color = '#8B5CF6'} onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(15,31,92,0.4)'}>iKing Clothings</span>
-                </div>
-              </div>
             </div>
+          </div>
 
-            {/* Right Column (40% width) */}
-            <div className="hero-right-col" style={{
-              position: 'relative',
-              height: '480px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center'
+          {/* Client Logo Strip DIRECTLY below Grid */}
+          <div className="hero-client-strip" style={{
+            marginTop: '60px',
+            borderTop: '1px solid rgba(15, 31, 92, 0.08)',
+            paddingTop: '28px'
+          }}>
+            <div style={{
+              fontSize: '0.75rem',
+              fontWeight: '700',
+              letterSpacing: '0.08em',
+              color: 'var(--text-secondary)',
+              marginBottom: '16px',
+              textTransform: 'uppercase',
+              textAlign: 'center'
             }}>
-              {/* Top panel (tilted +4deg) */}
-              <div className="float-panel-1" style={{
-                position: 'absolute',
-                top: '20px',
-                width: '320px',
-                background: 'rgba(255,255,255,0.85)',
-                backdropFilter: 'blur(16px)',
-                WebkitBackdropFilter: 'blur(16px)',
-                border: '1px solid rgba(15,31,92,0.10)',
-                borderRadius: '16px',
-                padding: '20px',
-                zIndex: 5
-              }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', borderBottom: '1px solid rgba(15,31,92,0.08)', paddingBottom: '10px' }}>
-                  <div style={{ display: 'flex', gap: '6px' }}>
-                    <span style={{ width: '8px', height: '8px', background: '#EF4444', borderRadius: '50%' }}></span>
-                    <span style={{ width: '8px', height: '8px', background: '#F59E0B', borderRadius: '50%' }}></span>
-                    <span style={{ width: '8px', height: '8px', background: '#10B981', borderRadius: '50%' }}></span>
-                  </div>
-                  <span style={{ fontSize: '0.7rem', fontWeight: '700', color: 'var(--navy)', letterSpacing: '0.05em' }}>ESAFE ERP v4.1</span>
-                </div>
-                <div style={{ display: 'flex', gap: '12px' }}>
-                  {/* Mini Sidebar */}
-                  <div style={{ width: '60px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <div style={{ height: '6px', background: 'var(--primary-accent)', borderRadius: '3px' }}></div>
-                    <div style={{ height: '6px', background: 'rgba(15,31,92,0.1)', borderRadius: '3px', width: '80%' }}></div>
-                    <div style={{ height: '6px', background: 'rgba(15,31,92,0.1)', borderRadius: '3px', width: '60%' }}></div>
-                  </div>
-                  {/* Dashboard Chart Content */}
-                  <div style={{ flex: 1 }}>
-                    <div style={{ fontSize: '0.75rem', fontWeight: '800', color: 'var(--navy)', marginBottom: '4px' }}>Monthly Revenue</div>
-                    <div style={{ fontSize: '0.65rem', color: 'var(--text-secondary)', marginBottom: '12px' }}>+18.4% from last month</div>
-                    <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-end', height: '60px', paddingBottom: '4px', borderBottom: '1px solid rgba(15,31,92,0.08)' }}>
-                      <div style={{ width: '16px', height: '30%', background: 'rgba(37,99,235,0.2)', borderRadius: '3px 3px 0 0' }}></div>
-                      <div style={{ width: '16px', height: '55%', background: 'rgba(37,99,235,0.4)', borderRadius: '3px 3px 0 0' }}></div>
-                      <div style={{ width: '16px', height: '45%', background: 'rgba(37,99,235,0.3)', borderRadius: '3px 3px 0 0' }}></div>
-                      <div style={{ width: '16px', height: '80%', background: 'var(--primary-accent)', borderRadius: '3px 3px 0 0' }}></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Bottom panel (tilted -3deg, overlapping) */}
-              <div className="float-panel-2" style={{
-                position: 'absolute',
-                bottom: '40px',
-                width: '320px',
-                background: 'rgba(255,255,255,0.85)',
-                backdropFilter: 'blur(16px)',
-                WebkitBackdropFilter: 'blur(16px)',
-                border: '1px solid rgba(15,31,92,0.10)',
-                borderRadius: '16px',
-                padding: '20px',
-                zIndex: 4
-              }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-                  <span style={{ fontSize: '0.75rem', fontWeight: '800', color: 'var(--navy)' }}>POS Checkout</span>
-                  <span style={{ fontSize: '0.65rem', padding: '2px 8px', background: '#e0f2fe', color: '#0EA5E9', borderRadius: '50px', fontWeight: '700' }}>SUCCESS</span>
-                </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '0.7rem', color: 'var(--text-primary)', borderBottom: '1px solid rgba(15,31,92,0.08)', paddingBottom: '10px', marginBottom: '10px' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                    <span>Zony Spices Cardamom</span>
-                    <span style={{ fontWeight: '700' }}>$12.00</span>
-                  </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                    <span>Hadramout Flour (1kg)</span>
-                    <span style={{ fontWeight: '700' }}>$8.00</span>
-                  </div>
-                </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '0.8rem', fontWeight: '800', color: 'var(--navy)' }}>Total Paid</span>
-                  <span style={{ fontSize: '0.9rem', fontWeight: '800', color: '#0EA5E9' }}>$20.00</span>
-                </div>
+              Trusted By
+            </div>
+            <div className="logo-marquee-wrapper">
+              <div className="logo-marquee-content">
+                {/* First set of logos */}
+                {[
+                  { name: 'Vepay.io', src: vepayLogo, color: '#2563EB' },
+                  { name: 'CBT.lk', src: cbtLogo, color: '#10B981' },
+                  { name: 'Hadramout Premium', color: '#D97706' },
+                  { name: 'OSaka City', color: '#EF4444' },
+                  { name: 'Aayidhiya Bakers', color: '#F59E0B' },
+                  { name: 'Zony Spices', color: '#DC2626' },
+                  { name: 'iKing Clothings', color: '#8B5CF6' }
+                ].map((client, i) => (
+                  client.src ? (
+                    <img key={`logo-1-${i}`} src={client.src} alt={client.name} className="marquee-logo-img" title={client.name} />
+                  ) : (
+                    <span key={`text-1-${i}`} className="marquee-logo-item" style={{ fontSize: '1.05rem', fontWeight: '800', color: 'rgba(15,31,92,0.4)', transition: 'color 0.3s', cursor: 'pointer', whiteSpace: 'nowrap' }} onMouseEnter={(e) => e.currentTarget.style.color = client.color} onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(15,31,92,0.4)'}>{client.name}</span>
+                  )
+                ))}
+                {/* Second duplicated set of logos for infinite scroll */}
+                {[
+                  { name: 'Vepay.io', src: vepayLogo, color: '#2563EB' },
+                  { name: 'CBT.lk', src: cbtLogo, color: '#10B981' },
+                  { name: 'Hadramout Premium', color: '#D97706' },
+                  { name: 'OSaka City', color: '#EF4444' },
+                  { name: 'Aayidhiya Bakers', color: '#F59E0B' },
+                  { name: 'Zony Spices', color: '#DC2626' },
+                  { name: 'iKing Clothings', color: '#8B5CF6' }
+                ].map((client, i) => (
+                  client.src ? (
+                    <img key={`logo-2-${i}`} src={client.src} alt={client.name} className="marquee-logo-img" title={client.name} />
+                  ) : (
+                    <span key={`text-2-${i}`} className="marquee-logo-item" style={{ fontSize: '1.05rem', fontWeight: '800', color: 'rgba(15,31,92,0.4)', transition: 'color 0.3s', cursor: 'pointer', whiteSpace: 'nowrap' }} onMouseEnter={(e) => e.currentTarget.style.color = client.color} onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(15,31,92,0.4)'}>{client.name}</span>
+                  )
+                ))}
               </div>
             </div>
           </div>
@@ -289,7 +231,7 @@ const Home = () => {
               color: 'var(--navy)',
               boxShadow: '0 4px 16px rgba(15, 31, 92, 0.04)'
             }}>
-              <span>🏢</span>
+              <Building2 size={18} color="#2563EB" />
               <span>6+ Service Divisions</span>
               <span style={{ width: '6px', height: '6px', background: '#2563EB', borderRadius: '50%', display: 'inline-block' }}></span>
             </div>
@@ -307,7 +249,7 @@ const Home = () => {
               color: 'var(--navy)',
               boxShadow: '0 4px 16px rgba(15, 31, 92, 0.04)'
             }}>
-              <span>📅</span>
+              <CalendarDays size={18} color="#2563EB" />
               <span>Est. 2019</span>
               <span style={{ width: '6px', height: '6px', background: '#2563EB', borderRadius: '50%', display: 'inline-block' }}></span>
             </div>
@@ -325,7 +267,7 @@ const Home = () => {
               color: 'var(--navy)',
               boxShadow: '0 4px 16px rgba(15, 31, 92, 0.04)'
             }}>
-              <span>🌐</span>
+              <Globe size={18} color="#2563EB" />
               <span>360° Coverage</span>
               <span style={{ width: '6px', height: '6px', background: '#2563EB', borderRadius: '50%', display: 'inline-block' }}></span>
             </div>
@@ -354,7 +296,7 @@ const Home = () => {
             </span>
             <div style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))',
               gap: '40px',
               alignItems: 'flex-start'
             }}>
@@ -389,52 +331,7 @@ const Home = () => {
             </div>
           </div>
 
-          {/* Team cards */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-            gap: '28px',
-            margin: '60px 0'
-          }}>
-            <div className="glass-card" style={{
-              padding: '40px 30px',
-              textAlign: 'center',
-              borderTop: '4px solid var(--navy)',
-              position: 'relative'
-            }}>
-              <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: '#F4F6FB', color: '#2563EB', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem', margin: '0 auto 20px' }}>
-                👤
-              </div>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--navy)', marginBottom: '6px' }}>M. Arshad</h3>
-              <p style={{ fontSize: '0.9rem', color: '#2563EB', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Founder &amp; CEO</p>
-            </div>
 
-            <div className="glass-card" style={{
-              padding: '40px 30px',
-              textAlign: 'center',
-              borderTop: '4px solid var(--navy)',
-              position: 'relative'
-            }}>
-              <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: '#F4F6FB', color: '#2563EB', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem', margin: '0 auto 20px' }}>
-                👤
-              </div>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--navy)', marginBottom: '6px' }}>M. Ikram</h3>
-              <p style={{ fontSize: '0.9rem', color: '#2563EB', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Chief Operations Architect</p>
-            </div>
-
-            <div className="glass-card" style={{
-              padding: '40px 30px',
-              textAlign: 'center',
-              borderTop: '4px solid var(--navy)',
-              position: 'relative'
-            }}>
-              <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: '#F4F6FB', color: '#2563EB', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem', margin: '0 auto 20px' }}>
-                👤
-              </div>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--navy)', marginBottom: '6px' }}>M. Mafaz</h3>
-              <p style={{ fontSize: '0.9rem', color: '#2563EB', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Head of Technology &amp; R&amp;D</p>
-            </div>
-          </div>
 
           {/* Core values strip */}
           <div style={{
@@ -450,12 +347,12 @@ const Home = () => {
               gap: '20px'
             }}>
               {[
-                { emoji: '🧭', label: 'Exploration' },
-                { emoji: '🛡️', label: 'Safety' },
-                { emoji: '💪', label: 'Empowerment' },
-                { emoji: '🤝', label: 'Reliability' },
-                { emoji: '🌍', label: 'Inclusivity' },
-                { emoji: '💡', label: 'Innovation' }
+                { icon: <Compass size={36} strokeWidth={1.5} />, label: 'Exploration' },
+                { icon: <ShieldCheck size={36} strokeWidth={1.5} />, label: 'Safety' },
+                { icon: <Zap size={36} strokeWidth={1.5} />, label: 'Empowerment' },
+                { icon: <Handshake size={36} strokeWidth={1.5} />, label: 'Reliability' },
+                { icon: <Globe size={36} strokeWidth={1.5} />, label: 'Inclusivity' },
+                { icon: <Lightbulb size={36} strokeWidth={1.5} />, label: 'Innovation' }
               ].map((value, idx) => (
                 <div key={idx} className="core-value-tile" style={{
                   background: '#FFFFFF',
@@ -465,7 +362,8 @@ const Home = () => {
                   boxShadow: '0 2px 8px rgba(15,31,92,0.03)',
                   border: '1px solid rgba(15,31,92,0.05)',
                   cursor: 'pointer',
-                  transition: 'background 0.3s, color 0.3s'
+                  transition: 'background 0.3s, color 0.3s',
+                  color: 'var(--navy)'
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.background = '#2563EB';
@@ -473,10 +371,12 @@ const Home = () => {
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.background = '#FFFFFF';
-                  e.currentTarget.style.color = 'inherit';
+                  e.currentTarget.style.color = 'var(--navy)';
                 }}
                 >
-                  <div style={{ fontSize: '1.8rem', marginBottom: '8px' }}>{value.emoji}</div>
+                  <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '12px', color: 'inherit' }}>
+                    {value.icon}
+                  </div>
                   <div style={{ fontWeight: '700', fontSize: '0.95rem' }}>{value.label}</div>
                 </div>
               ))}
@@ -485,155 +385,10 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 3. SERVICES — 6 Divisions */}
-      <section id="services" style={{
-        background: '#F4F6FB',
-        padding: '120px 0'
-      }}>
-        <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-            <span style={{
-              fontFamily: 'var(--font-body)',
-              fontWeight: '600',
-              fontSize: '0.85rem',
-              letterSpacing: '0.08em',
-              color: '#2563EB',
-              textTransform: 'uppercase',
-              display: 'block',
-              marginBottom: '12px'
-            }}>
-              OUR EXPERTISE
-            </span>
-            <h2 style={{ fontSize: '2.5rem', fontWeight: '800', color: 'var(--navy)', fontFamily: 'var(--font-heading)' }}>
-              Six Core Divisions. One Roof.
-            </h2>
-            <p style={{ color: 'var(--text-secondary)', maxWidth: '600px', margin: '16px auto 0 auto', fontSize: '1.05rem' }}>
-              Everything your business needs to grow, consolidated into six expert divisions for a seamless partnership.
-            </p>
-          </div>
+      {/* 3. SERVICES — Interactive Constellation */}
+      <ServiceConstellation />
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
-            {[
-              {
-                num: '01',
-                title: 'Business Labs - Strategy & Research',
-                desc: 'Comprehensive business blueprints, SWOT analysis, and lead generation to build a solid foundation.',
-                link: '/strategy',
-                tags: ['Business Blueprint', 'Market Analysis', 'KPIs'],
-                icon: '📊'
-              },
-              {
-                num: '02',
-                title: 'Evolve - Technology Solutions',
-                desc: 'Custom POS systems, robust ERPs, Web Development, and Mobile apps tailored to your scale.',
-                link: '/technology',
-                tags: ['Web Dev', 'POS', 'ERP', 'Mobile Apps'],
-                icon: '💻'
-              },
-              {
-                num: '03',
-                title: 'Envision - Marketing & Design',
-                desc: 'Data-driven social media marketing, compelling video production, and unique brand identities.',
-                link: '/envision',
-                tags: ['Social Media', 'Branding', 'Video Ads'],
-                icon: '🎨'
-              },
-              {
-                num: '04',
-                title: 'Elevate - HR Management',
-                desc: 'Streamlined recruitment, corporate training, and modern HR management frameworks.',
-                link: '/hr',
-                tags: ['Recruitment', 'Training', 'Contracting'],
-                icon: '👥'
-              },
-              {
-                num: '05',
-                title: 'Ensure - Finance Solutions',
-                desc: 'Reliable bookkeeping, taxation advice, auditing, and strategic cash flow management.',
-                link: '/finance',
-                tags: ['Accounting', 'Taxation', 'Auditing'],
-                icon: '📈'
-              },
-              {
-                num: '06',
-                title: 'Engage - Sales & Call Center',
-                desc: 'Empathetic customer support and proactive outbound sales to drive conversion.',
-                link: '/engage',
-                tags: ['Outbound Sales', 'Call Center', 'Support'],
-                icon: '📞'
-              }
-            ].map((service, idx) => (
-              <div key={idx} className="service-card" style={{
-                background: '#FFFFFF',
-                borderRadius: '16px',
-                padding: '32px 40px',
-                border: '1px solid rgba(15,31,92,0.08)',
-                borderLeft: '4px solid var(--primary-accent)',
-                boxShadow: '0 4px 20px rgba(15,31,92,0.03)',
-                position: 'relative',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '24px',
-                flexWrap: 'wrap',
-                cursor: 'pointer',
-                transition: 'transform 0.3s, box-shadow 0.3s'
-              }}>
-                {/* Large Background number */}
-                <span style={{
-                  position: 'absolute',
-                  right: '40px',
-                  top: '50%',
-                  transform: 'translateY(-50%)',
-                  fontSize: '100px',
-                  fontWeight: '900',
-                  color: 'rgba(15, 31, 92, 0.04)',
-                  zIndex: 0,
-                  pointerEvents: 'none',
-                  fontFamily: 'var(--font-heading)'
-                }}>
-                  {service.num}
-                </span>
-
-                <div style={{ display: 'flex', gap: '24px', alignItems: 'center', zIndex: 1 }}>
-                  <div style={{ fontSize: '2.5rem' }}>{service.icon}</div>
-                  <div>
-                    <h3 style={{ fontSize: '1.4rem', fontWeight: '800', color: 'var(--navy)', marginBottom: '8px' }}>
-                      {service.title}
-                    </h3>
-                    <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', margin: '0 0 12px 0', maxWidth: '600px' }}>
-                      {service.desc}
-                    </p>
-                    <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                      {service.tags.map((t, i) => (
-                        <span key={i} style={{ background: '#F4F6FB', color: '#2563EB', padding: '4px 10px', borderRadius: '4px', fontSize: '0.75rem', fontWeight: '600' }}>
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div style={{ zIndex: 1 }}>
-                  <Link to={service.link} style={{
-                    color: '#2563EB',
-                    fontWeight: '700',
-                    fontSize: '0.95rem',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                    textDecoration: 'none'
-                  }}>
-                    Explore Division &rarr;
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. PRODUCTS — POS, ERP, SaaS */}
+      {/* 4. PRODUCTS & SOLUTIONS — VeFund Flip Cards */}
       <section id="products" style={{
         background: '#FFFFFF',
         padding: '120px 0'
@@ -660,98 +415,116 @@ const Home = () => {
             </p>
           </div>
 
-          {/* 3x3 Products grid */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
-            gap: '28px'
-          }}>
+          <div className="vefund-grid">
             {[
               {
+                title: 'Smart POS System',
+                brand: 'ESafe POS',
+                desc: 'All-in-one terminal and inventory management for retail and restaurants.',
+                features: ['Offline transaction syncing', 'Real-time inventory deduction', 'Employee shift tracking', 'Works on iOS, Android & Windows'],
+                type: 'STOREFRONT',
+                image: imgPos,
+                isImageCard: true
+              },
+              {
                 title: 'Enterprise ERP',
-                desc: 'Consolidate supply chain, accounting, and inventory into a single light-mode dashboard.',
-                features: ['Multi-branch inventory control', 'Automated financial audits', 'Supply chain tracking'],
-                type: 'ERP'
+                brand: 'ESafe Core',
+                desc: 'Consolidate supply chain, accounting, and inventory into a single dashboard.',
+                features: ['Multi-branch inventory control', 'Automated financial audits', 'Supply chain tracking', 'Payroll integration'],
+                type: 'BACK OFFICE',
+                image: imgStrategy,
+                isImageCard: true
               },
               {
-                title: 'Retail POS Systems',
-                desc: 'Sleek checkout experiences engineered for hardware independence and lightning fast sync.',
-                features: ['Real-time offline sync', 'Comprehensive tax invoicing', 'Customer loyalty engine'],
-                type: 'POS'
+                title: 'Marketing & Design',
+                brand: 'Envision',
+                desc: 'Data-driven campaigns and stunning visuals to elevate your brand presence.',
+                features: ['Social media management', 'Brand identity creation', 'Video production', 'Lead generation campaigns'],
+                type: 'GROWTH',
+                image: imgMarketing,
+                isImageCard: true
               },
               {
-                title: 'AI Customer Chatbot',
-                desc: '24/7 client engagement automation with direct lead generation and multi-platform sync.',
-                features: ['Natural language processing', 'Direct CRM lead push', 'WhatsApp/Web integration'],
-                type: 'AI'
-              },
-              {
-                title: 'LMS Academy Platform',
-                desc: 'Empower corporate training with structured course creation and student progress modules.',
-                features: ['Interactive quiz builder', 'Detailed analytics reports', 'Certification manager'],
-                type: 'SaaS'
+                title: 'AI Chatbot Agent',
+                brand: 'ESafe AI',
+                desc: 'Automate 24/7 customer support and lead qualification across WhatsApp and Web.',
+                features: ['Natural language processing', 'WhatsApp API integration', 'Automated ticket creation', 'Seamless human handoff'],
+                type: 'AUTOMATION',
+                image: imgChatbot,
+                isImageCard: true
               },
               {
                 title: 'School Management',
+                brand: 'EduLink',
                 desc: 'Digital campus operations linking teachers, parents, and administrative staff.',
-                features: ['Fee management system', 'Attendance & grading portals', 'Time-table optimizer'],
-                type: 'SaaS'
+                features: ['Fee management system', 'Attendance & grading portals', 'Time-table optimizer', 'Parent-teacher chat'],
+                type: 'SAAS',
+                image: imgSchool,
+                isImageCard: true
               },
               {
-                title: 'Masjidh Insight Portal',
-                desc: 'Modern community management linking masjid administration with donation tracking.',
-                features: ['Donation & accounting auditing', 'Community announcement boards', 'Membership analytics'],
-                type: 'SaaS'
+                title: 'Masjidh System',
+                brand: 'Community Core',
+                desc: 'Modern community management linking administration with donation tracking.',
+                features: ['Donation & accounting auditing', 'Community announcement boards', 'Membership analytics', 'Event scheduling'],
+                type: 'SAAS',
+                image: imgMasjid,
+                isImageCard: true
               }
             ].map((product, idx) => (
-              <div key={idx} className="glass-card" style={{
-                padding: '36px',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between'
-              }}>
-                <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-                    <span style={{ fontSize: '0.75rem', fontWeight: '700', letterSpacing: '0.08em', color: '#2563EB', textTransform: 'uppercase' }}>
-                      {product.type}
-                    </span>
-                    <span style={{ fontSize: '1.5rem' }}>
-                      {product.type === 'ERP' ? '🏢' : product.type === 'POS' ? '🛒' : product.type === 'AI' ? '🤖' : '💻'}
-                    </span>
+              <div key={idx} className="vefund-card-container">
+                <div className="vefund-card-inner">
+                  
+                  {/* FRONT OF CARD */}
+                  <div className={`vefund-card-front ${product.isImageCard ? 'has-image' : ''}`} style={!product.isImageCard ? { background: '#FFFFFF', border: '1px solid rgba(15,31,92,0.1)' } : {}}>
+                    {product.isImageCard && (
+                      <img src={product.image} alt={product.title} className="vefund-bg-img" />
+                    )}
+                    <div className="vefund-card-content">
+                      {product.isImageCard ? (
+                        <div className="vefund-pill">
+                          <div className="vefund-pill-dot"></div>
+                          {product.type}
+                        </div>
+                      ) : (
+                        <div className="vefund-pill light">
+                          <div className="vefund-pill-dot"></div>
+                          {product.type}
+                        </div>
+                      )}
+                      <h3 className="vefund-title" style={!product.isImageCard ? { color: 'var(--navy)' } : {}}>
+                        {product.title}
+                      </h3>
+                      <div className="vefund-subtitle">
+                        {product.brand}
+                      </div>
+                      <p className="vefund-desc" style={!product.isImageCard ? { color: 'var(--text-secondary)' } : {}}>
+                        {product.desc}
+                      </p>
+                    </div>
                   </div>
-                  <h3 style={{ fontSize: '1.35rem', fontWeight: '800', color: 'var(--navy)', marginBottom: '12px' }}>
-                    {product.title}
-                  </h3>
-                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '20px', lineHeight: '1.6' }}>
-                    {product.desc}
-                  </p>
-                  <ul style={{ padding: 0, margin: '0 0 24px 0', listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    {product.features.map((f, i) => (
-                      <li key={i} style={{ fontSize: '0.85rem', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <span style={{ color: '#10B981', fontWeight: '800' }}>✓</span>
-                        <span>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
 
-                <a href="#contact" className="btn-request-demo" style={{
-                  background: 'var(--navy)',
-                  color: '#FFFFFF',
-                  padding: '10px 16px',
-                  borderRadius: '6px',
-                  fontWeight: '600',
-                  fontSize: '0.85rem',
-                  textAlign: 'center',
-                  display: 'block',
-                  textDecoration: 'none',
-                  transition: 'background 0.3s'
-                }}
-                onMouseEnter={(e) => e.currentTarget.style.background = '#0A1540'}
-                onMouseLeave={(e) => e.currentTarget.style.background = 'var(--navy)'}
-                >
-                  Request Demo
-                </a>
+                  {/* BACK OF CARD (CRITERIA & DETAILS) */}
+                  <div className="vefund-card-back">
+                    <div className="vefund-back-header">
+                      CRITERIA & DETAILS
+                    </div>
+                    <div className="vefund-checklist">
+                      {product.features.map((feature, fIdx) => (
+                        <div key={fIdx} className="vefund-check-item">
+                          <div className="vefund-check-icon">
+                            <Check size={12} strokeWidth={3} />
+                          </div>
+                          <span>{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+                    <Link to="/contact" className="vefund-btn">
+                      LEARN MORE
+                    </Link>
+                  </div>
+
+                </div>
               </div>
             ))}
           </div>
@@ -774,10 +547,10 @@ const Home = () => {
             }}>
               BRANDS THAT CHOSE ESAFE
             </span>
-            <h2 style={{ fontSize: '2.5rem', fontWeight: '800', color: 'var(--white)', fontFamily: 'var(--font-heading)' }}>
+            <h2 style={{ fontSize: '2.5rem', fontWeight: '800', color: 'var(--navy)', fontFamily: 'var(--font-heading)' }}>
               Trusted by Sri Lanka's Most Ambitious Brands
             </h2>
-            <p style={{ color: 'rgba(255,255,255,0.7)', maxWidth: '600px', margin: '16px auto 0 auto', fontSize: '1.05rem' }}>
+            <p style={{ color: 'var(--text-secondary)', maxWidth: '600px', margin: '16px auto 0 auto', fontSize: '1.05rem' }}>
               See how we've helped our partners transition into scalable, digital-first operations.
             </p>
           </div>
@@ -789,10 +562,10 @@ const Home = () => {
             gap: '20px',
             alignItems: 'center',
             justifyItems: 'center',
-            background: 'rgba(255, 255, 255, 0.03)',
+            background: '#FFFFFF',
             padding: '40px',
             borderRadius: '16px',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
+            border: '1px solid rgba(15, 31, 92, 0.06)',
             marginBottom: '60px'
           }}>
             {[
@@ -807,7 +580,7 @@ const Home = () => {
               <span key={idx} style={{
                 fontSize: '1.2rem',
                 fontWeight: '800',
-                color: 'rgba(255, 255, 255, 0.4)',
+                color: 'rgba(15, 31, 92, 0.4)',
                 cursor: 'pointer',
                 transition: 'color 0.3s, transform 0.3s'
               }}
@@ -816,7 +589,7 @@ const Home = () => {
                 e.currentTarget.style.transform = 'scale(1.08)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.color = 'rgba(255, 255, 255, 0.4)';
+                e.currentTarget.style.color = 'rgba(15, 31, 92, 0.4)';
                 e.currentTarget.style.transform = 'none';
               }}
               >
@@ -827,36 +600,36 @@ const Home = () => {
 
           {/* Testimonial cards */}
           <div className="testimonials-grid">
-            <div className="testimonial-card">
+            <div className="glass-card" style={{ padding: '38px 32px' }}>
               <div style={{ color: '#F59E0B', marginBottom: '16px', fontSize: '1rem' }}>★★★★★</div>
-              <p style={{ fontSize: '0.95rem', lineHeight: '1.7', opacity: 0.9, marginBottom: '24px', fontStyle: 'italic' }}>
+              <p style={{ fontSize: '0.95rem', lineHeight: '1.7', color: 'var(--text-secondary)', marginBottom: '24px', fontStyle: 'italic' }}>
                 "They crafted the Business Blueprint that guides our operations. The custom technology stack and marketing campaign gave us an incredible launchpad."
               </p>
-              <div style={{ borderTop: '1px solid rgba(255, 255, 255, 0.1)', paddingTop: '16px' }}>
-                <h4 style={{ margin: 0, fontSize: '1rem', fontWeight: '700', color: 'var(--white)' }}>M. Ikram</h4>
-                <span style={{ fontSize: '0.8rem', opacity: 0.6 }}>Co-Founder, CBT.lk</span>
+              <div style={{ borderTop: '1px solid rgba(15, 31, 92, 0.1)', paddingTop: '16px' }}>
+                <h4 style={{ margin: 0, fontSize: '1rem', fontWeight: '700', color: 'var(--navy)' }}>M. Ikram</h4>
+                <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Co-Founder, CBT.lk</span>
               </div>
             </div>
 
-            <div className="testimonial-card">
+            <div className="glass-card" style={{ padding: '38px 32px' }}>
               <div style={{ color: '#F59E0B', marginBottom: '16px', fontSize: '1rem' }}>★★★★★</div>
-              <p style={{ fontSize: '0.95rem', lineHeight: '1.7', opacity: 0.9, marginBottom: '24px', fontStyle: 'italic' }}>
+              <p style={{ fontSize: '0.95rem', lineHeight: '1.7', color: 'var(--text-secondary)', marginBottom: '24px', fontStyle: 'italic' }}>
                 "Deep research and technical infrastructure essential for our global success. ESafe built our web gateways and payment APIs with maximum reliability."
               </p>
-              <div style={{ borderTop: '1px solid rgba(255, 255, 255, 0.1)', paddingTop: '16px' }}>
-                <h4 style={{ margin: 0, fontSize: '1rem', fontWeight: '700', color: 'var(--white)' }}>Mafaz Jaufer</h4>
-                <span style={{ fontSize: '0.8rem', opacity: 0.6 }}>VP of Engineering, Vepay Inc (USA)</span>
+              <div style={{ borderTop: '1px solid rgba(15, 31, 92, 0.1)', paddingTop: '16px' }}>
+                <h4 style={{ margin: 0, fontSize: '1rem', fontWeight: '700', color: 'var(--navy)' }}>Mafaz Jaufer</h4>
+                <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>VP of Engineering, Vepay Inc (USA)</span>
               </div>
             </div>
 
-            <div className="testimonial-card">
+            <div className="glass-card" style={{ padding: '38px 32px' }}>
               <div style={{ color: '#F59E0B', marginBottom: '16px', fontSize: '1rem' }}>★★★★★</div>
-              <p style={{ fontSize: '0.95rem', lineHeight: '1.7', opacity: 0.9, marginBottom: '24px', fontStyle: 'italic' }}>
+              <p style={{ fontSize: '0.95rem', lineHeight: '1.7', color: 'var(--text-secondary)', marginBottom: '24px', fontStyle: 'italic' }}>
                 "Strategy and finance accounting under one roof saved us enormous time and resources. They are the most professional operators in Sri Lanka."
               </p>
-              <div style={{ borderTop: '1px solid rgba(255, 255, 255, 0.1)', paddingTop: '16px' }}>
-                <h4 style={{ margin: 0, fontSize: '1rem', fontWeight: '700', color: 'var(--white)' }}>Mohamed Farhan</h4>
-                <span style={{ fontSize: '0.8rem', opacity: 0.6 }}>Managing Director, Services Co.</span>
+              <div style={{ borderTop: '1px solid rgba(15, 31, 92, 0.1)', paddingTop: '16px' }}>
+                <h4 style={{ margin: 0, fontSize: '1rem', fontWeight: '700', color: 'var(--navy)' }}>Mohamed Farhan</h4>
+                <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Managing Director, Services Co.</span>
               </div>
             </div>
           </div>
@@ -871,7 +644,7 @@ const Home = () => {
         <div className="container">
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))',
             gap: '60px',
             alignItems: 'start'
           }}>

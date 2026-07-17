@@ -1,11 +1,42 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import SearchModal from './SearchModal';
 
 const Navbar = () => {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [openAccordion, setOpenAccordion] = useState(null);
+  const location = useLocation();
 
-  const toggleMobileNav = () => setIsMobileOpen(!isMobileOpen);
+  const toggleMobileNav = () => {
+    setIsMobileOpen(prev => !prev);
+    setOpenAccordion(null);
+  };
+
+  const closeMobileNav = () => {
+    setIsMobileOpen(false);
+    setOpenAccordion(null);
+  };
+
+  const toggleAccordion = (key) => {
+    setOpenAccordion(prev => prev === key ? null : key);
+  };
+
+  // Close mobile nav on route change
+  useEffect(() => {
+    closeMobileNav();
+  }, [location.pathname]);
+
+  // Lock body scroll when mobile nav is open
+  useEffect(() => {
+    if (isMobileOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [isMobileOpen]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -14,6 +45,61 @@ const Navbar = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        setIsSearchOpen(true);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  // Mobile accordion data
+  const mobileMenuSections = [
+    {
+      key: 'who',
+      title: 'Who We Are',
+      link: '/who-we-are',
+      children: [
+        { label: 'About Us', to: '/about' },
+        { label: 'Leadership & Experts', to: '/about#team' },
+        { label: 'Core Values', to: '/about#values' },
+        { label: 'Careers', to: '/careers' },
+        { label: 'Community', to: '/community' },
+        { label: 'Blog', to: '/blog' },
+        { label: 'Clients & Partners', to: '/clients' },
+      ]
+    },
+    {
+      key: 'what',
+      title: 'What We Do',
+      link: '/#services',
+      children: [
+        { label: 'Business Labs — Strategy & Research', to: '/strategy' },
+        { label: 'Evolve — Technology Solutions', to: '/technology' },
+        { label: 'Envision — Marketing & Design', to: '/envision' },
+        { label: 'Elevate — HR Management', to: '/hr' },
+        { label: 'Ensure — Finance Solutions', to: '/finance' },
+        { label: 'Engage — Sales & Call Center', to: '/engage' },
+      ]
+    },
+    {
+      key: 'solutions',
+      title: 'Our Solutions',
+      link: '/solutions',
+      children: [
+        { label: 'Enterprise ERP', to: '/erp' },
+        { label: 'POS Solutions', to: '/pos' },
+        { label: 'AI Chatbot', to: '/chatbot' },
+        { label: 'LMS Platform', to: '/lms' },
+        { label: 'School Management', to: '/school-management' },
+        { label: 'Masjidh Insight', to: '/masjidh-insight' },
+      ]
+    },
+  ];
 
   return (
     <>
@@ -158,7 +244,7 @@ const Navbar = () => {
             </li>
 
             <li className="dropdown mega-dropdown">
-              <Link to="/products" className="nav-link dropdown-toggle">
+              <Link to="/solutions" className="nav-link dropdown-toggle">
                 Our Solutions 
                 <svg className="dropdown-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="m6 9 6 6 6-6"/>
@@ -169,57 +255,57 @@ const Navbar = () => {
                   <div className="mega-menu-column">
                     <div className="mega-menu-col-title">Enterprise Operations</div>
                     <div className="mega-menu-group">
-                      <Link to="/products#erp" className="mega-menu-group-title">Enterprise ERP</Link>
+                      <Link to="/erp" className="mega-menu-group-title">Enterprise ERP</Link>
                       <ul className="mega-menu-list tree-branch">
-                        <li><Link to="/products#erp">Financial Control</Link></li>
-                        <li><Link to="/products#erp">Inventory Management</Link></li>
-                        <li><Link to="/products#erp">Supply Chain Tracking</Link></li>
+                        <li><Link to="/erp">Financial Control</Link></li>
+                        <li><Link to="/erp">Inventory Management</Link></li>
+                        <li><Link to="/erp">Supply Chain Tracking</Link></li>
                       </ul>
                     </div>
                     <div className="mega-menu-group">
-                      <Link to="/products#pos" className="mega-menu-group-title">POS Solutions</Link>
+                      <Link to="/pos" className="mega-menu-group-title">POS Solutions</Link>
                       <ul className="mega-menu-list tree-branch">
-                        <li><Link to="/products#pos">Billing &amp; Invoicing</Link></li>
-                        <li><Link to="/products#pos">Sales Reporting</Link></li>
-                        <li><Link to="/products#pos">Customer Loyalty</Link></li>
+                        <li><Link to="/pos">Billing &amp; Invoicing</Link></li>
+                        <li><Link to="/pos">Sales Reporting</Link></li>
+                        <li><Link to="/pos">Customer Loyalty</Link></li>
                       </ul>
                     </div>
                   </div>
                   <div className="mega-menu-column">
                     <div className="mega-menu-col-title">Intelligence &amp; Engagement</div>
                     <div className="mega-menu-group">
-                      <Link to="/products#chatbot" className="mega-menu-group-title">AI Chatbot</Link>
+                      <Link to="/chatbot" className="mega-menu-group-title">AI Chatbot</Link>
                       <ul className="mega-menu-list tree-branch">
-                        <li><Link to="/products#chatbot">24/7 Auto Support</Link></li>
-                        <li><Link to="/products#chatbot">Lead Generation</Link></li>
-                        <li><Link to="/products#chatbot">Multi-platform Sync</Link></li>
+                        <li><Link to="/chatbot">24/7 Auto Support</Link></li>
+                        <li><Link to="/chatbot">Lead Generation</Link></li>
+                        <li><Link to="/chatbot">Multi-platform Sync</Link></li>
                       </ul>
                     </div>
                     <div className="mega-menu-group">
-                      <Link to="/products#lms" className="mega-menu-group-title">LMS Platform</Link>
+                      <Link to="/lms" className="mega-menu-group-title">LMS Platform</Link>
                       <ul className="mega-menu-list tree-branch">
-                        <li><Link to="/products#lms">Course Creation</Link></li>
-                        <li><Link to="/products#lms">Student Progress</Link></li>
-                        <li><Link to="/products#lms">Quiz &amp; Grading</Link></li>
+                        <li><Link to="/lms">Course Creation</Link></li>
+                        <li><Link to="/lms">Student Progress</Link></li>
+                        <li><Link to="/lms">Quiz &amp; Grading</Link></li>
                       </ul>
                     </div>
                   </div>
                   <div className="mega-menu-column">
                     <div className="mega-menu-col-title">Specialized Management</div>
                     <div className="mega-menu-group">
-                      <Link to="/products#school" className="mega-menu-group-title">School Management</Link>
+                      <Link to="/school-management" className="mega-menu-group-title">School Management</Link>
                       <ul className="mega-menu-list tree-branch">
-                        <li><Link to="/products#school">Admissions Portal</Link></li>
-                        <li><Link to="/products#school">Grading &amp; Reports</Link></li>
-                        <li><Link to="/products#school">Fee Collections</Link></li>
+                        <li><Link to="/school-management">Admissions Portal</Link></li>
+                        <li><Link to="/school-management">Grading &amp; Reports</Link></li>
+                        <li><Link to="/school-management">Fee Collections</Link></li>
                       </ul>
                     </div>
                     <div className="mega-menu-group">
-                      <Link to="/products#masjidh" className="mega-menu-group-title">Masjidh Insight</Link>
+                      <Link to="/masjidh-insight" className="mega-menu-group-title">Masjidh Insight</Link>
                       <ul className="mega-menu-list tree-branch">
-                        <li><Link to="/products#masjidh">Member Directory</Link></li>
-                        <li><Link to="/products#masjidh">Donation Tracker</Link></li>
-                        <li><Link to="/products#masjidh">Program Planner</Link></li>
+                        <li><Link to="/masjidh-insight">Member Directory</Link></li>
+                        <li><Link to="/masjidh-insight">Donation Tracker</Link></li>
+                        <li><Link to="/masjidh-insight">Program Planner</Link></li>
                       </ul>
                     </div>
                   </div>
@@ -243,7 +329,7 @@ const Navbar = () => {
           </ul>
 
           <div className="nav-right">
-            <button className="search-trigger" aria-label="Search" onClick={() => { const q = prompt("Search ESafe Solutions:"); if(q) alert("Searching for: " + q + "\n(Global search functionality to be integrated with backend)"); }}>
+            <button className="search-trigger" aria-label="Search" onClick={() => setIsSearchOpen(true)}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
               <span>Search...</span>
               <kbd>⌘K</kbd>
@@ -258,17 +344,54 @@ const Navbar = () => {
         </nav>
       </header>
 
+      {/* Professional Mobile Nav Overlay */}
       <div className={`mobile-nav-overlay ${isMobileOpen ? 'active' : ''}`}>
-        <ul className="mobile-nav-links">
-          <li><Link to="/who-we-are" onClick={toggleMobileNav}>Who We Are</Link></li>
-          <li><Link to="/blog" onClick={toggleMobileNav}>Blog</Link></li>
-          <li><Link to="/#services" onClick={toggleMobileNav}>What We Do</Link></li>
-          <li><Link to="/products" onClick={toggleMobileNav}>Our Solutions</Link></li>
-          <li><Link to="/clients" onClick={toggleMobileNav}>Clients &amp; Partners</Link></li>
-          <li><Link to="/careers" onClick={toggleMobileNav}>Careers</Link></li>
-          <li><Link to="/community" onClick={toggleMobileNav}>Community</Link></li>
-        </ul>
+        <div className="mobile-nav-inner">
+          {/* Accordion sections */}
+          <div className="mobile-nav-sections">
+            {mobileMenuSections.map((section, sIdx) => (
+              <div key={section.key} className={`mobile-nav-section ${openAccordion === section.key ? 'open' : ''}`} style={{ animationDelay: `${0.05 * (sIdx + 1)}s` }}>
+                <button className="mobile-nav-section-header" onClick={() => toggleAccordion(section.key)}>
+                  <span className="mobile-nav-section-title">{section.title}</span>
+                  <svg className="mobile-nav-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="m6 9 6 6 6-6"/>
+                  </svg>
+                </button>
+                <div className="mobile-nav-section-body">
+                  <div className="mobile-nav-section-links">
+                    {section.children.map((child, cIdx) => (
+                      <Link key={cIdx} to={child.to} className="mobile-nav-sublink" onClick={closeMobileNav}>
+                        {child.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+
+            {/* Direct links */}
+            <div className="mobile-nav-direct-links">
+              <Link to="/clients" className="mobile-nav-direct-link" onClick={closeMobileNav}>
+                Clients & Partners
+              </Link>
+              <Link to="/careers" className="mobile-nav-direct-link" onClick={closeMobileNav}>
+                Careers
+              </Link>
+              <Link to="/community" className="mobile-nav-direct-link" onClick={closeMobileNav}>
+                Community
+              </Link>
+            </div>
+          </div>
+
+          {/* Bottom CTA */}
+          <div className="mobile-nav-cta">
+            <Link to="/#contact" className="mobile-nav-cta-btn" onClick={closeMobileNav}>
+              Book a Consultation →
+            </Link>
+          </div>
+        </div>
       </div>
+      <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
     </>
   );
 };
