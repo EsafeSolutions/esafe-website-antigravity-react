@@ -1,17 +1,18 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { BarChart3, Laptop, Palette, Users, TrendingUp, Headphones, ArrowRight } from 'lucide-react';
+import { BarChart3, Laptop, Palette, Users, TrendingUp, Headphones, ArrowRight, Sparkles } from 'lucide-react';
 
 const divisions = [
   {
     id: 'strategy',
     label: 'Strategy',
     fullTitle: 'Business Labs',
-    desc: 'Comprehensive business blueprints, SWOT analysis, and lead generation to build a solid foundation.',
+    desc: 'Comprehensive business blueprints, SWOT analysis, and lead generation to build a solid foundation for growth.',
     link: '/strategy',
     tags: ['Business Blueprint', 'Market Analysis', 'KPIs'],
     icon: BarChart3,
-    color: '#6366F1',    // Indigo
+    color: '#6366F1',
+    gradient: 'linear-gradient(135deg, #6366F1 0%, #818CF8 100%)',
     angle: 0,
   },
   {
@@ -22,7 +23,8 @@ const divisions = [
     link: '/technology',
     tags: ['Web Dev', 'POS', 'ERP', 'Mobile Apps'],
     icon: Laptop,
-    color: '#2563EB',    // Blue
+    color: '#2563EB',
+    gradient: 'linear-gradient(135deg, #2563EB 0%, #3B82F6 100%)',
     angle: 60,
   },
   {
@@ -33,7 +35,8 @@ const divisions = [
     link: '/envision',
     tags: ['Social Media', 'Branding', 'Video Ads'],
     icon: Palette,
-    color: '#0EA5E9',    // Sky
+    color: '#0EA5E9',
+    gradient: 'linear-gradient(135deg, #0EA5E9 0%, #38BDF8 100%)',
     angle: 120,
   },
   {
@@ -44,7 +47,8 @@ const divisions = [
     link: '/hr',
     tags: ['Recruitment', 'Training', 'Contracting'],
     icon: Users,
-    color: '#10B981',    // Emerald
+    color: '#10B981',
+    gradient: 'linear-gradient(135deg, #10B981 0%, #34D399 100%)',
     angle: 180,
   },
   {
@@ -55,7 +59,8 @@ const divisions = [
     link: '/finance',
     tags: ['Accounting', 'Taxation', 'Auditing'],
     icon: TrendingUp,
-    color: '#F59E0B',    // Amber
+    color: '#F59E0B',
+    gradient: 'linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%)',
     angle: 240,
   },
   {
@@ -66,19 +71,57 @@ const divisions = [
     link: '/engage',
     tags: ['Outbound Sales', 'Call Center', 'Support'],
     icon: Headphones,
-    color: '#EF4444',    // Red
+    color: '#EF4444',
+    gradient: 'linear-gradient(135deg, #EF4444 0%, #F87171 100%)',
     angle: 300,
   },
 ];
 
+// Floating particles component
+const FloatingParticles = () => {
+  const particles = Array.from({ length: 20 }, (_, i) => ({
+    id: i,
+    size: Math.random() * 3 + 1,
+    x: Math.random() * 100,
+    y: Math.random() * 100,
+    duration: Math.random() * 10 + 15,
+    delay: Math.random() * 10,
+    opacity: Math.random() * 0.3 + 0.1,
+  }));
+
+  return (
+    <div className="constellation-particles">
+      {particles.map(p => (
+        <div
+          key={p.id}
+          className="constellation-particle"
+          style={{
+            width: p.size,
+            height: p.size,
+            left: `${p.x}%`,
+            top: `${p.y}%`,
+            opacity: p.opacity,
+            animationDuration: `${p.duration}s`,
+            animationDelay: `${p.delay}s`,
+          }}
+        />
+      ))}
+    </div>
+  );
+};
+
 const ServiceConstellation = () => {
   const [active, setActive] = useState(null);
+  const [userInteracted, setUserInteracted] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
+  const [animatedNodes, setAnimatedNodes] = useState([]);
+  const sectionRef = useRef(null);
+  const autoCycleRef = useRef(null);
 
-  // Responsive orbit radius
-  const orbitRadius = 220;
-  const centerX = 320;
-  const centerY = 320;
-  const viewBox = 640;
+  const orbitRadius = 200;
+  const centerX = 300;
+  const centerY = 300;
+  const viewBox = 600;
 
   const getNodePos = (angleDeg) => {
     const rad = (angleDeg - 90) * (Math.PI / 180);
@@ -88,16 +131,79 @@ const ServiceConstellation = () => {
     };
   };
 
+  // Intersection observer for scroll reveal
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          // Stagger node animations
+          divisions.forEach((_, i) => {
+            setTimeout(() => {
+              setAnimatedNodes(prev => [...prev, i]);
+            }, 200 + i * 120);
+          });
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  // Auto-cycle through divisions when user hasn't interacted
+  useEffect(() => {
+    if (userInteracted) return;
+
+    const startAutoCycle = () => {
+      let index = 0;
+      autoCycleRef.current = setInterval(() => {
+        setActive(index);
+        index = (index + 1) % divisions.length;
+      }, 3000);
+    };
+
+    // Start auto-cycle after the staggered entrance completes
+    const timeout = setTimeout(startAutoCycle, 2000);
+
+    return () => {
+      clearTimeout(timeout);
+      if (autoCycleRef.current) clearInterval(autoCycleRef.current);
+    };
+  }, [userInteracted]);
+
+  const handleNodeClick = useCallback((index) => {
+    setUserInteracted(true);
+    if (autoCycleRef.current) clearInterval(autoCycleRef.current);
+    setActive(prev => prev === index ? null : index);
+  }, []);
+
+  const handleNodeHover = useCallback((index) => {
+    setUserInteracted(true);
+    if (autoCycleRef.current) clearInterval(autoCycleRef.current);
+    setActive(index);
+  }, []);
+
   const activeDivision = active !== null ? divisions[active] : null;
 
   return (
-    <section id="services" className="constellation-section">
+    <section id="services" className="constellation-section" ref={sectionRef}>
+      <FloatingParticles />
+      
+      {/* Ambient glow effects */}
+      <div className="constellation-ambient-glow glow-1" />
+      <div className="constellation-ambient-glow glow-2" />
+
       <div className="container">
-        {/* Section Header */}
-        <div className="constellation-header">
-          <span className="constellation-eyebrow">OUR EXPERTISE</span>
+        {/* Section Header with staggered animation */}
+        <div className={`constellation-header ${isVisible ? 'animate-in' : ''}`}>
+          <span className="constellation-eyebrow">
+            <Sparkles size={14} style={{ marginRight: 6, verticalAlign: 'middle' }} />
+            OUR EXPERTISE
+          </span>
           <h2 className="constellation-title">
-            Everything Under One Roof
+            Everything Under <span className="title-gradient">One Roof</span>
           </h2>
           <p className="constellation-subtitle">
             Six expert divisions working together to power every aspect of your business growth.
@@ -106,56 +212,116 @@ const ServiceConstellation = () => {
 
         <div className="constellation-layout">
           {/* LEFT: Interactive SVG Constellation */}
-          <div className="constellation-visual">
+          <div className={`constellation-visual ${isVisible ? 'animate-in' : ''}`}>
             <svg
               viewBox={`0 0 ${viewBox} ${viewBox}`}
               className="constellation-svg"
             >
               <defs>
                 {divisions.map((d, i) => (
-                  <radialGradient key={`grad-${i}`} id={`glow-${d.id}`} cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor={d.color} stopOpacity="0.4" />
-                    <stop offset="100%" stopColor={d.color} stopOpacity="0" />
-                  </radialGradient>
+                  <React.Fragment key={`defs-${i}`}>
+                    <radialGradient id={`glow-${d.id}`} cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stopColor={d.color} stopOpacity="0.5" />
+                      <stop offset="100%" stopColor={d.color} stopOpacity="0" />
+                    </radialGradient>
+                    <linearGradient id={`line-grad-${d.id}`} x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor={d.color} stopOpacity="0.6" />
+                      <stop offset="100%" stopColor={d.color} stopOpacity="0.1" />
+                    </linearGradient>
+                  </React.Fragment>
                 ))}
                 <radialGradient id="center-glow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor="#2563EB" stopOpacity="0.15" />
+                  <stop offset="0%" stopColor="#2563EB" stopOpacity="0.2" />
                   <stop offset="100%" stopColor="#2563EB" stopOpacity="0" />
                 </radialGradient>
+                <filter id="glow-filter">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
               </defs>
 
-              {/* Orbit ring */}
+              {/* Animated orbit rings */}
               <circle
                 cx={centerX} cy={centerY} r={orbitRadius}
                 fill="none"
-                stroke="rgba(255, 255, 255, 0.08)"
-                strokeWidth="1.5"
-                strokeDasharray="6 6"
+                stroke="rgba(255, 255, 255, 0.06)"
+                strokeWidth="1"
+                className="orbit-ring"
+              />
+              <circle
+                cx={centerX} cy={centerY} r={orbitRadius}
+                fill="none"
+                stroke="rgba(255, 255, 255, 0.04)"
+                strokeWidth="1"
+                strokeDasharray="8 12"
+                className="orbit-ring-dashed"
+              />
+              {/* Inner orbit ring */}
+              <circle
+                cx={centerX} cy={centerY} r={orbitRadius * 0.5}
+                fill="none"
+                stroke="rgba(255, 255, 255, 0.03)"
+                strokeWidth="0.5"
+                strokeDasharray="4 8"
+                className="orbit-ring-inner"
               />
 
               {/* Connection lines from center to each node */}
               {divisions.map((d, i) => {
                 const pos = getNodePos(d.angle);
                 const isActive = active === i;
+                const isAnimated = animatedNodes.includes(i);
                 return (
-                  <line
-                    key={`line-${i}`}
-                    x1={centerX} y1={centerY}
-                    x2={pos.x} y2={pos.y}
-                    stroke={isActive ? d.color : 'rgba(255, 255, 255, 0.1)'}
-                    strokeWidth={isActive ? 2 : 1}
-                    style={{ transition: 'stroke 0.4s, stroke-width 0.4s' }}
-                  />
+                  <g key={`line-${i}`}>
+                    {/* Glow line when active */}
+                    {isActive && (
+                      <line
+                        x1={centerX} y1={centerY}
+                        x2={pos.x} y2={pos.y}
+                        stroke={d.color}
+                        strokeWidth="4"
+                        strokeOpacity="0.15"
+                        filter="url(#glow-filter)"
+                        className="connection-glow"
+                      />
+                    )}
+                    <line
+                      x1={centerX} y1={centerY}
+                      x2={pos.x} y2={pos.y}
+                      stroke={isActive ? d.color : 'rgba(255, 255, 255, 0.08)'}
+                      strokeWidth={isActive ? 2 : 1}
+                      strokeDasharray={isActive ? 'none' : '4 4'}
+                      className={`connection-line ${isAnimated ? 'animated' : ''}`}
+                      style={{
+                        transition: 'stroke 0.5s ease, stroke-width 0.5s ease',
+                      }}
+                    />
+                    {/* Traveling dot on active line */}
+                    {isActive && (
+                      <circle r="3" fill={d.color} className="traveling-dot">
+                        <animateMotion
+                          dur="2s"
+                          repeatCount="indefinite"
+                          path={`M${centerX},${centerY} L${pos.x},${pos.y}`}
+                        />
+                      </circle>
+                    )}
+                  </g>
                 );
               })}
 
-              {/* Center hub */}
-              <circle cx={centerX} cy={centerY} r="80" fill="url(#center-glow)" />
+              {/* Center hub — animated pulse */}
+              <circle cx={centerX} cy={centerY} r="90" fill="url(#center-glow)" className="center-pulse" />
               <circle
-                cx={centerX} cy={centerY} r="52"
-                fill="var(--navy, #0F1F5C)"
-                stroke="rgba(37, 99, 235, 0.3)"
+                cx={centerX} cy={centerY} r="56"
+                fill={activeDivision ? `${activeDivision.color}15` : 'rgba(15, 31, 92, 0.8)'}
+                stroke={activeDivision ? activeDivision.color : 'rgba(37, 99, 235, 0.3)'}
                 strokeWidth="2"
+                className="center-hub"
+                style={{ transition: 'fill 0.5s ease, stroke 0.5s ease' }}
               />
               <text
                 x={centerX} y={centerY - 8}
@@ -163,17 +329,18 @@ const ServiceConstellation = () => {
                 fill="white"
                 fontFamily="'Plus Jakarta Sans', sans-serif"
                 fontWeight="800"
-                fontSize="18"
+                fontSize="20"
+                className="center-text"
               >
                 ESafe
               </text>
               <text
-                x={centerX} y={centerY + 14}
+                x={centerX} y={centerY + 16}
                 textAnchor="middle"
-                fill="rgba(255,255,255,0.6)"
+                fill="rgba(255,255,255,0.5)"
                 fontFamily="'Inter', sans-serif"
                 fontWeight="500"
-                fontSize="10"
+                fontSize="11"
               >
                 6 Divisions
               </text>
@@ -182,58 +349,72 @@ const ServiceConstellation = () => {
               {divisions.map((d, i) => {
                 const pos = getNodePos(d.angle);
                 const isActive = active === i;
+                const isAnimated = animatedNodes.includes(i);
                 const IconComp = d.icon;
-                const nodeRadius = isActive ? 44 : 36;
+                const nodeRadius = isActive ? 42 : 34;
 
                 return (
                   <g
                     key={`node-${i}`}
-                    style={{ cursor: 'pointer', transition: 'transform 0.4s' }}
-                    onMouseEnter={() => setActive(i)}
-                    onMouseLeave={() => setActive(null)}
+                    className={`constellation-node ${isAnimated ? 'node-visible' : 'node-hidden'} ${isActive ? 'node-active' : ''}`}
+                    style={{ cursor: 'pointer' }}
+                    onMouseEnter={() => handleNodeHover(i)}
+                    onClick={() => handleNodeClick(i)}
                   >
-                    {/* Glow behind node */}
+                    {/* Outer glow ring */}
+                    <circle
+                      cx={pos.x} cy={pos.y}
+                      r={isActive ? nodeRadius + 30 : nodeRadius + 8}
+                      fill={isActive ? `url(#glow-${d.id})` : 'transparent'}
+                      style={{ transition: 'r 0.4s ease, fill 0.4s ease' }}
+                    />
+
+                    {/* Pulsing ring when active */}
                     {isActive && (
                       <circle
-                        cx={pos.x} cy={pos.y} r={nodeRadius + 24}
-                        fill={`url(#glow-${d.id})`}
-                        style={{ transition: 'r 0.3s' }}
+                        cx={pos.x} cy={pos.y}
+                        r={nodeRadius + 4}
+                        fill="none"
+                        stroke={d.color}
+                        strokeWidth="1.5"
+                        strokeOpacity="0.4"
+                        className="pulse-ring"
                       />
                     )}
 
                     {/* Node bg circle */}
                     <circle
                       cx={pos.x} cy={pos.y} r={nodeRadius}
-                      fill={isActive ? d.color : 'white'}
-                      stroke={isActive ? d.color : 'rgba(15,31,92,0.1)'}
-                      strokeWidth={isActive ? 2.5 : 1.5}
+                      fill={isActive ? d.color : 'rgba(255,255,255,0.95)'}
+                      stroke={isActive ? 'rgba(255,255,255,0.3)' : 'rgba(15,31,92,0.08)'}
+                      strokeWidth={isActive ? 2 : 1.5}
                       style={{
-                        transition: 'fill 0.35s, stroke 0.35s, r 0.35s',
-                        filter: isActive ? `drop-shadow(0 4px 20px ${d.color}50)` : 'none'
+                        transition: 'fill 0.4s ease, stroke 0.4s ease, r 0.4s ease',
+                        filter: isActive ? `drop-shadow(0 8px 24px ${d.color}60)` : 'drop-shadow(0 4px 12px rgba(0,0,0,0.08))'
                       }}
                     />
 
-                    {/* Icon — use foreignObject for React icons */}
+                    {/* Icon */}
                     <foreignObject
-                      x={pos.x - 20} y={pos.y - 20}
-                      width="40" height="40"
+                      x={pos.x - 16} y={pos.y - 16}
+                      width="32" height="32"
                       style={{ pointerEvents: 'none' }}
                     >
                       <div xmlns="http://www.w3.org/1999/xhtml" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%' }}>
-                        <IconComp size={24} color={isActive ? 'white' : d.color} strokeWidth={2} />
+                        <IconComp size={22} color={isActive ? 'white' : d.color} strokeWidth={2} />
                       </div>
                     </foreignObject>
 
                     {/* Label below node */}
                     <text
                       x={pos.x}
-                      y={pos.y + nodeRadius + 18}
+                      y={pos.y + nodeRadius + 20}
                       textAnchor="middle"
-                      fill={isActive ? d.color : '#94A3B8'}
+                      fill={isActive ? 'white' : 'rgba(255,255,255,0.5)'}
                       fontFamily="'Plus Jakarta Sans', sans-serif"
-                      fontWeight="700"
-                      fontSize="12"
-                      style={{ transition: 'fill 0.3s', pointerEvents: 'none' }}
+                      fontWeight={isActive ? '800' : '600'}
+                      fontSize={isActive ? '13' : '11'}
+                      style={{ transition: 'fill 0.3s, font-size 0.3s, font-weight 0.3s' }}
                     >
                       {d.label}
                     </text>
@@ -244,61 +425,86 @@ const ServiceConstellation = () => {
           </div>
 
           {/* RIGHT: Detail Panel */}
-          <div className="constellation-detail-panel">
+          <div className={`constellation-detail-panel ${isVisible ? 'animate-in' : ''}`}>
             {activeDivision ? (
               <div
                 className="constellation-detail-card active"
                 key={activeDivision.id}
                 style={{ '--accent': activeDivision.color }}
               >
-                <div className="detail-accent-bar" style={{ background: activeDivision.color }} />
-                <div className="detail-icon-wrap" style={{ background: `${activeDivision.color}15` }}>
-                  <activeDivision.icon size={28} color={activeDivision.color} strokeWidth={2} />
+                {/* Gradient accent bar */}
+                <div className="detail-accent-bar" style={{ background: activeDivision.gradient }} />
+                
+                {/* Ambient glow inside card */}
+                <div className="detail-card-glow" style={{ background: `radial-gradient(circle at 20% 20%, ${activeDivision.color}15 0%, transparent 60%)` }} />
+                
+                <div className="detail-content">
+                  <div className="detail-icon-wrap" style={{ background: `${activeDivision.color}18` }}>
+                    <activeDivision.icon size={28} color={activeDivision.color} strokeWidth={2} />
+                  </div>
+                  <span className="detail-eyebrow" style={{ color: activeDivision.color }}>
+                    {activeDivision.fullTitle}
+                  </span>
+                  <h3 className="detail-title">{activeDivision.label}</h3>
+                  <p className="detail-desc">{activeDivision.desc}</p>
+                  <div className="detail-tags">
+                    {activeDivision.tags.map((tag, ti) => (
+                      <span
+                        key={ti}
+                        className="detail-tag"
+                        style={{
+                          background: `${activeDivision.color}12`,
+                          color: activeDivision.color,
+                          borderColor: `${activeDivision.color}25`,
+                          animationDelay: `${ti * 0.08}s`
+                        }}
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <Link to={activeDivision.link} className="detail-cta" style={{ background: activeDivision.gradient }}>
+                    <span>Explore Division</span>
+                    <ArrowRight size={16} className="cta-arrow" />
+                  </Link>
                 </div>
-                <span className="detail-eyebrow" style={{ color: activeDivision.color }}>
-                  {activeDivision.fullTitle}
-                </span>
-                <h3 className="detail-title">{activeDivision.label}</h3>
-                <p className="detail-desc">{activeDivision.desc}</p>
-                <div className="detail-tags">
-                  {activeDivision.tags.map((tag, ti) => (
-                    <span key={ti} className="detail-tag" style={{
-                      background: `${activeDivision.color}10`,
-                      color: activeDivision.color,
-                      borderColor: `${activeDivision.color}30`
-                    }}>
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <Link to={activeDivision.link} className="detail-cta" style={{ background: activeDivision.color }}>
-                  Explore Division <ArrowRight size={16} />
-                </Link>
               </div>
             ) : (
               <div className="constellation-detail-card idle">
+                <div className="idle-rings">
+                  <div className="idle-ring ring-1" />
+                  <div className="idle-ring ring-2" />
+                  <div className="idle-ring ring-3" />
+                </div>
                 <div className="idle-icon">
-                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                    <circle cx="24" cy="24" r="23" stroke="rgba(37,99,235,0.15)" strokeWidth="2" strokeDasharray="4 4" />
-                    <path d="M18 24h12M24 18v12" stroke="rgba(37,99,235,0.3)" strokeWidth="2" strokeLinecap="round" />
+                  <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+                    <circle cx="26" cy="26" r="25" stroke="rgba(37,99,235,0.15)" strokeWidth="2" strokeDasharray="4 4" className="idle-circle-anim" />
+                    <path d="M19 26h14M26 19v14" stroke="rgba(37,99,235,0.3)" strokeWidth="2" strokeLinecap="round" />
                   </svg>
                 </div>
-                <h3 className="idle-title">Hover a Division</h3>
+                <h3 className="idle-title">Select a Division</h3>
                 <p className="idle-desc">
-                  Explore each of our six expert divisions by hovering over a node on the constellation.
+                  Click or hover on any node to explore our six expert divisions.
                 </p>
               </div>
             )}
           </div>
         </div>
 
-        {/* MOBILE FALLBACK — stacked cards */}
-        <div className="constellation-mobile-cards">
+        {/* MOBILE FALLBACK — animated stacked cards */}
+        <div className={`constellation-mobile-cards ${isVisible ? 'animate-in' : ''}`}>
           {divisions.map((d, i) => {
             const IconComp = d.icon;
             return (
-              <div key={i} className="mobile-division-card" style={{ '--accent': d.color }}>
-                <div className="mobile-card-accent" style={{ background: d.color }} />
+              <div
+                key={i}
+                className="mobile-division-card"
+                style={{
+                  '--accent': d.color,
+                  animationDelay: `${i * 0.1}s`
+                }}
+              >
+                <div className="mobile-card-accent" style={{ background: d.gradient }} />
                 <div className="mobile-card-icon" style={{ background: `${d.color}15` }}>
                   <IconComp size={22} color={d.color} strokeWidth={2} />
                 </div>

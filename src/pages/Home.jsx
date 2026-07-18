@@ -60,7 +60,7 @@ const Home = () => {
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
           <div className="hero-grid-split" style={{ display: 'flex', flexWrap: 'wrap', gap: '60px', alignItems: 'center' }}>
             {/* Left Column (60% width) */}
-            <div className="hero-left-col" style={{ flex: '1 1 min(500px, 100%)' }}>
+            <div className="hero-left-col" style={{ flex: '1 1 min(540px, 100%)' }}>
               <div className="hero-pill-badge" style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -151,6 +151,111 @@ const Home = () => {
                 </a>
               </div>
 
+            </div>
+
+            {/* Right Column (Interactive Visual) */}
+            <div className="hero-right-col" style={{
+              flex: '1 1 400px',
+              display: 'flex',
+              flexDirection: 'column',
+              position: 'relative',
+              height: '420px',
+              justifyContent: 'center',
+              alignItems: 'center'
+            }}>
+              {/* Decorative background glow behind panels */}
+              <div style={{
+                position: 'absolute',
+                width: '280px',
+                height: '280px',
+                background: 'radial-gradient(circle, rgba(37, 99, 235, 0.12) 0%, transparent 70%)',
+                filter: 'blur(50px)',
+                zIndex: 0,
+                pointerEvents: 'none'
+              }} />
+
+              {/* Floating Panel 1 (Strategy & Growth) */}
+              <div className="float-panel-1" style={{
+                position: 'absolute',
+                top: '20px',
+                left: '20px',
+                background: 'rgba(255, 255, 255, 0.85)',
+                backdropFilter: 'blur(16px)',
+                border: '1px solid rgba(15, 31, 92, 0.08)',
+                borderRadius: '16px',
+                padding: '24px',
+                width: '280px',
+                zIndex: 2,
+                transition: 'all 0.3s'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'translateY(-5px) scale(1.02) rotate(4deg)';
+                e.currentTarget.style.boxShadow = '0 20px 40px rgba(15, 31, 92, 0.18)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'none';
+                e.currentTarget.style.boxShadow = '';
+              }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+                  <span style={{ fontSize: '0.75rem', fontWeight: '700', color: '#2563EB', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Enterprise Growth</span>
+                  <span style={{ width: '8px', height: '8px', background: '#10B981', borderRadius: '50%' }} />
+                </div>
+                <div style={{ fontSize: '1.8rem', fontWeight: '800', color: 'var(--navy)', marginBottom: '4px' }}>+148%</div>
+                <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', fontWeight: '500' }}>Sales Conversion Increase</div>
+                
+                {/* Mini chart visual */}
+                <div style={{ display: 'flex', alignItems: 'flex-end', gap: '6px', height: '60px', marginTop: '16px' }}>
+                  <div style={{ height: '30%', width: '100%', background: 'rgba(37,99,235,0.1)', borderRadius: '4px' }} />
+                  <div style={{ height: '45%', width: '100%', background: 'rgba(37,99,235,0.2)', borderRadius: '4px' }} />
+                  <div style={{ height: '35%', width: '100%', background: 'rgba(37,99,235,0.15)', borderRadius: '4px' }} />
+                  <div style={{ height: '60%', width: '100%', background: 'rgba(37,99,235,0.4)', borderRadius: '4px' }} />
+                  <div style={{ height: '50%', width: '100%', background: 'rgba(37,99,235,0.3)', borderRadius: '4px' }} />
+                  <div style={{ height: '85%', width: '100%', background: 'var(--electric-blue)', borderRadius: '4px' }} />
+                </div>
+              </div>
+
+              {/* Floating Panel 2 (Security & Performance) */}
+              <div className="float-panel-2" style={{
+                position: 'absolute',
+                bottom: '40px',
+                right: '20px',
+                background: 'var(--navy)',
+                color: 'white',
+                borderRadius: '16px',
+                padding: '24px',
+                width: '280px',
+                zIndex: 3,
+                transition: 'all 0.3s'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'translateY(-5px) scale(1.02) rotate(-3deg)';
+                e.currentTarget.style.boxShadow = '0 20px 40px rgba(0,0,0,0.3)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'none';
+                e.currentTarget.style.boxShadow = '';
+              }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
+                  <div style={{ background: 'rgba(255,255,255,0.1)', width: '32px', height: '32px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <ShieldCheck size={18} color="#38BDF8" />
+                  </div>
+                  <div>
+                    <div style={{ fontSize: '0.85rem', fontWeight: '700' }}>Cloud Security</div>
+                    <div style={{ fontSize: '0.65rem', color: 'rgba(255,255,255,0.5)' }}>ISO certified framework</div>
+                  </div>
+                </div>
+                
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.8rem', padding: '8px 0', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+                  <span style={{ color: 'rgba(255,255,255,0.6)' }}>Uptime Guarantee</span>
+                  <span style={{ fontWeight: '700', color: '#38BDF8' }}>99.99%</span>
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.8rem', padding: '8px 0' }}>
+                  <span style={{ color: 'rgba(255,255,255,0.6)' }}>SSL Encryption</span>
+                  <span style={{ fontWeight: '700', color: '#10B981' }}>Active</span>
+                </div>
+              </div>
             </div>
           </div>
 

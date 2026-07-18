@@ -5321,68 +5321,140 @@ body.light-mode .hero-ecosystem::before {
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   SERVICE CONSTELLATION
+   SERVICE CONSTELLATION — ANIMATED
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 .constellation-section {
-    background: linear-gradient(180deg, #070E27 0%, #0C1A42 50%, #0F1F5C 100%);
-    padding: 120px 0;
+    background: linear-gradient(180deg, #050B1F 0%, #0A1535 40%, #0F1F5C 100%);
+    padding: 140px 0;
     overflow: hidden;
     position: relative;
 }
 
 body.light-mode section.constellation-section {
-    background: linear-gradient(180deg, #070E27 0%, #0C1A42 50%, #0F1F5C 100%) !important;
+    background: linear-gradient(180deg, #050B1F 0%, #0A1535 40%, #0F1F5C 100%) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    border-top: none !important;
-    box-shadow: none !important;
 }
 
 .constellation-section::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(ellipse at 30% 50%, rgba(37, 99, 235, 0.06) 0%, transparent 60%),
-                radial-gradient(ellipse at 70% 50%, rgba(99, 102, 241, 0.04) 0%, transparent 60%);
+    background: radial-gradient(ellipse at 25% 40%, rgba(37, 99, 235, 0.08) 0%, transparent 55%),
+                radial-gradient(ellipse at 75% 60%, rgba(99, 102, 241, 0.05) 0%, transparent 55%);
     pointer-events: none;
 }
 
+/* Floating particles */
+.constellation-particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.constellation-particle {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    animation: particleFloat linear infinite;
+}
+
+@keyframes particleFloat {
+    0% { transform: translateY(0) translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100vh) translateX(30px); opacity: 0; }
+}
+
+/* Ambient glow orbs */
+.constellation-ambient-glow {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(80px);
+}
+
+.constellation-ambient-glow.glow-1 {
+    width: 500px;
+    height: 500px;
+    top: 10%;
+    left: -10%;
+    background: rgba(37, 99, 235, 0.08);
+    animation: ambientPulse 8s ease-in-out infinite alternate;
+}
+
+.constellation-ambient-glow.glow-2 {
+    width: 400px;
+    height: 400px;
+    bottom: 5%;
+    right: -5%;
+    background: rgba(99, 102, 241, 0.06);
+    animation: ambientPulse 10s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes ambientPulse {
+    0% { transform: scale(1); opacity: 0.5; }
+    100% { transform: scale(1.3); opacity: 1; }
+}
+
+/* ── HEADER ── */
 .constellation-header {
     text-align: center;
     margin-bottom: 80px;
     position: relative;
     z-index: 1;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.constellation-header.animate-in {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 .constellation-eyebrow {
     font-family: var(--font-body);
     font-weight: 700;
     font-size: 0.8rem;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.2em;
     color: #38BDF8;
     text-transform: uppercase;
-    display: block;
+    display: inline-flex;
+    align-items: center;
     margin-bottom: 16px;
+    padding: 6px 16px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.15);
+    border-radius: 100px;
 }
 
 .constellation-title {
     font-family: var(--font-heading);
-    font-size: 3rem;
+    font-size: 3.2rem;
     font-weight: 800;
     color: white;
     line-height: 1.1;
-    margin-bottom: 16px;
+    margin-bottom: 18px;
+}
+
+.title-gradient {
+    background: linear-gradient(135deg, #38BDF8 0%, #6366F1 50%, #F59E0B 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .constellation-subtitle {
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(255, 255, 255, 0.45);
     font-size: 1.1rem;
-    max-width: 500px;
+    max-width: 520px;
     margin: 0 auto;
-    line-height: 1.6;
+    line-height: 1.65;
 }
 
-/* Layout: SVG left, detail right */
+/* ── LAYOUT ── */
 .constellation-layout {
     display: flex;
     align-items: center;
@@ -5393,8 +5465,16 @@ body.light-mode section.constellation-section {
 }
 
 .constellation-visual {
-    flex: 0 0 480px;
-    max-width: 480px;
+    flex: 0 0 500px;
+    max-width: 500px;
+    opacity: 0;
+    transform: scale(0.85);
+    transition: opacity 0.9s ease 0.2s, transform 0.9s var(--ease-spring) 0.2s;
+}
+
+.constellation-visual.animate-in {
+    opacity: 1;
+    transform: scale(1);
 }
 
 .constellation-svg {
@@ -5402,30 +5482,120 @@ body.light-mode section.constellation-section {
     height: auto;
 }
 
-/* Detail Panel */
+/* ── SVG ANIMATIONS ── */
+.orbit-ring {
+    animation: orbitRotate 60s linear infinite;
+    transform-origin: center;
+}
+
+.orbit-ring-dashed {
+    animation: orbitRotateReverse 45s linear infinite;
+    transform-origin: center;
+}
+
+.orbit-ring-inner {
+    animation: orbitRotate 30s linear infinite;
+    transform-origin: center;
+}
+
+@keyframes orbitRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes orbitRotateReverse {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(-360deg); }
+}
+
+/* Node entrance animations */
+.constellation-node.node-hidden {
+    opacity: 0;
+    transform: scale(0.3);
+    transition: opacity 0.5s ease, transform 0.5s var(--ease-spring);
+}
+
+.constellation-node.node-visible {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.5s ease, transform 0.6s var(--ease-spring);
+}
+
+/* Pulse ring on active node */
+.pulse-ring {
+    animation: pulseRingAnim 2s ease-out infinite;
+    transform-origin: center;
+}
+
+@keyframes pulseRingAnim {
+    0% { r: 38; opacity: 0.6; }
+    100% { r: 65; opacity: 0; }
+}
+
+/* Center hub pulse */
+.center-pulse {
+    animation: centerPulseAnim 4s ease-in-out infinite;
+}
+
+@keyframes centerPulseAnim {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/* Connection glow */
+.connection-glow {
+    animation: connectionGlowAnim 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes connectionGlowAnim {
+    0% { stroke-opacity: 0.1; }
+    100% { stroke-opacity: 0.25; }
+}
+
+/* Traveling dot */
+.traveling-dot {
+    opacity: 0.8;
+}
+
+/* ── DETAIL PANEL ── */
 .constellation-detail-panel {
-    flex: 0 0 360px;
-    max-width: 360px;
-    min-height: 420px;
+    flex: 0 0 380px;
+    max-width: 380px;
+    min-height: 440px;
     display: flex;
     align-items: center;
+    opacity: 0;
+    transform: translateX(30px);
+    transition: opacity 0.8s ease 0.4s, transform 0.8s ease 0.4s;
+}
+
+.constellation-detail-panel.animate-in {
+    opacity: 1;
+    transform: translateX(0);
 }
 
 .constellation-detail-card {
     background: rgba(255, 255, 255, 0.04);
-    backdrop-filter: blur(16px);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 24px;
-    padding: 40px 32px;
+    border-radius: 28px;
+    padding: 44px 36px;
     width: 100%;
     position: relative;
     overflow: hidden;
-    animation: detailFadeIn 0.35s ease-out;
+    animation: detailCardIn 0.45s var(--ease-spring);
 }
 
-@keyframes detailFadeIn {
-    from { opacity: 0; transform: translateY(12px) scale(0.97); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+@keyframes detailCardIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 .detail-accent-bar {
@@ -5434,42 +5604,56 @@ body.light-mode section.constellation-section {
     left: 0;
     width: 100%;
     height: 3px;
-    border-radius: 24px 24px 0 0;
+    border-radius: 28px 28px 0 0;
+}
+
+.detail-card-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.detail-content {
+    position: relative;
+    z-index: 1;
 }
 
 .detail-icon-wrap {
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
     display: flex;
     align-items: center;
     justify-content: center;
     margin-bottom: 20px;
+    transition: background 0.4s ease;
 }
 
 .detail-eyebrow {
     font-family: var(--font-body);
     font-weight: 700;
     font-size: 0.75rem;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     display: block;
     margin-bottom: 6px;
+    transition: color 0.3s ease;
 }
 
 .detail-title {
     font-family: var(--font-heading);
-    font-size: 1.8rem;
+    font-size: 1.9rem;
     font-weight: 800;
     color: white;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
 }
 
 .detail-desc {
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.55);
     font-size: 0.95rem;
-    line-height: 1.6;
-    margin-bottom: 20px;
+    line-height: 1.65;
+    margin-bottom: 22px;
 }
 
 .detail-tags {
@@ -5480,68 +5664,140 @@ body.light-mode section.constellation-section {
 }
 
 .detail-tag {
-    padding: 5px 12px;
-    border-radius: 6px;
+    padding: 5px 14px;
+    border-radius: 8px;
     font-size: 0.75rem;
     font-weight: 600;
     border: 1px solid;
+    animation: tagSlideIn 0.3s ease-out backwards;
+}
+
+@keyframes tagSlideIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .detail-cta {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 12px 24px;
-    border-radius: 12px;
+    padding: 13px 26px;
+    border-radius: 14px;
     color: white;
     font-family: var(--font-heading);
     font-weight: 700;
     font-size: 0.9rem;
     text-decoration: none;
-    transition: filter 0.3s, transform 0.3s;
+    transition: filter 0.3s, transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
 }
 
 .detail-cta:hover {
     filter: brightness(1.15);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+.detail-cta .cta-arrow {
+    transition: transform 0.3s ease;
+}
+
+.detail-cta:hover .cta-arrow {
     transform: translateX(4px);
 }
 
-/* Idle state */
+/* ── IDLE STATE ── */
 .constellation-detail-card.idle {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    min-height: 340px;
+    min-height: 360px;
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.idle-rings {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.idle-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    border: 1px solid rgba(37, 99, 235, 0.06);
+    transform: translate(-50%, -50%);
+}
+
+.idle-ring.ring-1 {
+    width: 120px;
+    height: 120px;
+    animation: idleRingPulse 3s ease-in-out infinite;
+}
+
+.idle-ring.ring-2 {
+    width: 200px;
+    height: 200px;
+    animation: idleRingPulse 3s ease-in-out infinite 0.5s;
+}
+
+.idle-ring.ring-3 {
+    width: 280px;
+    height: 280px;
+    animation: idleRingPulse 3s ease-in-out infinite 1s;
+}
+
+@keyframes idleRingPulse {
+    0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.05); }
 }
 
 .idle-icon {
     margin-bottom: 20px;
     opacity: 0.6;
+    position: relative;
+    z-index: 1;
+}
+
+.idle-circle-anim {
+    animation: idleCircleSpin 8s linear infinite;
+    transform-origin: center;
+}
+
+@keyframes idleCircleSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 }
 
 .idle-title {
     font-family: var(--font-heading);
     font-size: 1.3rem;
     font-weight: 700;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(255, 255, 255, 0.45);
     margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
 }
 
 .idle-desc {
-    color: rgba(255, 255, 255, 0.3);
+    color: rgba(255, 255, 255, 0.25);
     font-size: 0.9rem;
-    line-height: 1.5;
+    line-height: 1.55;
     max-width: 260px;
+    position: relative;
+    z-index: 1;
 }
 
-/* MOBILE CARDS — hidden on desktop */
+/* ── MOBILE CARDS ── */
 .constellation-mobile-cards {
     display: none;
 }
 
-/* ── Responsive ── */
+/* ── RESPONSIVE ── */
 @media (max-width: 960px) {
     .constellation-layout {
         display: none !important;
@@ -5550,27 +5806,38 @@ body.light-mode section.constellation-section {
     .constellation-mobile-cards {
         display: flex;
         flex-direction: column;
-        gap: 16px;
+        gap: 14px;
         position: relative;
         z-index: 1;
+    }
+
+    .constellation-mobile-cards.animate-in .mobile-division-card {
+        animation: mobileCardSlideIn 0.5s ease-out backwards;
+    }
+
+    @keyframes mobileCardSlideIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
     }
 
     .mobile-division-card {
         background: rgba(255, 255, 255, 0.05);
         backdrop-filter: blur(12px);
         border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 16px;
+        border-radius: 18px;
         padding: 24px 24px 24px 28px;
         display: flex;
         align-items: flex-start;
         gap: 16px;
         position: relative;
         overflow: hidden;
-        transition: background 0.3s;
+        transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
     }
 
     .mobile-division-card:hover {
         background: rgba(255, 255, 255, 0.08);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 32px rgba(0,0,0,0.15);
     }
 
     .mobile-card-accent {
@@ -5579,14 +5846,14 @@ body.light-mode section.constellation-section {
         left: 0;
         width: 4px;
         height: 100%;
-        border-radius: 16px 0 0 16px;
+        border-radius: 18px 0 0 18px;
     }
 
     .mobile-card-icon {
         flex-shrink: 0;
-        width: 44px;
-        height: 44px;
-        border-radius: 12px;
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -5630,7 +5897,7 @@ body.light-mode section.constellation-section {
 
     .mobile-card-tags span {
         padding: 3px 10px;
-        border-radius: 5px;
+        border-radius: 6px;
         font-size: 0.7rem;
         font-weight: 600;
         border: 1px solid;
@@ -5643,6 +5910,11 @@ body.light-mode section.constellation-section {
         font-weight: 700;
         font-size: 0.85rem;
         text-decoration: none;
+        transition: gap 0.3s ease;
+    }
+
+    .mobile-card-cta:hover {
+        gap: 8px;
     }
 
     .constellation-title {
@@ -5653,6 +5925,7 @@ body.light-mode section.constellation-section {
         margin-bottom: 40px;
     }
 }
+
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    PROFESSIONAL POLISH & MOBILE FIXES
