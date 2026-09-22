@@ -1,0 +1,3 @@
+/crm-form/*  https://esafe.frappe.cloud/crm-form/:splat  200
+/api/method/*  https://esafe.frappe.cloud/api/method/:splat  200
+/*  /index.html  200

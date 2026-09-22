@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 const FrappeLeadForm = ({ title, subtitle, className = '', style = {} }) => {
   const [isLoading, setIsLoading] = useState(true);
 
-  const formUrl = 'https://esafe.frappe.cloud/crm-form/website-form?embed=1';
+  const formUrl = '/crm-form/website-form?embed=1';
   const directUrl = 'https://esafe.frappe.cloud/crm-form/website-form';
 
   return (

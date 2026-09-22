@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/crm-form/:match*",
+      "destination": "https://esafe.frappe.cloud/crm-form/:match*"
+    },
+    {
+      "source": "/api/method/:match*",
+      "destination": "https://esafe.frappe.cloud/api/method/:match*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
