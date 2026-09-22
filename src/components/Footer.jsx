@@ -80,6 +80,7 @@ const Footer = () => {
               <h4 className="footer-title">CONNECT</h4>
               <ul className="footer-links">
                 <li><Link to="/about">About Us</Link></li>
+                <li><Link to="/contact">Contact Us</Link></li>
                 <li><Link to="/careers">Careers</Link></li>
                 <li><Link to="/community">Community</Link></li>
                 <li><Link to="/blog">Blog</Link></li>

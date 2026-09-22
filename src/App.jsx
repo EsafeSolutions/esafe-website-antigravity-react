@@ -21,6 +21,7 @@ import Careers from './pages/Careers';
 import Community from './pages/Community';
 import Blog from './pages/Blog';
 import Clients from './pages/Clients';
+import Contact from './pages/Contact';
 
 function App() {
   const location = useLocation();
@@ -78,6 +79,7 @@ function App() {
       <Route path="/community" element={<Community />} />
       <Route path="/clients" element={<Clients />} />
       <Route path="/blog" element={<Blog />} />
+      <Route path="/contact" element={<Contact />} />
       <Route path="*" element={<Home />} />
     </Routes>
   );

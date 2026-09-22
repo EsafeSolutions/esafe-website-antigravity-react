@@ -65,6 +65,7 @@ const Navbar = () => {
       link: '/who-we-are',
       children: [
         { label: 'About Us', to: '/about' },
+        { label: 'Contact Us', to: '/contact' },
         { label: 'Leadership & Experts', to: '/about#team' },
         { label: 'Core Values', to: '/about#values' },
         { label: 'Careers', to: '/careers' },
@@ -321,6 +322,7 @@ const Navbar = () => {
                 </svg>
               </Link>
               <ul className="dropdown-menu">
+                <li><Link to="/contact" className="dropdown-link">Contact Us</Link></li>
                 <li><Link to="/clients" className="dropdown-link">Clients &amp; Partners</Link></li>
                 <li><Link to="/careers" className="dropdown-link">Careers</Link></li>
                 <li><Link to="/community" className="dropdown-link">Community</Link></li>

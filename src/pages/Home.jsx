@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React from 'react';
 import MainLayout from '../components/MainLayout';
 import { Link } from 'react-router-dom';
 import { Compass, ShieldCheck, Zap, Handshake, Globe, Lightbulb, Building2, CalendarDays, Check } from 'lucide-react';
 import ServiceConstellation from '../components/ServiceConstellation';
+import FrappeLeadForm from '../components/FrappeLeadForm';
 import vepayLogo from '../assets/ClientsLogo/vepay logo.png';
 import cbtLogo from '../assets/ClientsLogo/CBT logo.png';
 import imgStrategy from '../assets/Services images/Business Consultation.jpg';
@@ -13,29 +14,6 @@ import imgSchool from '../assets/Services images/school_mgmt_bg.png';
 import imgMasjid from '../assets/Services images/masjid_system_human.png';
 
 const Home = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    company: '',
-    division: 'Business Labs - Strategy & Research',
-    message: ''
-  });
-  const [showToast, setShowToast] = useState(false);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setShowToast(true);
-    setTimeout(() => {
-      setShowToast(false);
-      setFormData({
-        name: '',
-        email: '',
-        company: '',
-        division: 'Business Labs - Strategy & Research',
-        message: ''
-      });
-    }, 4000);
-  };
 
   return (
     <MainLayout>
@@ -802,169 +780,11 @@ const Home = () => {
               </div>
             </div>
 
-            {/* Right Column: Frappe Lead Form */}
-            <div className="glass-card" style={{
-              padding: '40px',
-              background: '#FFFFFF',
-              border: '1px solid rgba(15, 31, 92, 0.10)',
-              borderRadius: '12px',
-              boxShadow: '0 8px 32px rgba(15, 31, 92, 0.05)'
-            }}>
-              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                  <label htmlFor="fname" style={{ fontSize: '0.85rem', fontWeight: '600', color: 'var(--navy)' }}>First Name</label>
-                  <input
-                    type="text"
-                    id="fname"
-                    placeholder="John"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    style={{
-                      padding: '12px 16px',
-                      borderRadius: '12px',
-                      border: '1px solid rgba(15, 31, 92, 0.15)',
-                      background: '#FFFFFF',
-                      fontSize: '0.95rem',
-                      outline: 'none',
-                      transition: 'border-color 0.3s'
-                    }}
-                    onFocus={(e) => e.target.style.borderColor = '#2563EB'}
-                    onBlur={(e) => e.target.style.borderColor = 'rgba(15, 31, 92, 0.15)'}
-                  />
-                </div>
-
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                  <label htmlFor="email" style={{ fontSize: '0.85rem', fontWeight: '600', color: 'var(--navy)' }}>Email Address</label>
-                  <input
-                    type="email"
-                    id="email"
-                    placeholder="john@company.com"
-                    required
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    style={{
-                      padding: '12px 16px',
-                      borderRadius: '12px',
-                      border: '1px solid rgba(15, 31, 92, 0.15)',
-                      background: '#FFFFFF',
-                      fontSize: '0.95rem',
-                      outline: 'none',
-                      transition: 'border-color 0.3s'
-                    }}
-                    onFocus={(e) => e.target.style.borderColor = '#2563EB'}
-                    onBlur={(e) => e.target.style.borderColor = 'rgba(15, 31, 92, 0.15)'}
-                  />
-                </div>
-
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                  <label htmlFor="company" style={{ fontSize: '0.85rem', fontWeight: '600', color: 'var(--navy)' }}>Company Name</label>
-                  <input
-                    type="text"
-                    id="company"
-                    placeholder="Your Business"
-                    value={formData.company}
-                    onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                    style={{
-                      padding: '12px 16px',
-                      borderRadius: '12px',
-                      border: '1px solid rgba(15, 31, 92, 0.15)',
-                      background: '#FFFFFF',
-                      fontSize: '0.95rem',
-                      outline: 'none',
-                      transition: 'border-color 0.3s'
-                    }}
-                    onFocus={(e) => e.target.style.borderColor = '#2563EB'}
-                    onBlur={(e) => e.target.style.borderColor = 'rgba(15, 31, 92, 0.15)'}
-                  />
-                </div>
-
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                  <label htmlFor="service" style={{ fontSize: '0.85rem', fontWeight: '600', color: 'var(--navy)' }}>Service Division</label>
-                  <select
-                    id="service"
-                    value={formData.division}
-                    onChange={(e) => setFormData({ ...formData, division: e.target.value })}
-                    style={{
-                      padding: '12px 16px',
-                      borderRadius: '12px',
-                      border: '1px solid rgba(15, 31, 92, 0.15)',
-                      background: '#FFFFFF',
-                      fontSize: '0.95rem',
-                      outline: 'none',
-                      cursor: 'pointer'
-                    }}
-                  >
-                    <option>Business Labs - Strategy &amp; Research</option>
-                    <option>Evolve - Technology Solutions</option>
-                    <option>Envision - Marketing &amp; Design</option>
-                    <option>Elevate - HR Management</option>
-                    <option>Ensure - Finance Solutions</option>
-                    <option>Engage - Sales &amp; Call Center</option>
-                  </select>
-                </div>
-
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                  <label htmlFor="message" style={{ fontSize: '0.85rem', fontWeight: '600', color: 'var(--navy)' }}>Message</label>
-                  <textarea
-                    id="message"
-                    placeholder="Tell us about your project..."
-                    required
-                    rows={4}
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    style={{
-                      padding: '12px 16px',
-                      borderRadius: '12px',
-                      border: '1px solid rgba(15, 31, 92, 0.15)',
-                      background: '#FFFFFF',
-                      fontSize: '0.95rem',
-                      outline: 'none',
-                      resize: 'none',
-                      transition: 'border-color 0.3s'
-                    }}
-                    onFocus={(e) => e.target.style.borderColor = '#2563EB'}
-                    onBlur={(e) => e.target.style.borderColor = 'rgba(15, 31, 92, 0.15)'}
-                  ></textarea>
-                </div>
-
-                <button type="submit" style={{
-                  background: 'var(--navy)',
-                  color: '#FFFFFF',
-                  padding: '14px',
-                  borderRadius: '12px',
-                  fontWeight: '700',
-                  fontSize: '1rem',
-                  border: 'none',
-                  cursor: 'pointer',
-                  transition: 'background 0.3s'
-                }}
-                onMouseEnter={(e) => e.currentTarget.style.background = '#2563EB'}
-                onMouseLeave={(e) => e.currentTarget.style.background = 'var(--navy)'}
-                >
-                  Send Message &rarr;
-                </button>
-              </form>
-
-              {/* Success Toast */}
-              {showToast && (
-                <div style={{
-                  marginTop: '20px',
-                  padding: '12px 20px',
-                  background: '#FFFFFF',
-                  border: '1px solid rgba(15, 31, 92, 0.1)',
-                  borderRadius: '50px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  boxShadow: '0 4px 16px rgba(15, 31, 92, 0.08)',
-                  justifyContent: 'center'
-                }}>
-                  <span style={{ color: '#0ea5e9', fontWeight: '800' }}>✓</span>
-                  <span style={{ fontSize: '0.9rem', color: 'var(--navy)', fontWeight: '600' }}>We'll reach you within 24 hours</span>
-                </div>
-              )}
-            </div>
+            {/* Right Column: Frappe CRM Lead Form */}
+            <FrappeLeadForm
+              title="Book a Consultation"
+              subtitle="Fill in your details below. Your request will be directly piped into our CRM for a rapid response."
+            />
           </div>
 
           {/* Frappe Appointment Embed Wrapper */}
