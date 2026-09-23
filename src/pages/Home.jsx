@@ -6,12 +6,6 @@ import ServiceConstellation from '../components/ServiceConstellation';
 import FrappeLeadForm from '../components/FrappeLeadForm';
 import vepayLogo from '../assets/ClientsLogo/vepay logo.png';
 import cbtLogo from '../assets/ClientsLogo/CBT logo.png';
-import imgStrategy from '../assets/Services images/Business Consultation.jpg';
-import imgPos from '../assets/Services images/happy-waiter-talking-female-customer-writing-her-order-digital-tablet-bar.jpg';
-import imgMarketing from '../assets/Services images/marketing_design_human.png';
-import imgChatbot from '../assets/Services images/ai_chatbot_human.png';
-import imgSchool from '../assets/Services images/school_mgmt_bg.png';
-import imgMasjid from '../assets/Services images/masjid_system_human.png';
 
 const Home = () => {
 
