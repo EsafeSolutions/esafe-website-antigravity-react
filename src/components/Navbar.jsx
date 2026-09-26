@@ -100,6 +100,18 @@ const Navbar = () => {
         { label: 'Masjidh Insight', to: '/masjidh-insight' },
       ]
     },
+    {
+      key: 'connect',
+      title: 'Connect',
+      link: '/contact',
+      children: [
+        { label: 'Contact Us', to: '/contact' },
+        { label: 'Clients & Partners', to: '/clients' },
+        { label: 'Careers', to: '/careers' },
+        { label: 'Community', to: '/community' },
+        { label: 'Blog & Insights', to: '/blog' },
+      ]
+    },
   ];
 
   return (
@@ -314,18 +326,44 @@ const Navbar = () => {
               </div>
             </li>
 
-            <li className="nav-item has-dropdown">
-              <Link to="#" className="nav-link">
+            <li className="dropdown has-dropdown">
+              <Link to="/contact" className="nav-link dropdown-toggle">
                 Connect 
-                <svg className="nav-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg className="dropdown-caret nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="m6 9 6 6 6-6"/>
                 </svg>
               </Link>
               <ul className="dropdown-menu">
-                <li><Link to="/contact" className="dropdown-link">Contact Us</Link></li>
-                <li><Link to="/clients" className="dropdown-link">Clients &amp; Partners</Link></li>
-                <li><Link to="/careers" className="dropdown-link">Careers</Link></li>
-                <li><Link to="/community" className="dropdown-link">Community</Link></li>
+                <li>
+                  <Link to="/contact" className="dropdown-link">
+                    <span className="dropdown-link-title">Contact Us</span>
+                    <span className="dropdown-link-desc">Get in touch with our solutions team</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/clients" className="dropdown-link">
+                    <span className="dropdown-link-title">Clients &amp; Partners</span>
+                    <span className="dropdown-link-desc">Our global network &amp; success stories</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/careers" className="dropdown-link">
+                    <span className="dropdown-link-title">Careers</span>
+                    <span className="dropdown-link-desc">Explore open roles &amp; join our team</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/community" className="dropdown-link">
+                    <span className="dropdown-link-title">Community</span>
+                    <span className="dropdown-link-desc">Developer hub &amp; tech initiatives</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/blog" className="dropdown-link">
+                    <span className="dropdown-link-title">Blog &amp; Insights</span>
+                    <span className="dropdown-link-desc">Latest enterprise tech articles &amp; news</span>
+                  </Link>
+                </li>
               </ul>
             </li>
           </ul>
