@@ -786,61 +786,6 @@ const Home = () => {
               subtitle="Fill in your details below. Your request will be directly piped into our CRM for a rapid response."
             />
           </div>
-
-          {/* Frappe Appointment Embed Wrapper */}
-          <div className="frappe-appointment-wrapper" style={{
-            marginTop: '80px',
-            background: '#FFFFFF',
-            borderRadius: '16px',
-            border: '1px solid rgba(15,31,92,0.10)',
-            padding: '40px',
-            boxShadow: '0 4px 24px rgba(15,31,92,0.04)',
-            textAlign: 'center'
-          }}>
-            <h3 style={{ fontSize: '1.5rem', fontWeight: '800', color: 'var(--navy)', marginBottom: '12px' }}>
-              Prefer a Scheduled Call?
-            </h3>
-            <p style={{ color: 'var(--text-secondary)', marginBottom: '30px', fontSize: '0.95rem' }}>
-              Select a convenient slot directly in our team calendar below.
-            </p>
-            {/* Styled Calendar Container Mockup */}
-            <div style={{
-              border: '1px solid rgba(15, 31, 92, 0.08)',
-              borderRadius: '12px',
-              padding: '24px',
-              background: '#F4F6FB',
-              maxWidth: '640px',
-              margin: '0 auto'
-            }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', borderBottom: '1px solid rgba(15,31,92,0.08)', paddingBottom: '10px' }}>
-                <span style={{ fontWeight: '700', color: 'var(--navy)', fontSize: '0.9rem' }}>June 2026</span>
-                <div style={{ display: 'flex', gap: '8px' }}>
-                  <button style={{ padding: '4px 8px', background: '#FFFFFF', border: '1px solid rgba(15,31,92,0.1)', borderRadius: '4px', fontSize: '0.8rem' }}>&larr;</button>
-                  <button style={{ padding: '4px 8px', background: '#FFFFFF', border: '1px solid rgba(15,31,92,0.1)', borderRadius: '4px', fontSize: '0.8rem' }}>&rarr;</button>
-                </div>
-              </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '8px', fontSize: '0.8rem', fontWeight: '600', color: 'var(--text-secondary)' }}>
-                <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
-                {[...Array(30)].map((_, idx) => (
-                  <span key={idx} style={{
-                    padding: '8px',
-                    background: idx === 25 ? '#2563EB' : '#FFFFFF',
-                    color: idx === 25 ? '#FFFFFF' : 'var(--text-primary)',
-                    borderRadius: '6px',
-                    fontWeight: idx === 25 ? '700' : '500',
-                    border: '1px solid rgba(15,31,92,0.04)',
-                    cursor: 'pointer'
-                  }}
-                  onMouseEnter={(e) => { if (idx !== 25) e.currentTarget.style.background = '#EEF2FF' }}
-                  onMouseLeave={(e) => { if (idx !== 25) e.currentTarget.style.background = '#FFFFFF' }}
-                  onClick={() => alert(`Slot selected for June ${idx + 1}, 2026. Our consultant will contact you via email.`)}
-                  >
-                    {idx + 1}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
         </div>
       </section>
     </MainLayout>
