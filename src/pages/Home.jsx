@@ -571,8 +571,7 @@ const Home = () => {
             background: '#FFFFFF',
             padding: '40px',
             borderRadius: '16px',
-            border: '1px solid rgba(15, 31, 92, 0.06)',
-            marginBottom: '60px'
+            border: '1px solid rgba(15, 31, 92, 0.06)'
           }}>
             {[
               { name: 'Vepay.io', hoverColor: '#2563EB' },
@@ -602,42 +601,6 @@ const Home = () => {
                 {logo.name}
               </span>
             ))}
-          </div>
-
-          {/* Testimonial cards */}
-          <div className="testimonials-grid">
-            <div className="glass-card" style={{ padding: '38px 32px' }}>
-              <div style={{ color: '#F59E0B', marginBottom: '16px', fontSize: '1rem' }}>★★★★★</div>
-              <p style={{ fontSize: '0.95rem', lineHeight: '1.7', color: 'var(--text-secondary)', marginBottom: '24px', fontStyle: 'italic' }}>
-                "They crafted the Business Blueprint that guides our operations. The custom technology stack and marketing campaign gave us an incredible launchpad."
-              </p>
-              <div style={{ borderTop: '1px solid rgba(15, 31, 92, 0.1)', paddingTop: '16px' }}>
-                <h4 style={{ margin: 0, fontSize: '1rem', fontWeight: '700', color: 'var(--navy)' }}>M. Ikram</h4>
-                <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Co-Founder, CBT.lk</span>
-              </div>
-            </div>
-
-            <div className="glass-card" style={{ padding: '38px 32px' }}>
-              <div style={{ color: '#F59E0B', marginBottom: '16px', fontSize: '1rem' }}>★★★★★</div>
-              <p style={{ fontSize: '0.95rem', lineHeight: '1.7', color: 'var(--text-secondary)', marginBottom: '24px', fontStyle: 'italic' }}>
-                "Deep research and technical infrastructure essential for our global success. ESafe built our web gateways and payment APIs with maximum reliability."
-              </p>
-              <div style={{ borderTop: '1px solid rgba(15, 31, 92, 0.1)', paddingTop: '16px' }}>
-                <h4 style={{ margin: 0, fontSize: '1rem', fontWeight: '700', color: 'var(--navy)' }}>Mafaz Jaufer</h4>
-                <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>VP of Engineering, Vepay Inc (USA)</span>
-              </div>
-            </div>
-
-            <div className="glass-card" style={{ padding: '38px 32px' }}>
-              <div style={{ color: '#F59E0B', marginBottom: '16px', fontSize: '1rem' }}>★★★★★</div>
-              <p style={{ fontSize: '0.95rem', lineHeight: '1.7', color: 'var(--text-secondary)', marginBottom: '24px', fontStyle: 'italic' }}>
-                "Strategy and finance accounting under one roof saved us enormous time and resources. They are the most professional operators in Sri Lanka."
-              </p>
-              <div style={{ borderTop: '1px solid rgba(15, 31, 92, 0.1)', paddingTop: '16px' }}>
-                <h4 style={{ margin: 0, fontSize: '1rem', fontWeight: '700', color: 'var(--navy)' }}>Mohamed Farhan</h4>
-                <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Managing Director, Services Co.</span>
-              </div>
-            </div>
           </div>
         </div>
       </section>
