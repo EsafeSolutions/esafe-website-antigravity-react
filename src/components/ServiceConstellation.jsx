@@ -77,21 +77,35 @@ const divisions = [
   },
 ];
 
+// Pre-computed particles for floating constellation background
+const staticParticles = [
+  { id: 0, size: 2.4, x: 12, y: 18, duration: 18, delay: 1.2, opacity: 0.25 },
+  { id: 1, size: 1.8, x: 45, y: 72, duration: 22, delay: 3.5, opacity: 0.18 },
+  { id: 2, size: 3.2, x: 88, y: 34, duration: 16, delay: 0.5, opacity: 0.35 },
+  { id: 3, size: 1.5, x: 28, y: 85, duration: 24, delay: 4.1, opacity: 0.15 },
+  { id: 4, size: 2.9, x: 67, y: 15, duration: 19, delay: 2.8, opacity: 0.3 },
+  { id: 5, size: 2.1, x: 92, y: 62, duration: 21, delay: 5.2, opacity: 0.22 },
+  { id: 6, size: 3.5, x: 38, y: 44, duration: 17, delay: 1.9, opacity: 0.38 },
+  { id: 7, size: 1.6, x: 74, y: 88, duration: 23, delay: 6.4, opacity: 0.19 },
+  { id: 8, size: 2.7, x: 15, y: 55, duration: 20, delay: 3.1, opacity: 0.28 },
+  { id: 9, size: 2.0, x: 52, y: 28, duration: 25, delay: 0.8, opacity: 0.2 },
+  { id: 10, size: 3.0, x: 81, y: 77, duration: 16, delay: 4.7, opacity: 0.32 },
+  { id: 11, size: 1.7, x: 22, y: 92, duration: 22, delay: 2.3, opacity: 0.16 },
+  { id: 12, size: 2.5, x: 61, y: 48, duration: 18, delay: 5.8, opacity: 0.27 },
+  { id: 13, size: 3.3, x: 34, y: 12, duration: 19, delay: 1.5, opacity: 0.34 },
+  { id: 14, size: 1.9, x: 95, y: 22, duration: 24, delay: 3.9, opacity: 0.21 },
+  { id: 15, size: 2.8, x: 48, y: 65, duration: 17, delay: 6.0, opacity: 0.29 },
+  { id: 16, size: 2.2, x: 8, y: 38, duration: 21, delay: 2.1, opacity: 0.24 },
+  { id: 17, size: 3.1, x: 78, y: 5, duration: 15, delay: 4.3, opacity: 0.33 },
+  { id: 18, size: 1.4, x: 42, y: 95, duration: 23, delay: 0.3, opacity: 0.14 },
+  { id: 19, size: 2.6, x: 85, y: 51, duration: 20, delay: 5.0, opacity: 0.26 }
+];
+
 // Floating particles component
 const FloatingParticles = () => {
-  const particles = Array.from({ length: 20 }, (_, i) => ({
-    id: i,
-    size: Math.random() * 3 + 1,
-    x: Math.random() * 100,
-    y: Math.random() * 100,
-    duration: Math.random() * 10 + 15,
-    delay: Math.random() * 10,
-    opacity: Math.random() * 0.3 + 0.1,
-  }));
-
   return (
     <div className="constellation-particles">
-      {particles.map(p => (
+      {staticParticles.map(p => (
         <div
           key={p.id}
           className="constellation-particle"
