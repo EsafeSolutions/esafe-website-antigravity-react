@@ -1,17 +1,11 @@
 import React from 'react';
 import MainLayout from '../components/MainLayout';
 import { Link } from 'react-router-dom';
-import { Compass, ShieldCheck, Zap, Handshake, Globe, Lightbulb, Building2, CalendarDays, Check } from 'lucide-react';
+import { Compass, ShieldCheck, Zap, Handshake, Globe, Lightbulb, Building2, CalendarDays } from 'lucide-react';
 import ServiceConstellation from '../components/ServiceConstellation';
 import FrappeLeadForm from '../components/FrappeLeadForm';
 import vepayLogo from '../assets/ClientsLogo/vepay logo.png';
 import cbtLogo from '../assets/ClientsLogo/CBT logo.png';
-import imgStrategy from '../assets/Services images/Business Consultation.min.jpg';
-import imgPos from '../assets/Services images/happy-waiter.min.jpg';
-import imgMarketing from '../assets/Services images/marketing_design_human.png';
-import imgChatbot from '../assets/Services images/ai_chatbot_human.png';
-import imgSchool from '../assets/Services images/school_mgmt_bg.png';
-import imgMasjid from '../assets/Services images/masjid_system_human.png';
 
 const Home = () => {
 
@@ -471,146 +465,75 @@ const Home = () => {
       {/* 3. SERVICES — Interactive Constellation */}
       <ServiceConstellation />
 
-      {/* 4. PRODUCTS & SOLUTIONS — VeFund Flip Cards */}
-      <section id="products" style={{
-        background: '#FFFFFF',
-        padding: '120px 0'
+      {/* 4. BOOK A CONSULTATION CTA BANNER */}
+      <section style={{
+        background: 'radial-gradient(circle at center, #EEF2FF 0%, #FFFFFF 100%)',
+        padding: '80px 0',
+        textAlign: 'center',
+        borderTop: '1px solid rgba(15, 31, 92, 0.06)',
+        borderBottom: '1px solid rgba(15, 31, 92, 0.06)'
       }}>
         <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-            <span style={{
-              fontFamily: 'var(--font-body)',
-              fontWeight: '600',
-              fontSize: '0.85rem',
-              letterSpacing: '0.08em',
-              color: '#2563EB',
-              textTransform: 'uppercase',
-              display: 'block',
-              marginBottom: '12px'
-            }}>
-              OUR SOLUTIONS
-            </span>
-            <h2 style={{ fontSize: '2.5rem', fontWeight: '800', color: 'var(--navy)', fontFamily: 'var(--font-heading)' }}>
-              Built to Optimize. Scaled to Perform.
-            </h2>
-            <p style={{ color: 'var(--text-secondary)', maxWidth: '600px', margin: '16px auto 0 auto', fontSize: '1.05rem' }}>
-              Explore our core operating products engineered to streamline your front-end and back-end business systems.
-            </p>
-          </div>
-
-          <div className="vefund-grid">
-            {[
-              {
-                title: 'Smart POS System',
-                brand: 'ESafe POS',
-                desc: 'All-in-one terminal and inventory management for retail and restaurants.',
-                features: ['Offline transaction syncing', 'Real-time inventory deduction', 'Employee shift tracking', 'Works on iOS, Android & Windows'],
-                type: 'STOREFRONT',
-                image: imgPos,
-                isImageCard: true
-              },
-              {
-                title: 'Enterprise ERP',
-                brand: 'ESafe Core',
-                desc: 'Consolidate supply chain, accounting, and inventory into a single dashboard.',
-                features: ['Multi-branch inventory control', 'Automated financial audits', 'Supply chain tracking', 'Payroll integration'],
-                type: 'BACK OFFICE',
-                image: imgStrategy,
-                isImageCard: true
-              },
-              {
-                title: 'Marketing & Design',
-                brand: 'Envision',
-                desc: 'Data-driven campaigns and stunning visuals to elevate your brand presence.',
-                features: ['Social media management', 'Brand identity creation', 'Video production', 'Lead generation campaigns'],
-                type: 'GROWTH',
-                image: imgMarketing,
-                isImageCard: true
-              },
-              {
-                title: 'AI Chatbot Agent',
-                brand: 'ESafe AI',
-                desc: 'Automate 24/7 customer support and lead qualification across WhatsApp and Web.',
-                features: ['Natural language processing', 'WhatsApp API integration', 'Automated ticket creation', 'Seamless human handoff'],
-                type: 'AUTOMATION',
-                image: imgChatbot,
-                isImageCard: true
-              },
-              {
-                title: 'School Management',
-                brand: 'EduLink',
-                desc: 'Digital campus operations linking teachers, parents, and administrative staff.',
-                features: ['Fee management system', 'Attendance & grading portals', 'Time-table optimizer', 'Parent-teacher chat'],
-                type: 'SAAS',
-                image: imgSchool,
-                isImageCard: true
-              },
-              {
-                title: 'Masjidh System',
-                brand: 'Community Core',
-                desc: 'Modern community management linking administration with donation tracking.',
-                features: ['Donation & accounting auditing', 'Community announcement boards', 'Membership analytics', 'Event scheduling'],
-                type: 'SAAS',
-                image: imgMasjid,
-                isImageCard: true
-              }
-            ].map((product, idx) => (
-              <div key={idx} className="vefund-card-container">
-                <div className="vefund-card-inner">
-                  
-                  {/* FRONT OF CARD */}
-                  <div className={`vefund-card-front ${product.isImageCard ? 'has-image' : ''}`} style={!product.isImageCard ? { background: '#FFFFFF', border: '1px solid rgba(15,31,92,0.1)' } : {}}>
-                    {product.isImageCard && (
-                      <img src={product.image} alt={product.title} className="vefund-bg-img" />
-                    )}
-                    <div className="vefund-card-content">
-                      {product.isImageCard ? (
-                        <div className="vefund-pill">
-                          <div className="vefund-pill-dot"></div>
-                          {product.type}
-                        </div>
-                      ) : (
-                        <div className="vefund-pill light">
-                          <div className="vefund-pill-dot"></div>
-                          {product.type}
-                        </div>
-                      )}
-                      <h3 className="vefund-title" style={!product.isImageCard ? { color: 'var(--navy)' } : {}}>
-                        {product.title}
-                      </h3>
-                      <div className="vefund-subtitle">
-                        {product.brand}
-                      </div>
-                      <p className="vefund-desc" style={!product.isImageCard ? { color: 'var(--text-secondary)' } : {}}>
-                        {product.desc}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* BACK OF CARD (CRITERIA & DETAILS) */}
-                  <div className="vefund-card-back">
-                    <div className="vefund-back-header">
-                      CRITERIA & DETAILS
-                    </div>
-                    <div className="vefund-checklist">
-                      {product.features.map((feature, fIdx) => (
-                        <div key={fIdx} className="vefund-check-item">
-                          <div className="vefund-check-icon">
-                            <Check size={12} strokeWidth={3} />
-                          </div>
-                          <span>{feature}</span>
-                        </div>
-                      ))}
-                    </div>
-                    <Link to="/contact" className="vefund-btn">
-                      LEARN MORE
-                    </Link>
-                  </div>
-
-                </div>
-              </div>
-            ))}
-          </div>
+          <span style={{
+            fontFamily: 'var(--font-body)',
+            fontWeight: '600',
+            fontSize: '0.85rem',
+            letterSpacing: '0.08em',
+            color: '#2563EB',
+            textTransform: 'uppercase',
+            display: 'block',
+            marginBottom: '12px'
+          }}>
+            START YOUR JOURNEY
+          </span>
+          <h2 style={{
+            fontSize: 'clamp(2rem, 3.5vw, 2.8rem)',
+            fontWeight: '800',
+            color: 'var(--navy)',
+            marginBottom: '16px',
+            fontFamily: 'var(--font-heading)'
+          }}>
+            Ready to Safely Transform &amp; Scale?
+          </h2>
+          <p style={{
+            color: 'var(--text-secondary)',
+            maxWidth: '600px',
+            margin: '0 auto 32px auto',
+            fontSize: '1.05rem',
+            lineHeight: '1.6'
+          }}>
+            Connect directly with our enterprise consultants to explore how our specialized solutions can streamline your operations.
+          </p>
+          <a
+            href="#contact"
+            style={{
+              background: '#2563EB',
+              color: '#FFFFFF',
+              padding: '14px 34px',
+              borderRadius: '50px',
+              fontWeight: '700',
+              fontSize: '1.05rem',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '10px',
+              textDecoration: 'none',
+              boxShadow: '0 6px 20px rgba(37, 99, 235, 0.3)',
+              transition: 'all 0.25s ease'
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = '#1D4ED8';
+              e.currentTarget.style.transform = 'translateY(-2px)';
+              e.currentTarget.style.boxShadow = '0 8px 26px rgba(37, 99, 235, 0.4)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = '#2563EB';
+              e.currentTarget.style.transform = 'none';
+              e.currentTarget.style.boxShadow = '0 6px 20px rgba(37, 99, 235, 0.3)';
+            }}
+          >
+            <span>Book a Consultation</span>
+            <span style={{ fontSize: '1.2rem', lineHeight: 1 }}>&rarr;</span>
+          </a>
         </div>
       </section>
 
