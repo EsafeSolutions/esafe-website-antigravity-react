@@ -32,10 +32,15 @@ const Navbar = () => {
   useEffect(() => {
     if (isMobileOpen) {
       document.body.style.overflow = 'hidden';
+      document.body.classList.add('mobile-menu-open');
     } else {
       document.body.style.overflow = '';
+      document.body.classList.remove('mobile-menu-open');
     }
-    return () => { document.body.style.overflow = ''; };
+    return () => {
+      document.body.style.overflow = '';
+      document.body.classList.remove('mobile-menu-open');
+    };
   }, [isMobileOpen]);
 
   useEffect(() => {
@@ -51,6 +56,11 @@ const Navbar = () => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault();
         setIsSearchOpen(true);
+      }
+      if (e.key === 'Escape') {
+        setIsSearchOpen(false);
+        setIsMobileOpen(false);
+        setOpenAccordion(null);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -117,7 +127,7 @@ const Navbar = () => {
   return (
     <>
       <header id="header" className={isScrolled ? 'scrolled' : ''}>
-        <nav className="container nav-container">
+        <nav className="container nav-container" aria-label="Main navigation">
           <Link to="/" className="logo">
             <img src="/logo-horizontal-dark.png" alt="ESafe Solutions" className="logo-img" id="navLogo" />
           </Link>
@@ -375,7 +385,7 @@ const Navbar = () => {
               <kbd>⌘K</kbd>
             </button>
             <Link to="/#contact" className="btn btn-primary btn-nav hide-on-mobile">Book a Consultation &rarr;</Link>
-            <button className={`hamburger ${isMobileOpen ? 'active' : ''}`} aria-label="Menu" onClick={toggleMobileNav}>
+            <button className={`hamburger ${isMobileOpen ? 'active' : ''}`} aria-label={isMobileOpen ? 'Close menu' : 'Open menu'} aria-expanded={isMobileOpen} aria-controls="mobile-navigation" onClick={toggleMobileNav}>
               <span className="line line-1"></span>
               <span className="line line-2"></span>
               <span className="line line-3"></span>
@@ -385,19 +395,19 @@ const Navbar = () => {
       </header>
 
       {/* Professional Mobile Nav Overlay */}
-      <div className={`mobile-nav-overlay ${isMobileOpen ? 'active' : ''}`}>
+      <div id="mobile-navigation" className={`mobile-nav-overlay ${isMobileOpen ? 'active' : ''}`} aria-hidden={!isMobileOpen}>
         <div className="mobile-nav-inner">
           {/* Accordion sections */}
           <div className="mobile-nav-sections">
             {mobileMenuSections.map((section, sIdx) => (
               <div key={section.key} className={`mobile-nav-section ${openAccordion === section.key ? 'open' : ''}`} style={{ animationDelay: `${0.05 * (sIdx + 1)}s` }}>
-                <button className="mobile-nav-section-header" onClick={() => toggleAccordion(section.key)}>
+                <button className="mobile-nav-section-header" aria-expanded={openAccordion === section.key} aria-controls={`mobile-nav-section-${section.key}`} onClick={() => toggleAccordion(section.key)}>
                   <span className="mobile-nav-section-title">{section.title}</span>
                   <svg className="mobile-nav-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="m6 9 6 6 6-6"/>
                   </svg>
                 </button>
-                <div className="mobile-nav-section-body">
+                <div id={`mobile-nav-section-${section.key}`} className="mobile-nav-section-body">
                   <div className="mobile-nav-section-links">
                     {section.children.map((child, cIdx) => (
                       <Link key={cIdx} to={child.to} className="mobile-nav-sublink" onClick={closeMobileNav}>

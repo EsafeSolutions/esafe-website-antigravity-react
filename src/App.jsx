@@ -4,6 +4,7 @@ import Home from './pages/Home';
 import Placeholder from './pages/Placeholder';
 import WhoWeAre from './pages/WhoWeAre';
 import Solutions from './pages/Solutions';
+import Products from './pages/Products';
 import ErpSystem from './pages/ErpSystem';
 import PosSystem from './pages/PosSystem';
 import AiChatbot from './pages/AiChatbot';
@@ -27,6 +28,14 @@ function App() {
   const location = useLocation();
 
   useEffect(() => {
+    if (location.hash) {
+      requestAnimationFrame(() => {
+        document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
     const observerOptions = {
       root: null,
       rootMargin: '0px 0px -10% 0px',
@@ -55,7 +64,7 @@ function App() {
     return () => {
       observer.disconnect();
     };
-  }, [location.pathname]);
+  }, [location.pathname, location.hash]);
 
   return (
     <Routes>
@@ -69,6 +78,7 @@ function App() {
       <Route path="/finance" element={<Finance />} />
       <Route path="/engage" element={<Engage />} />
       <Route path="/solutions" element={<Solutions />} />
+      <Route path="/products" element={<Products />} />
       <Route path="/erp" element={<ErpSystem />} />
       <Route path="/pos" element={<PosSystem />} />
       <Route path="/chatbot" element={<AiChatbot />} />

@@ -50,7 +50,7 @@ const Products = () => {
           <div className="container" style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
             
             {/* POS Card: White glass, left-side mockup (light UI), right-side features */}
-            <div className="glass-card" style={{
+            <div id="pos" className="glass-card" style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
               gap: '40px',
@@ -128,7 +128,7 @@ const Products = () => {
             </div>
 
             {/* ERP Card: White glass, left-side mockup (light UI), right-side features (navy color accent) */}
-            <div className="glass-card" style={{
+            <div id="erp" className="glass-card" style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
               gap: '40px',
