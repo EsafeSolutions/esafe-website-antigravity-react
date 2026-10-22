@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Building2, CalendarDays, Compass, Globe, Handshake, Lightbulb, ShieldCheck, Zap } from 'lucide-react';
+import { ArrowRight, Building2, CalendarDays, Compass, Globe, Handshake, Lightbulb, Pause, Play, ShieldCheck, Zap } from 'lucide-react';
 import MainLayout from '../components/MainLayout';
 import ServiceConstellation from '../components/ServiceConstellation';
 import FrappeLeadForm from '../components/FrappeLeadForm';
@@ -33,6 +33,8 @@ const facts = [
 ];
 
 function Home() {
+  const [partnersPaused, setPartnersPaused] = useState(false);
+
   return (
     <MainLayout>
       <section className="home-hero" aria-labelledby="home-title">
@@ -55,14 +57,36 @@ function Home() {
             <div className="home-image-caption"><span className="home-image-dot" />One team, every part of your business</div>
           </div>
         </div>
-        <div className="container home-partners" aria-label="Businesses that work with ESafe">
-          <p>Trusted by</p>
-          <div className="home-partner-list">
-            {partners.map(({ name, image }) => image
-              ? <img key={name} src={image} alt={name} title={name} />
-              : <span key={name}>{name}</span>)}
+        <section className="container home-partners" aria-label="Businesses that work with ESafe">
+          <div className="home-partners-heading">
+            <p>Trusted by</p>
+            <button
+              className="home-marquee-toggle"
+              type="button"
+              onClick={() => setPartnersPaused((paused) => !paused)}
+              aria-label={partnersPaused ? 'Resume partner logos' : 'Pause partner logos'}
+              aria-pressed={partnersPaused}
+            >
+              {partnersPaused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
+              <span>{partnersPaused ? 'Play' : 'Pause'}</span>
+            </button>
           </div>
-        </div>
+          <div className="home-partner-list">
+            <div className={`home-partner-track${partnersPaused ? ' is-paused' : ''}`}>
+              {[0, 1].map((copy) => (
+                <ul className="home-partner-set" key={copy} aria-hidden={copy === 1}>
+                  {partners.map(({ name, image }) => (
+                    <li key={name}>
+                      {image
+                        ? <img src={image} alt={copy === 0 ? name : ''} title={copy === 0 ? name : undefined} />
+                        : <span>{name}</span>}
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
+        </section>
       </section>
 
       <section id="about" className="home-about">
@@ -105,7 +129,7 @@ function Home() {
         <div className="container">
           <div className="home-section-heading">
             <p className="home-eyebrow">Brands That Chose ESafe</p>
-            <h2>Trusted by Sri Lanka’s Most Ambitious Brands</h2>
+            <h2>Trusted by the World’s Most Ambitious Brands</h2>
             <p>See how we’ve helped our partners transition into scalable, digital-first operations.</p>
           </div>
           <ul className="home-client-list">

@@ -6855,3 +6855,137 @@ body.mobile-menu-open #chatbase-message-bubbles { display:none !important; }
 @media (max-width: 767px) {
   .home-hero { padding:120px 0 28px !important; }
 }
+
+/* Seamless client marquee with a visible pause control */
+.home-partners-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.home-partners-heading > p {
+  margin: 0;
+  color: #78869b;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.home-marquee-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  background: #fff;
+  color: #5e6c82;
+  font: 600 .7rem/1 var(--font-body);
+  cursor: pointer;
+  transition: border-color .2s ease, color .2s ease, background .2s ease;
+}
+.home-marquee-toggle:hover,
+.home-marquee-toggle:focus-visible {
+  border-color: var(--teal);
+  color: #087e79;
+  outline: none;
+}
+.home-marquee-toggle:focus-visible { box-shadow: 0 0 0 3px rgba(14, 165, 233, .18); }
+.home-partner-list {
+  overflow: hidden;
+  padding: 18px 0 4px;
+  border-top: 1px solid #edf0f4;
+  mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+}
+.home-partner-track {
+  display: flex;
+  width: max-content;
+  animation: home-partner-scroll 34s linear infinite;
+  will-change: transform;
+}
+.home-partner-track:hover,
+.home-partner-track:focus-within,
+.home-partner-track.is-paused { animation-play-state: paused; }
+.home-partner-set {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: clamp(28px, 4vw, 58px);
+  margin: 0;
+  padding: 0 clamp(36px, 4vw, 58px) 0 0;
+  list-style: none;
+}
+.home-partner-set li {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  min-height: 36px;
+}
+.home-partner-set img {
+  display: block;
+  width: auto;
+  max-width: 112px;
+  max-height: 32px;
+  object-fit: contain;
+  opacity: .74;
+  filter: grayscale(1);
+}
+.home-partner-set span { color: #758198; font-size: .9rem; font-weight: 700; white-space: nowrap; }
+@keyframes home-partner-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (max-width: 480px) {
+  .home-partner-set img { max-width: 89px; max-height: 27px; }
+  .home-partner-set span { font-size: .77rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-partner-track { animation: none; will-change: auto; }
+  .home-marquee-toggle { display: none; }
+}
+
+/* Candidate registration access card (Frappe currently blocks iframe embedding) */
+.careers-page .candidate-registration-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  width: 100%;
+  margin-top: 46px;
+  padding: clamp(28px, 5vw, 54px);
+  border: 1px solid rgba(15, 31, 92, .10);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 50px rgba(15, 31, 92, .08);
+}
+.careers-page .candidate-registration-copy { max-width: 600px; }
+.careers-page .candidate-registration-label {
+  margin: 0 0 10px;
+  color: #008c81;
+  font-size: .73rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.careers-page .candidate-registration-copy h3 {
+  margin: 0 0 12px;
+  color: var(--navy);
+  font-family: var(--font-heading);
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+.careers-page .candidate-registration-copy > p:last-child {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: .98rem;
+  line-height: 1.7;
+}
+.careers-page .candidate-registration-link {
+  flex: 0 0 auto;
+  text-decoration: none;
+}
+@media (max-width: 767px) {
+  .careers-page .candidate-registration-card { align-items: flex-start; flex-direction: column; gap: 22px; margin-top: 32px; border-radius: 14px; }
+  .careers-page .candidate-registration-link { width: 100%; justify-content: center; }
+}

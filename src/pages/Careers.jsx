@@ -121,22 +121,27 @@ const Careers = () => {
             <div className="section-header reveal">
               <span className="section-label">JOIN THE TEAM</span>
               <h2 className="section-title">Open <span className="text-teal">Positions</span></h2>
-              <p className="section-header-desc">Apply directly below for our latest opportunities across all five ESafe divisions.</p>
+              <p className="section-header-desc">Candidates applying for a role at ESafe can complete the registration form below.</p>
             </div>
 
-            <div className="rooster-cta-wrapper reveal">
-              <div className="rooster-card">
-                <div className="rooster-card-inner">
-                  <div className="rooster-badge">
-                    <span className="rooster-badge-dot"></span>
-                    Actively Hiring
-                  </div>
-                  <h2 className="rooster-card-title">Explore All Open Roles</h2>
-                  <p className="rooster-card-desc">Browse our current vacancies and apply in minutes.</p>
-                  
-                  <iframe src="https://erp.esafesolutions.co/job_application" style={{ border: 'none', width: '100%', height: '750px', background: 'transparent', borderRadius: '12px', marginTop: '20px' }}></iframe>
-                </div>
+            <div className="candidate-registration-card reveal">
+              <div className="candidate-registration-copy">
+                <p className="candidate-registration-label">Candidate Registration</p>
+                <h3>Complete your application</h3>
+                <p>The application form is hosted securely on ESafe’s Frappe platform. Open it in a new tab to enter your details.</p>
               </div>
+              <a
+                className="home-button home-button-primary candidate-registration-link"
+                href="https://esafe.frappe.cloud/candidate-registration"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open Candidate Registration
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </a>
             </div>
           </div>
         </section>
