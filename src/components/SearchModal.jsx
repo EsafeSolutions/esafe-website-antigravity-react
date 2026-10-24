@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 const dummyData = [
   { id: 1, title: 'Business Labs - Strategy & Research', category: 'Services', link: '/strategy' },
   { id: 2, title: 'Enterprise ERP', category: 'Products', link: '/products#erp' },
-  { id: 3, title: 'Retail POS Systems', category: 'Products', link: '/products#pos' },
+  { id: 3, title: 'Retail POS Systems', category: 'Products', link: '/pos' },
   { id: 4, title: 'Evolve - Technology Solutions', category: 'Services', link: '/technology' },
   { id: 5, title: 'About Us', category: 'Company', link: '/about' },
   { id: 6, title: 'Elevate - HR Management', category: 'Services', link: '/hr' },
