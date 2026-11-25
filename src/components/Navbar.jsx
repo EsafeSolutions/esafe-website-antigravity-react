@@ -104,7 +104,6 @@ const Navbar = () => {
       children: [
         { label: 'Enterprise ERP', to: '/erp' },
         { label: 'POS Solutions', to: '/pos' },
-        { label: 'AI Chatbot', to: '/chatbot' },
         { label: 'LMS Platform', to: '/lms' },
         { label: 'School Management', to: '/school-management' },
         { label: 'Masjidh Insight', to: '/masjidh-insight' },
@@ -296,14 +295,6 @@ const Navbar = () => {
                   </div>
                   <div className="mega-menu-column">
                     <div className="mega-menu-col-title">Intelligence &amp; Engagement</div>
-                    <div className="mega-menu-group">
-                      <Link to="/chatbot" className="mega-menu-group-title">AI Chatbot</Link>
-                      <ul className="mega-menu-list tree-branch">
-                        <li><Link to="/chatbot">24/7 Auto Support</Link></li>
-                        <li><Link to="/chatbot">Lead Generation</Link></li>
-                        <li><Link to="/chatbot">Multi-platform Sync</Link></li>
-                      </ul>
-                    </div>
                     <div className="mega-menu-group">
                       <Link to="/lms" className="mega-menu-group-title">LMS Platform</Link>
                       <ul className="mega-menu-list tree-branch">

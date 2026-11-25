@@ -7,7 +7,6 @@ import Solutions from './pages/Solutions';
 import Products from './pages/Products';
 import ErpSystem from './pages/ErpSystem';
 import PosSystem from './pages/PosSystem';
-import AiChatbot from './pages/AiChatbot';
 import LmsPlatform from './pages/LmsPlatform';
 import SchoolManagement from './pages/SchoolManagement';
 import MasjidhInsight from './pages/MasjidhInsight';
@@ -81,7 +80,6 @@ function App() {
       <Route path="/products" element={<Products />} />
       <Route path="/erp" element={<ErpSystem />} />
       <Route path="/pos" element={<PosSystem />} />
-      <Route path="/chatbot" element={<AiChatbot />} />
       <Route path="/lms" element={<LmsPlatform />} />
       <Route path="/school-management" element={<SchoolManagement />} />
       <Route path="/masjidh-insight" element={<MasjidhInsight />} />
