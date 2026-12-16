@@ -6,7 +6,11 @@ import WhoWeAre from './pages/WhoWeAre';
 import Solutions from './pages/Solutions';
 import Products from './pages/Products';
 import ErpSystem from './pages/ErpSystem';
-import PosSystem from './pages/PosSystem';
+import ProductDetail from './pages/ProductDetail';
+function PosRedirect() {
+ useEffect(() => { window.location.replace('https://pos.esafe.lk'); }, []);
+ return <p style={{padding: '80px 24px'}}>Opening ESafe POS. <a href="https://pos.esafe.lk">Continue to pos.esafe.lk</a></p>;
+}
 import LmsPlatform from './pages/LmsPlatform';
 import SchoolManagement from './pages/SchoolManagement';
 import MasjidhInsight from './pages/MasjidhInsight';
@@ -79,7 +83,11 @@ function App() {
       <Route path="/solutions" element={<Solutions />} />
       <Route path="/products" element={<Products />} />
       <Route path="/erp" element={<ErpSystem />} />
-      <Route path="/pos" element={<PosSystem />} />
+      <Route path="/pos/*" element={<PosRedirect />} />
+<Route path="/distribution-manager" element={<ProductDetail id="distribution" />} />
+<Route path="/project-manager" element={<ProductDetail id="projects" />} />
+<Route path="/cashflow-finance" element={<ProductDetail id="cashflow" />} />
+<Route path="/mbci" element={<ProductDetail id="mbci" />} />
       <Route path="/lms" element={<LmsPlatform />} />
       <Route path="/school-management" element={<SchoolManagement />} />
       <Route path="/masjidh-insight" element={<MasjidhInsight />} />

@@ -68,8 +68,8 @@ const Footer = () => {
             <div className="footer-col">
               <h4 className="footer-title">SOLUTIONS</h4>
               <ul className="footer-links">
-                <li><Link to="/products#erp">ERP Development</Link></li>
-                <li><Link to="/pos">POS Systems</Link></li>
+                <li><Link to="/products">All Products</Link></li><li><Link to="/erp">Enterprise ERP</Link></li><li><Link to="/distribution-manager">Distribution Manager</Link></li><li><Link to="/project-manager">Project Manager</Link></li><li><Link to="/cashflow-finance">CashFlow &amp; Finance</Link></li><li><Link to="/mbci">MBCI</Link></li>
+                <li><Link to="https://pos.esafe.lk">POS Systems</Link></li>
                 <li><Link to="/technology#web">Web Development</Link></li>
                 <li><Link to="/envision#social">Social Media</Link></li>
                 <li><Link to="/technology#mobile">Mobile Apps</Link></li>

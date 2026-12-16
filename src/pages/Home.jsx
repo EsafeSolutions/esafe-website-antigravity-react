@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Building2, CalendarDays, Compass, Globe, Handshake, Lightbulb, Pause, Play, ShieldCheck, Zap } from 'lucide-react';
 import MainLayout from '../components/MainLayout';
+import { products } from '../data/products';
+import './Products.css';
 import ServiceConstellation from '../components/ServiceConstellation';
 import FrappeLeadForm from '../components/FrappeLeadForm';
 import vepayLogo from '../assets/ClientsLogo/vepay logo.png';
@@ -113,6 +115,7 @@ function Home() {
       </section>
 
       <ServiceConstellation />
+<section className="home-products"><div className="container"><h2>Powerful software for your next stage of growth.</h2><p>Sell, distribute, plan and manage with ESafe. Explore our products for everyday operations and the bigger picture.</p><div className="home-products-links">{products.map(p => p.href.startsWith('https:') ? <a key={p.id} href={p.href}>{p.name}</a> : <Link key={p.id} to={p.href}>{p.name}</Link>)}</div><Link to="/products" className="suite-link">Explore all products <ArrowRight size={18} /></Link></div></section>
 
       <section className="home-cta-band">
         <div className="container home-cta-content">

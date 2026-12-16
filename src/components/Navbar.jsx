@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import SearchModal from './SearchModal';
 
 const Navbar = () => {
@@ -7,7 +7,6 @@ const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [openAccordion, setOpenAccordion] = useState(null);
-  const location = useLocation();
 
   const toggleMobileNav = () => {
     setIsMobileOpen(prev => !prev);
@@ -23,10 +22,7 @@ const Navbar = () => {
     setOpenAccordion(prev => prev === key ? null : key);
   };
 
-  // Close mobile nav on route change
-  useEffect(() => {
-    closeMobileNav();
-  }, [location.pathname]);
+
 
   // Lock body scroll when mobile nav is open
   useEffect(() => {
@@ -102,8 +98,13 @@ const Navbar = () => {
       title: 'Our Solutions',
       link: '/solutions',
       children: [
-        { label: 'Enterprise ERP', to: '/erp' },
-        { label: 'POS Solutions', to: '/pos' },
+        { label: 'All Products', to: '/products' },
+{ label: 'Distribution Manager', to: '/distribution-manager' },
+{ label: 'Project Manager & Planning', to: '/project-manager' },
+{ label: 'CashFlow & Finance', to: '/cashflow-finance' },
+{ label: 'MBCI', to: '/mbci' },
+{ label: 'Enterprise ERP', to: '/erp' },
+        { label: 'POS Solutions', to: 'https://pos.esafe.lk' },
         { label: 'LMS Platform', to: '/lms' },
         { label: 'School Management', to: '/school-management' },
         { label: 'Masjidh Insight', to: '/masjidh-insight' },
@@ -285,16 +286,21 @@ const Navbar = () => {
                       </ul>
                     </div>
                     <div className="mega-menu-group">
-                      <Link to="/pos" className="mega-menu-group-title">POS Solutions</Link>
+                      <Link to="https://pos.esafe.lk" className="mega-menu-group-title">POS Solutions</Link>
                       <ul className="mega-menu-list tree-branch">
-                        <li><Link to="/pos">Billing &amp; Invoicing</Link></li>
-                        <li><Link to="/pos">Sales Reporting</Link></li>
-                        <li><Link to="/pos">Customer Loyalty</Link></li>
+                        <li><Link to="https://pos.esafe.lk">Billing &amp; Invoicing</Link></li>
+                        <li><Link to="https://pos.esafe.lk">Sales Reporting</Link></li>
+                        <li><Link to="https://pos.esafe.lk">Customer Loyalty</Link></li>
                       </ul>
                     </div>
                   </div>
                   <div className="mega-menu-column">
-                    <div className="mega-menu-col-title">Intelligence &amp; Engagement</div>
+                    <div className="mega-menu-col-title">Business &amp; Planning</div>
+<div className="mega-menu-group"><Link to="/products" className="mega-menu-group-title">All Products</Link></div>
+<div className="mega-menu-group"><Link to="/distribution-manager" className="mega-menu-group-title">Distribution Manager</Link></div>
+<div className="mega-menu-group"><Link to="/project-manager" className="mega-menu-group-title">Project Manager &amp; Planning</Link></div>
+<div className="mega-menu-group"><Link to="/cashflow-finance" className="mega-menu-group-title">CashFlow &amp; Finance</Link></div>
+<div className="mega-menu-group"><Link to="/mbci" className="mega-menu-group-title">MBCI</Link></div>
                     <div className="mega-menu-group">
                       <Link to="/lms" className="mega-menu-group-title">LMS Platform</Link>
                       <ul className="mega-menu-list tree-branch">
@@ -432,7 +438,7 @@ const Navbar = () => {
           </div>
         </div>
       </div>
-      <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+      {isSearchOpen && <SearchModal isOpen onClose={() => setIsSearchOpen(false)} />}
     </>
   );
 };

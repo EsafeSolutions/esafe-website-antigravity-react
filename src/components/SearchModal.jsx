@@ -2,16 +2,21 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 const dummyData = [
+{ id: 11, title: 'All-in-One Distribution Manager', category: 'Products', link: '/distribution-manager' },
+{ id: 12, title: 'Project Manager & Planning', category: 'Products', link: '/project-manager' },
+{ id: 13, title: 'CashFlow & Finance Manager', category: 'Products', link: '/cashflow-finance' },
+{ id: 14, title: 'MBCI Community Management', category: 'Products', link: '/mbci' },
+{ id: 15, title: 'All ESafe Products', category: 'Products', link: '/products' },
   { id: 1, title: 'Business Labs - Strategy & Research', category: 'Services', link: '/strategy' },
   { id: 2, title: 'Enterprise ERP', category: 'Products', link: '/products#erp' },
-  { id: 3, title: 'Retail POS Systems', category: 'Products', link: '/pos' },
+  { id: 3, title: 'Retail POS Systems', category: 'Products', link: 'https://pos.esafe.lk' },
   { id: 4, title: 'Evolve - Technology Solutions', category: 'Services', link: '/technology' },
   { id: 5, title: 'About Us', category: 'Company', link: '/about' },
   { id: 6, title: 'Elevate - HR Management', category: 'Services', link: '/hr' },
   { id: 7, title: 'Ensure - Finance Solutions', category: 'Services', link: '/finance' },
   { id: 8, title: 'Envision - Marketing & Design', category: 'Services', link: '/envision' },
   { id: 9, title: 'Engage - Sales & Call Center', category: 'Services', link: '/engage' },
-  { id: 10, title: 'AI Customer Chatbot', category: 'Products', link: '/products#chatbot' },
+  { id: 10, title: 'AI Customer Chatbot', category: 'Products', link: '/technology' },
 ];
 
 const SearchModal = ({ isOpen, onClose }) => {
@@ -22,9 +27,7 @@ const SearchModal = ({ isOpen, onClose }) => {
 
   useEffect(() => {
     if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 100);
-      setQuery('');
-      setSelectedIndex(-1);
+      inputRef.current?.focus();
     }
   }, [isOpen]);
 
@@ -44,9 +47,7 @@ const SearchModal = ({ isOpen, onClose }) => {
     ? dummyData.filter(item => item.title.toLowerCase().includes(query.toLowerCase()))
     : [];
 
-  useEffect(() => {
-    setSelectedIndex(-1);
-  }, [query]);
+
 
   const handleKeyDown = (e) => {
     if (e.key === 'ArrowDown') {
@@ -66,7 +67,8 @@ const SearchModal = ({ isOpen, onClose }) => {
   };
 
   const handleSelect = (item) => {
-    navigate(item.link);
+    if (item.link.startsWith('https:')) window.location.assign(item.link);
+    else navigate(item.link);
     onClose();
   };
 
@@ -85,7 +87,7 @@ const SearchModal = ({ isOpen, onClose }) => {
             type="text"
             placeholder="Search for products, services, or pages..."
             value={query}
-            onChange={e => setQuery(e.target.value)}
+            onChange={e => { setQuery(e.target.value); setSelectedIndex(-1); }}
             onKeyDown={handleKeyDown}
           />
           <div className="search-keyboard-hint">ESC to close</div>
